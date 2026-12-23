@@ -1,0 +1,7 @@
+{
+  "//": "The ONE description of where a framework keeps a locator's value, read by the locator store editor (locator_store.py): the standalone tool and VALIQE alike. Keyed by the framework's name; each entry lists the places tried in order. kind variable: a variable line of the page resource (${NAME}    value, written as a Robot cell). kind file: an entry of a locator file (glob below the framework folder), its primary selector.",
+  "robot": [{"kind": "variable"}, {"kind": "file", "glob": "Pages/**/*.locators.json"}],
+  "playwright-ts": [{"kind": "file", "glob": "Pages/**/*.locators.json"}],
+  "playwright-js": [{"kind": "file", "glob": "Pages/**/*.locators.json"}],
+  "playwright-py": [{"kind": "file", "glob": "Pages/**/*.locators.json"}]
+}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- selfheal for Playwright for .NET (README: "Playwright for .NET"): an NUnit project references this and adds
+       [assembly: Selfheal.SelfHeal] to any of its files; nothing else in the tests changes. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Selfheal</RootNamespace>
+    <AssemblyName>Selfheal.Playwright</AssemblyName>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Description>selfheal for Playwright for .NET: locators healed while NUnit tests run</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    <PackageReference Include="NUnit" Version="4.6.1" />
+  </ItemGroup>
+</Project>

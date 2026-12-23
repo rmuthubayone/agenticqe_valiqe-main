@@ -1,0 +1,23 @@
+{
+  "name": "selfheal-playwright",
+  "version": "0.1.0",
+  "description": "selfheal for Playwright Test and cucumber.js: locators healed during the run, failures classified (the engine: engine/selfheal-engine, or Python with selfheal)",
+  "main": "register.js",
+  "files": [
+    "register.js",
+    "reporter.js",
+    "cucumber.js",
+    "engine.js",
+    "engine/"
+  ],
+  "peerDependencies": {
+    "@playwright/test": ">=1.49"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
