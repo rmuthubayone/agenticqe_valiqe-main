@@ -1,0 +1,5 @@
+The pages stage put each {fw:framework} {fw:unit} on a page (a page object: the page type its steps run on). Find {fw:units} on a page their steps do not run on: the step's element is on another page, or a {fw:unit} left on a catch-all page ('Application') while its steps run on a page of the plan.
+<<RULES>>
+Allowed fix: {"type": "move_keyword", "capability": <{fw:unit}>, "name": <one of the pages listed>}.
+
+<<lines>>

@@ -1,0 +1,25 @@
+{
+  "supervisor": {
+    "SUPERVISE_ROUTE": "fix",
+    "SUPERVISE_PLAN": "fix",
+    "SUPERVISE_LOCATE": "fix",
+    "SUPERVISE_GENERATE": "fix",
+    "SUPERVISE_RUN": "fix",
+    "SUPERVISE_PAGES": "fix"
+  },
+  "gap_pages": {
+    "GAP_PAGES": true
+  },
+  "run_heal": {
+    "RUN_HEAL": true
+  },
+  "runner": {
+    "discover": 5
+  },
+  "orchestrator": {
+    "end_at": "run"
+  },
+  "concrete_steps": {
+    "CONVERT_IN_BUILD": true
+  }
+}

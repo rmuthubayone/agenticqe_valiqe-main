@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dialog</title></head>
+<body>
+<nav><a href="dialog.html">Home</a></nav>
+<main>
+  <h1>Dialog page</h1>
+  <button id="open">Open settings</button>
+  <button id="nothing">Do nothing</button>
+  <button id="highlight">Highlight</button>
+</main>
+<script>
+document.getElementById('highlight').addEventListener('click', () => {
+  document.getElementById('open').classList.add('selected');
+});
+document.getElementById('open').addEventListener('click', () => {
+  const d = document.createElement('div');
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-label', 'Settings');
+  d.innerHTML = '<h2>Settings</h2><button id="close">Close settings</button>';
+  document.body.appendChild(d);
+  document.getElementById('close').addEventListener('click', () => d.remove());
+});
+</script>
+</body></html>

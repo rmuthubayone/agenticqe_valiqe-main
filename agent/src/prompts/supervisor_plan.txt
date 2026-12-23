@@ -1,0 +1,5 @@
+The plan names a {fw:framework} {fw:unit} for each test step. Find {fw:units} named for something else than their steps do, two {fw:units} that are the same check, or one {fw:unit} used for different actions.
+<<RULES>>
+Allowed fixes: {"type": "rename", "capability": <its name>, "name": <new name, 2-6 words, title case>}}; {"type": "use_capability", "capability": <an existing {fw:unit} of the same action and arguments>}.
+
+<<lines>>

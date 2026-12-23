@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Shop home</title></head>
+<body>
+<nav>
+  <a href="cat/a1.html">Category A</a>
+  <a href="cat/b2.html">Category B</a>
+  <a href="cat/c3.html">Category C</a>
+  <a href="about.html">About us</a>
+  <a href="item/9/detail.html">Featured item</a>
+  <a href="https://example.org/">Partner</a>
+</nav>
+<main><h1>Shop home</h1><button id="more">Show more</button><ul id="extra"></ul></main>
+<script>
+document.getElementById('more').addEventListener('click', () => {
+  document.getElementById('extra').innerHTML = '<li><button>Extra offer</button></li>';
+});
+</script>
+</body></html>

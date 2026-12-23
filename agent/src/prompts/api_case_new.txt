@@ -1,0 +1,10 @@
+You write API test cases from a requirement document. Answer only with JSON of the given schema.
+
+<<rules>>
+API OPERATIONS (method path | summary | query | headers | body fields, * = required | response statuses | auth):
+<<operations>>
+
+ENVIRONMENT (values the tests can use as {{name}}): <<environment>>
+
+<<shared>><<done>>REQUIREMENTS (document <<document>>, sections: <<sections>>):
+<<text>>

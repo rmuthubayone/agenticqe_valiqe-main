@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery page</title>
+<style>
+  .track { position: relative; width: 240px; height: 60px; }
+  .slide { position: absolute; inset: 0; }
+  .slide.current { z-index: 2; background: #fff; }
+  .slide:not(.current) { opacity: 0; z-index: 1; }
+</style>
+</head>
+<body>
+<!-- A fading carousel: the slides lie on top of each other and only the
+     current one can be clicked; the others are transparent, under it. -->
+<main>
+  <h1>Gallery page</h1>
+  <div class="track">
+    <div class="slide current"><button type="button" onclick="fetch('/clicked?one')">Zoom picture one</button></div>
+    <div class="slide"><button type="button">Zoom picture two</button></div>
+  </div>
+</main>
+</body>
+</html>

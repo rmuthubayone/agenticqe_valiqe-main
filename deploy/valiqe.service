@@ -1,0 +1,18 @@
+# BayOne VALIQE: systemd unit template. Copy to /etc/systemd/system/valiqe.service, replace the three
+# <PLACEHOLDERS>, then (as an administrator) systemctl daemon-reload && systemctl enable --now valiqe.
+[Unit]
+Description=BayOne VALIQE portal
+After=network.target
+
+[Service]
+Type=simple
+User=<SERVICE_USER>
+WorkingDirectory=<VALIQE_DIR>
+ExecStart=<VALIQE_DIR>/.venv/bin/python agent/intelligence/run_platform.py --data <DATA_DIR>
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:<DATA_DIR>/portal.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

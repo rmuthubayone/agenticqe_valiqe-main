@@ -1,0 +1,9 @@
+{
+  "//": "The crawl config a new application starts from (QE platform: Administration > Applications > New application). The platform sets app and start_url; site is kept only when Site mode is chosen. deny_actions are matched as parts of an element's text, so a short word blocks more than it names: pay would block Payment and PayPal. The applications under test are shared, so a new application starts read-only: every control whose text names a write (save, submit, send, approve, transfer ...) is skipped, links included (Checkout, Saved items). Remove a phrase only for an application where that write is allowed. Whatever is clicked, a call it makes that may change data (anything but GET, HEAD, OPTIONS) is not sent while exploring, and is listed in the page's crawl report as blocked; set allow_write_requests to true only for an application where writes are allowed.",
+  "allow_write_requests": false,
+  "limits": {"max_states_per_page": 12, "max_actions_per_state": 15, "max_depth": 2},
+  "deny_actions": ["logout", "log out", "sign out", "delete", "remove", "place order", "pay now", "submit payment", "unsubscribe",
+                   "save", "submit", "confirm", "approve", "reject", "transfer", "send", "create", "update", "apply",
+                   "purchase", "buy now", "checkout", "cancel order", "close account", "reset"],
+  "site": {"max_pages": 20, "max_pages_per_template": 2}
+}

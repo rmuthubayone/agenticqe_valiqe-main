@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Records</title></head>
+<body>
+<h1>Records</h1>
+<a href="list.html">All records</a>
+<ul id="items"></ul>
+<button id="more" type="button">Load more</button>
+<nav aria-label="Pages" id="pages"></nav>
+<script>
+  // Paging (?page=N) and a "Load more" button: GAP-10 fixture, served on 127.0.0.1 only.
+  const page = Number(new URLSearchParams(location.search).get("page") || 1);
+  const list = document.getElementById("items");
+  let shown = 0;
+  function add(count) {
+    for (let i = 0; i < count; i++) {
+      shown++;
+      const id = (page - 1) * 100 + shown;
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `detail.html?id=${id}`;
+      link.textContent = `Record ${id}`;
+      item.appendChild(link);
+      list.appendChild(item);
+    }
+  }
+  add(5);
+  document.getElementById("more").addEventListener("click", () => add(5));
+  const nav = document.getElementById("pages");
+  if (page > 1) nav.insertAdjacentHTML("beforeend", `<a href="list.html?page=${page - 1}" rel="prev">Previous</a> `);
+  for (let n = 1; n <= 3; n++) {
+    nav.insertAdjacentHTML("beforeend", n === page ? `<span>${n}</span> ` : `<a href="list.html?page=${n}">${n}</a> `);
+  }
+  if (page < 3) nav.insertAdjacentHTML("beforeend", `<a href="list.html?page=${page + 1}">Next</a>`);
+</script>
+</body>
+</html>

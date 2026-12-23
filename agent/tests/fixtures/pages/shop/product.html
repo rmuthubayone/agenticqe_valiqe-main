@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sample item</title>
+<style>#minicart[hidden] { display: none; }</style></head>
+<body>
+<main>
+  <h1>Sample item</h1>
+  <button id="add" onclick="document.cookie = 'cart=1; path=/'; document.getElementById('minicart').hidden = false;">Add to cart</button>
+</main>
+<!-- The mini-cart flyout opens outside the page content, like on real shops. -->
+<div id="minicart" role="dialog" aria-label="Cart" hidden><p>1 item in your cart</p><a href="/shop/checkout.html">Checkout</a></div>
+</body></html>

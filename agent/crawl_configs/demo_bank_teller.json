@@ -1,0 +1,36 @@
+{
+  "//": "Demo Bank Teller Workstation (Demo-Bank project, npm run dev:teller): branch, operations console and administration. Signed in as the seeded admin (sees every menu). The sign-in token lives in sessionStorage: the saved session carries it.",
+  "app": "demo_bank_teller",
+  "title": "Bank - Teller",
+  "start_url": "http://localhost:5174/",
+  "credentials_file": "demo_bank.secrets.json",
+  "identity": "admin",
+  "identities": {
+    "admin": {
+      "login_url": "http://localhost:5174/login",
+      "login": [
+        {"type": "fill", "target": {"css": "input[name='username']"}, "value": "admin"},
+        {"type": "fill", "target": {"css": "input[name='password']"}, "value": "${secret:password}"},
+        {"type": "click", "target": {"css": "button[type='submit']"}}
+      ],
+      "signed_in": {"text": "Sign out"}
+    }
+  },
+  "//pages": "The login page, crawled signed out: a signed-in crawl never sees it (the start page goes to the home page).",
+  "pages": [
+    {"name": "login", "url": "http://localhost:5174/login", "identity": null}
+  ],
+  "//data_kinds": "Values the tests click that change from run to run: account numbers, customer numbers, application references.",
+  "data_kinds": {
+    "account": {"step_words": ["account", "accounts"], "element_words": ["account", "accounts"]},
+    "customer": {"step_words": ["customer", "customers"], "element_words": ["customer", "customers"]},
+    "application": {"step_words": ["application", "applications"], "element_words": ["application", "applications"]}
+  },
+  "limits": {"max_states_per_page": 12, "max_actions_per_state": 15, "max_depth": 2},
+  "//deny_actions": "Nothing that changes data: approvals, retries, jobs, reconciliation, failure injection, policies (Save), products (activate), customers, accounts, transfers, demo reset, watchlist ('add entry' both opens the form and submits it). 'save' also blocks clicks on text containing Savings: those pages are still found from their links.",
+  "deny_actions": ["logout", "log out", "sign out", "delete", "remove", "reset", "approve", "reject", "decline",
+                   "submit", "send ", "retry", "run job", "run now", "run reconciliation", "enable", "disable",
+                   "activate", "save", "update", "change status", "correct", "create", "open account", "confirm",
+                   "change password", "add account", "add entry", "start a new application", "unlock"],
+  "site": {"max_pages": 80, "max_pages_per_template": 2}
+}

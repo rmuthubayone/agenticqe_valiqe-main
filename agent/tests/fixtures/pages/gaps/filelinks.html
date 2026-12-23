@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Documents</title></head>
+<body>
+<main>
+  <h1>Documents</h1>
+  <a href="export/orders">Export orders</a>
+  <a href="feed/summary">Summary feed</a>
+  <a href="files/document.pdf">Document</a>
+  <a href="other.html">Help</a>
+  <button id="get" type="button">Get summary</button>
+</main>
+<script>
+// A button that downloads a file the page makes (the browser's download event, no link to it).
+document.getElementById('get').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['total 5\n'], {type: 'text/plain'}));
+  link.download = 'summary.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+});
+</script>
+</body></html>

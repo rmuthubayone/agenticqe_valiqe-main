@@ -1,0 +1,8 @@
+{
+    "APP_URL": "https://shop.example.com/",
+    "EMAIL": "user@example.com",
+    "DISPLAY_NAME": "Sam",
+    "PRODUCT": "Blue Mug",
+    "SIZE": "Large",
+    "MESSAGE": "Order placed"
+}

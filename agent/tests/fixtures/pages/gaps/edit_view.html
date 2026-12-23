@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Records</title></head>
+<body>
+<main>
+  <h1>Records</h1>
+  <!-- Opens an edit view (aria-expanded: gone through right away) whose form has many fields: each value typed
+       is a state that differs from another only in the values of the same form (NEW-93). -->
+  <button id="edit" type="button" aria-expanded="false">Edit the record</button>
+  <!-- Shallow actions of the page: they add no state, but each must be tried. -->
+  <div id="toolbar">
+    <button id="sort-name" type="button">Sort by name</button>
+    <button id="sort-date" type="button">Sort by date</button>
+    <button id="print" type="button">Print</button>
+    <button id="help" type="button">Help</button>
+    <button id="reload" type="button">Reload list</button>
+    <button id="compact" type="button">Compact view</button>
+    <button id="wide" type="button">Wide view</button>
+    <button id="copy" type="button">Copy link</button>
+    <button id="read" type="button">Mark read</button>
+    <button id="unread" type="button">Mark unread</button>
+    <button id="pin" type="button">Pin</button>
+    <button id="unpin" type="button">Unpin</button>
+  </div>
+  <!-- No more than two fields share a structure: three alike would be one repeated collection in a state id. -->
+  <form id="record" hidden onsubmit="return false">
+    <button id="back" type="button">Back to the list</button>
+    <p><label>First name <input id="first" type="text"></label></p>
+    <p><label>Last name <input id="last" type="text"></label></p>
+    <div><label>Street <input id="street" type="text"></label></div>
+    <div><label>Town <input id="town" type="text"></label></div>
+    <fieldset><label>Region <input id="region" type="text"></label></fieldset>
+    <fieldset><label>Company <input id="company" type="text"></label></fieldset>
+    <section><label>Department <input id="department" type="text"></label></section>
+    <section><label>Title <input id="title" type="text"></label></section>
+    <span><label>Nickname <input id="nickname" type="text"></label></span>
+    <span><label>Remarks <textarea id="remarks"></textarea></label></span>
+  </form>
+</main>
+<script>
+const toolbar = document.getElementById('toolbar'), form = document.getElementById('record');
+const edit = document.getElementById('edit');
+function show(editing) {
+  form.hidden = !editing; toolbar.hidden = editing; edit.hidden = editing;
+  edit.setAttribute('aria-expanded', String(editing));
+}
+edit.addEventListener('click', () => show(true));
+document.getElementById('back').addEventListener('click', () => show(false));
+toolbar.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => fetch('/clicked?' + b.id)));
+// The page marks a field typed into (as many forms do): what was typed changes the page.
+document.querySelectorAll('input, textarea').forEach((f) => f.addEventListener('input', () => f.closest('label').classList.toggle('filled', !!f.value)));
+</script>
+</body></html>

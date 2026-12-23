@@ -1,0 +1,8 @@
+{
+  "name": "valiqe",
+  "private": true,
+  "description": "Node packages VALIQE's own tests need: the generated Playwright tests read test data with exceljs. Install with: npm ci",
+  "devDependencies": {
+    "exceljs": "4.4.0"
+  }
+}

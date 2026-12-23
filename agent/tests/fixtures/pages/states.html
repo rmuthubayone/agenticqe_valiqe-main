@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>States</title></head>
+<body>
+<nav><a href="other.html">Other page</a> <a href="https://example.org/">Partner site</a></nav>
+<main>
+  <h1>States page</h1>
+  <div role="tablist">
+    <button role="tab" id="tab1" aria-selected="true">Overview</button>
+    <button role="tab" id="tab2" aria-selected="false">Details</button>
+  </div>
+  <section id="panel"><h2>Overview panel</h2></section>
+  <label><input type="checkbox" id="agree"> I agree</label>
+  <button id="open">Open help</button>
+  <button id="danger">Delete account</button>
+</main>
+<script>
+const tabs = [document.getElementById('tab1'), document.getElementById('tab2')];
+tabs.forEach((tab) => tab.addEventListener('click', () => {
+  tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+  document.getElementById('panel').innerHTML = `<h2>${tab.textContent} panel</h2>`;
+}));
+document.getElementById('open').addEventListener('click', () => {
+  if (document.querySelector('[role=dialog]')) return;
+  const d = document.createElement('div');
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-label', 'Help');
+  d.innerHTML = '<p>Help text</p><button id="close">Close help</button>';
+  document.body.appendChild(d);
+  document.getElementById('close').addEventListener('click', () => d.remove());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') d.remove(); }, { once: true });
+});
+document.getElementById('danger').addEventListener('click', () => fetch('/clicked?name=danger'));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+const fs=require('fs'); const {stripTypeScriptTypes}=require('node:module');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const grab=(start,endMark)=>{const i=src.indexOf(start); const j=src.indexOf(endMark,i); return src.slice(i,j);};
+let code=src.split('\n').find(l=>l.startsWith('const PLACEHOLDER'))+'\n';
+code+=grab('export function placeholderPlaces','export function selectorChain');
+code+=grab('export function regexEscape','/** The value of a labelled text');
+code=stripTypeScriptTypes(code.replace(/export /g,''),{mode:'strip'});
+eval(code+';globalThis.__m={fill,regexEscape}');
+const m=globalThis.__m;
+const sel='role=checkbox[name=/{{account_type_pattern}}/i] >> visible=true >> nth=0';
+for (const v of ['Everyday Checking','A/B (2)']) console.log(JSON.stringify(m.fill(sel,{account_type_pattern:m.regexEscape(v)})));

@@ -1,0 +1,15 @@
+{
+  "_note": "The fix types the supervisor's Claude check may propose (ARC-52). stages: per checked stage, the types it may propose; changes: the stage whose output each type changes. 'none' is always allowed. The schema sent to Claude and the check of its answer both read this file.",
+  "stages": {
+    "route": ["unbind", "unplace"],
+    "plan": ["rename", "use_capability"],
+    "locate": ["choose", "no_match", "drop_pre_action"],
+    "pages": ["move_keyword"],
+    "generate": ["rename", "choose", "no_match", "drop_pre_action", "move_keyword"],
+    "run": ["unbind", "unplace", "choose", "no_match", "drop_pre_action"]
+  },
+  "changes": {
+    "unbind": "route", "unplace": "route", "rename": "plan", "use_capability": "plan",
+    "choose": "locate", "no_match": "locate", "drop_pre_action": "locate", "move_keyword": "pages"
+  }
+}

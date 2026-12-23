@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Feed</title>
+<style>.row { height: 200px; border-bottom: 1px solid #ccc; }</style></head>
+<body>
+<h1>Feed</h1>
+<div id="feed"></div>
+<script>
+  // A list that loads more rows when the reader reaches its end, three times: GAP-10 fixture.
+  const feed = document.getElementById("feed");
+  let batches = 0, loading = false;
+  function add() {
+    for (let i = 0; i < 10; i++) {
+      const id = feed.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<a href="entry.html?id=${id}">Entry ${id}</a>`;
+      feed.appendChild(row);
+    }
+    loading = false;
+  }
+  add();
+  window.addEventListener("scroll", () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 50;
+    if (end && !loading && batches < 3) {
+      batches++;
+      loading = true;
+      setTimeout(add, 150);
+    }
+  });
+</script>
+</body>
+</html>

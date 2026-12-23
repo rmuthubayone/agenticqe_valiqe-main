@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popup flow shop</title>
+<style>
+  #shipping { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 10; }
+  #shipping .box { background: #fff; margin: 60px auto; width: 480px; padding: 16px; }
+</style>
+</head>
+<body>
+<!-- A shop whose home page opens with a shipping popup (on every visit).
+     Its "Shipping rates" link is the only one to rates.html, and that page
+     sends a visitor who did not come through the popup back home. -->
+<main><h1>Popup flow shop</h1><p>Welcome to the shop.</p></main>
+<div id="shipping" role="dialog" aria-modal="true" aria-label="We ship to India">
+  <div class="box">
+    <h2>We ship to India</h2>
+    <a href="rates.html" onclick="sessionStorage.setItem('via', 'popup')">Shipping rates</a>
+    <button type="button" onclick="document.getElementById('shipping').remove()">Continue to shop</button>
+  </div>
+</div>
+</body>
+</html>

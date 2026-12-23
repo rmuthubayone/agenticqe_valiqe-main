@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Account</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  [hidden] { display: none !important; }
+  /* An application's frame: a bar along the top, a bar down the left side, both fixed and small. */
+  .top { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #eee; z-index: 5;
+         display: flex; gap: 16px; align-items: center; padding: 0 16px; }
+  .side { position: fixed; top: 56px; left: 0; bottom: 0; width: 220px; background: #f6f6f6; z-index: 5;
+          padding: 8px; box-sizing: border-box; }
+  /* A floating help box marked as an aside (a landmark), lying over the page. */
+  .help { position: fixed; right: 24px; bottom: 24px; width: 220px; padding: 8px; background: #fff;
+          border: 1px solid #333; z-index: 6; }
+  /* The page's content runs under the bars: its padding lies beneath them. */
+  .body { padding: 72px 16px 16px 240px; min-height: 900px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <span>Pay later on every order</span>
+    <button id="cart" type="button">Cart</button>
+  </div>
+  <div class="side">
+    <h2>Payments and corrections</h2>
+    <p>Last updated today</p>
+    <button id="orders" type="button">Orders</button>
+  </div>
+  <aside class="help">
+    <p>Questions about payments?</p>
+    <button id="chat" type="button">Chat</button>
+  </aside>
+  <div class="body">
+    <main>
+      <h1>Account</h1>
+      <p>The account's overview.</p>
+      <button id="redraw" type="button">Next view</button>
+      <p id="result">none</p>
+    </main>
+  </div>
+</div>
+<script>
+const app = document.getElementById('app');
+const wire = () => {
+  for (const id of ['cart', 'orders', 'chat']) {
+    document.getElementById(id).addEventListener('click', () => {
+      fetch('/clicked?' + id);
+      document.getElementById('result').textContent = id;
+    });
+  }
+  // A single-page application's next view: the whole page drawn anew, its bars too.
+  document.getElementById('redraw').addEventListener('click', () => {
+    app.innerHTML = app.innerHTML.replace("The account's overview.", 'The next view.');
+    wire();
+  });
+};
+wire();
+</script>
+</body></html>

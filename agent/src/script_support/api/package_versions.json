@@ -1,0 +1,4 @@
+{"//": "Packages of a generated API test project's requirements.txt, with the versions VALIQE is tested with (the pins of pyproject.toml: its dependencies and robot extra). A line without a version is a package the tested environment does not install; update these together with pyproject.toml.",
+ "robot": ["robotframework==7.5", "requests==2.34.2"],
+ "pytest": ["pytest==9.2.0", "requests==2.34.2"],
+ "playwright": ["pytest==9.2.0", "playwright==1.63.0"]}

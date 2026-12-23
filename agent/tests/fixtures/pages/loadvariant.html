@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Load variant</title></head>
+<body>
+<!-- The page as it opens: its banner is named by the server - one name while the page is
+     first opened, another once it has been acted on (an A/B test, a promotion that changed),
+     so the state the page opened in never comes back. Each "Show" button adds a control (a
+     new state a reload cannot undo) and reports the click. -->
+<main>
+  <h1>Load variant</h1>
+  <div id="banner"></div>
+  <button id="a">Show alpha</button>
+  <div><button id="b">Show beta</button></div>
+  <p><button id="c">Show gamma</button></p>
+  <section><button id="d">Show delta</button></section>
+</main>
+<script>
+  fetch('/variant-word').then((r) => r.text()).then((word) => {
+    document.getElementById('banner').innerHTML = '<h2>' + word + '</h2>';
+  });
+  for (const id of ['a', 'b', 'c', 'd']) {
+    const show = document.getElementById(id);
+    show.addEventListener('click', () => {
+      fetch('/clicked?' + id);
+      show.insertAdjacentHTML('afterend', '<button>Shown ' + id + '</button>');
+    });
+  }
+</script>
+</body></html>

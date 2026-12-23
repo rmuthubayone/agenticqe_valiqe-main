@@ -1,0 +1,42 @@
+{
+  "_about": "API test generation (agent/src/api_requirements.py: layer 1, AI - requirement documents to API test cases; agent/src/api_test_generator.py: layer 2, code - cases to tests). \"defaults\" apply to every project; a project's own value wins. Relative paths are relative to this file's folder.",
+  "defaults": {
+    "_targets": "Which frameworks to write, as a project's own \"targets\" list (pytest: pytest + requests; playwright: pytest + Playwright's APIRequestContext, Python). Without one, the API target of the project's \"framework\" (a framework map's name: pytest, playwright-py), else pytest - one language only, chosen from the framework maps' \"api\" blocks. robot and playwright-ts are written only when named: they are not on the supported list.",
+    "timeout_s": 30,
+    "_timeout_s": "Seconds one request may take.",
+    "poll_interval_s": 1,
+    "_poll_interval_s": "Seconds between the tries of a step that polls (poll.until).",
+    "robot_inline_body_chars": 400,
+    "_robot_inline_body_chars": "A request body longer than this (as compact JSON) goes to robot/payloads/ and the step names the file.",
+    "python_line_chars": 100,
+    "include_with_errors": false,
+    "_include_with_errors": "true: a case the checks find errors in (an unknown value, a request the API does not have) is generated anyway.",
+    "allow_writes": true,
+    "_allow_writes": "true (the default): a case that changes data (create, submit, change, delete) is generated as a runnable test like any other. false: such a case is generated skipped, with the reason. Only the default for an environment that has no own setting: each environment of an application says whether API tests may change data there (Applications & environments).",
+    "read_only_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "_read_only_methods": "The HTTP methods that never change data.",
+    "read_only_requests": [],
+    "_read_only_requests": "Requests of another method that change nothing, as \"METHOD /path\" (a sign-in: \"POST /auth/login\").",
+    "requirements_model": {
+      "_about": "Layer 1 (AI) settings. A project's requirements is its list of requirement documents.",
+      "activity": "api_cases",
+      "_activity": "The model of layer 1: this activity in agent/model_config.json (use: claude or local).",
+      "max_chars_per_call": 30000,
+      "_max_chars_per_call": "A requirement document longer than this is read in parts (by its headings), one model call per part.",
+      "fix_rounds": 1,
+      "_fix_rounds": "Times a case the checks find errors in goes back to the model with them; still wrong after: kept with status NEEDS_REVIEW and not generated.",
+      "max_cases_per_call": 20,
+      "case_id_prefix": "API",
+      "environment_values_shown": false,
+      "_environment_values_shown": "false: the model sees the environment file's names only; true: also its values (never put secrets there).",
+      "context_sections": [],
+      "_context_sections": "Headings (or parts of them) whose sections every model call gets besides its own part: the users and test data, the business rules, the error codes the cases need wherever the document lists them."
+    }
+  },
+  "projects": {},
+  "//projects": "Add your API projects in this installation's own copy of this file (the installation home's config folder)."
+}

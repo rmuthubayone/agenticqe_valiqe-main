@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALIQE Wireframe</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --side:#1f2430; --side-text:#c9cfdb; --side-muted:#7d8597;
+  --text:#1d2230; --muted:#6b7280; --line:#dfe3ea; --accent:#3b6ef5; --accent-soft:#e8eefe;
+  --ok:#2e9d5b; --warn:#d99a1e; --bad:#d64545; --idle:#b8bfcc; --anno:#c2410c;
+}
+:root[data-theme="dark"]{
+  --bg:#12151c; --panel:#1b1f29; --side:#0d1017; --side-text:#c9cfdb; --side-muted:#6b7385;
+  --text:#e6e9ef; --muted:#9aa3b2; --line:#2c3241; --accent:#6b93ff; --accent-soft:#22304f;
+  --idle:#4a5163; --anno:#fb923c;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+/* sidebar */
+.side{background:var(--side);color:var(--side-text);padding:14px 10px;overflow-y:auto;max-height:100vh;position:sticky;top:0}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 12px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700}
+.brand b{display:block;color:#fff}.brand small{color:var(--side-muted);letter-spacing:.08em;font-size:10px}
+.appcard{border:1px solid #333a4a;border-radius:8px;padding:10px;margin:0 4px 12px;font-size:12px}
+.appcard .lbl{color:var(--side-muted);font-size:10px;letter-spacing:.08em}
+.appcard b{color:#fff;display:block;font-size:13px}
+.appcard .ok{color:#5bd38a}
+.sec{margin-top:10px}
+.sec>button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:6px 8px;color:#fff;font-weight:600;font-size:13px;box-sizing:border-box;border-radius:6px}
+.sec>button:hover{background:#ffffff10}
+.sec ul{list-style:none;margin:2px 0 0;padding:0}
+.sec li a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px 5px 20px;border-radius:6px;font-size:13px;color:var(--side-text)}
+.sec li a:hover{background:#ffffff10}
+.sec li a.on{background:var(--accent);color:#fff}
+.sec.closed ul{display:none}
+.pri{font-size:9.5px;padding:1px 6px;border-radius:9px;white-space:nowrap;border:1px solid currentColor;opacity:.9}
+.pri.MVP{color:#5bd38a}.pri.P1{color:#7fa4ff}.pri.P2{color:#c9a0ff}.pri.Later{color:#f0b35a}.pri.NS{color:#8b93a5}
+/* main */
+.main{min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.crumb{color:var(--muted);font-size:13px;flex:1;min-width:200px}.crumb b{color:var(--text)}
+select,.btn,input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+.btn{cursor:pointer}.btn.pri-a{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.icon{padding:5px 9px}
+.page{padding:18px 20px 40px}
+h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs span{padding:6px 0;color:var(--muted)}.tabs span.on{color:var(--accent);border-bottom:2px solid var(--accent);font-weight:600}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:2fr 1fr}.g11{grid-template-columns:1fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative;min-width:0}
+.card h3{margin:0 0 10px;font-size:14px}
+.kpi .v{font-size:26px;font-weight:700}.kpi .l{color:var(--muted);font-size:12px}.kpi .d{font-size:11px;color:var(--ok)}
+.fresh{font-size:11px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.tw{overflow-x:auto}
+.st{font-size:11px;padding:2px 7px;border-radius:9px;color:#fff}
+.st.PASS,.st.DONE,.st.ok{background:var(--ok)}.st.FAIL{background:var(--bad)}.st.WARN,.st.RUNNING{background:var(--warn)}
+.st.NR,.st.QUEUED{background:var(--idle)}.st.NB{background:#8a6ad1}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--ok) 0 68%,var(--warn) 0 76%,var(--bad) 0 84%,var(--idle) 0);display:grid;place-items:center;flex:none}
+.donut div{width:84px;height:84px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:18px}
+.legend span{display:block;font-size:13px;margin:4px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.feed div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}.feed small{color:var(--muted)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chip{font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line)}
+.chip.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.chip.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.chip.run{background:var(--warn);color:#fff;border-color:var(--warn)}
+pre.log{background:#0d1017;color:#cbd5e1;border-radius:8px;padding:10px;font-size:12px;overflow-x:auto;margin:0}
+.ph{border:2px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
+.ph h2{color:var(--text);margin:6px 0}
+.ph ul{text-align:left;display:inline-block;margin:10px 0 0}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:12px;color:var(--muted);font-size:12px;text-align:center}
+.anno{position:absolute;top:-9px;right:-6px;background:var(--anno);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:9px;z-index:3}
+.annot-off .anno{display:none}
+.rel{position:relative}
+.toggle{display:inline-block;width:32px;height:18px;border-radius:9px;background:var(--ok);position:relative;vertical-align:middle}
+.toggle::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.toggle.off{background:var(--idle)}.toggle.off::after{right:auto;left:2px}
+.note{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:12px}
+/* job tray */
+.tray{position:fixed;top:0;right:0;width:380px;max-width:100%;height:100vh;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px #0002;padding:16px;transform:translateX(100%);transition:.2s;z-index:20;overflow-y:auto}
+.tray.open{transform:none}
+.job{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:13px}
+.job .h{display:flex;justify-content:space-between;align-items:center}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g11,.g3{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.top{position:static}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">Q</div><div><b>BayOne VALIQE</b><small>AGENT-POWERED ASSURANCE</small></div></div>
+    <div class="appcard rel"><span class="anno">4.0.2</span>
+      <div class="lbl">ACTIVE APPLICATION</div>
+      <b>Web Store (sample)</b>
+      <div><span class="ok">●</span> Last crawl 06 Oct · Last run 07 Oct</div>
+      <div style="color:var(--side-muted)">412 states · 38 tests · 9 runs</div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main">
+    <header class="top rel">
+      <span class="anno" style="left:8px;right:auto;top:2px">4.0.4</span>
+      <div class="crumb" id="crumb"></div>
+      <label class="rel"><span class="anno">4.0.3</span><select title="Environment"><option>QA</option><option>Staging</option><option>Production</option></select></label>
+      <span class="rel"><span class="anno">4.0.5</span>
+        <button class="btn" data-job="Crawl">▶ Crawl</button>
+        <button class="btn" data-job="Orchestrate">⚙ Orchestrate</button>
+        <button class="btn pri-a" data-job="Run tests">▶ Run tests</button>
+      </span>
+      <button class="btn rel" id="exportBtn"><span class="anno">4.0.6</span>Export ▾</button>
+      <button class="btn icon rel" id="trayBtn" title="Jobs"><span class="anno">4.0.8</span>☰ Jobs <b id="jobCount">1</b></button>
+      <button class="btn icon rel" id="themeBtn" title="Theme"><span class="anno">4.0.7</span>◐</button>
+      <button class="btn icon" title="Help">?</button>
+      <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="annoChk" checked> Plan IDs</label>
+    </header>
+    <section class="page" id="page"></section>
+  </main>
+</div>
+
+<aside class="tray" id="tray">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Jobs</h3><button class="btn icon" id="trayClose">✕</button></div>
+  <p class="sub" style="margin-top:4px">Crawl, Orchestrate and Run are separate jobs. Each runs as its own process.</p>
+  <div id="jobs"></div>
+</aside>
+
+<script>
+const NAV = [
+  {id:"cc", name:"Command Center", items:[
+    ["portfolio","Application portfolio","P1","4.1.1"],["alerts","Cross-app alerts","NS","4.1.2"],["activity","Recent agent activity","P1","4.1.3"]]},
+  {id:"bpi", name:"Business Process Intelligence", items:[
+    ["intake","Requirements intake","Later","4.2.1"],["req","Requirements analysis","Later","4.2.2"],["mining","Process mining","Later","4.2.3"],
+    ["scen","Scenarios & coverage","Later","4.2.4"],["gen","Test generation inbox","Later","4.2.5"]]},
+  {id:"disc", name:"Application Discovery", items:[
+    ["crawl","Crawl jobs","MVP","4.3.1"],["map","Application map","P1","4.3.2"],["flows","Flow explorer","NS","4.3.3"],
+    ["elements","Element catalog","P1","4.3.4"],["health","Crawl health and locators","NS","4.3.5"],["config","Crawl configuration","P1","4.3.6"]]},
+  {id:"build", name:"Automation Build", items:[
+    ["builds","Build jobs","MVP","4.4.1"],["data","Test data","P1","4.4.3"],
+    ["dupes","Duplicate tests","NS","4.4.5"]]},
+  {id:"exec", name:"Execution", items:[
+    ["runs","Run jobs","MVP","4.5.1"],["results","Run results","P1","4.5.2"],["triage","Failure triage","P1","4.5.3"],
+    ["env","Environment readiness","P1","4.5.4"],["approvals","Approvals (administrators only)","P1","4.5.9"],["flaky","Flakiness & quarantine","NS","4.5.5"],["select","Change-based selection","NS","4.5.6"]]},
+  {id:"ins", name:"Insights", items:[
+    ["appkpi","Application KPIs","P1","4.6.1"],["feed","Intelligence feed","P1","4.6.2"],["solkpi","Solution KPIs","Later","4.6.3"],
+    ["change","Change & impact analysis","P1","4.6.4"],["telemetry","Execution telemetry","NS","4.6.5"],["reports","Reports","NS","4.6.6"]]},
+  {id:"admin", name:"Administration", items:[
+    ["apps","Applications & environments","P1","4.7.1"],["agents","Agent configuration","P1","4.7.2"],["models","Models","P1","4.7.3"],
+    ["audit","Audit log","P1","4.7.4"],["settings","Platform settings","P1","4.7.5"],["connectors","Connectors","P2","4.7.6"]]}
+];
+const PRI_LABEL = {MVP:"MVP",P1:"P1",P2:"P2",Later:"Later",NS:"Not set"};
+
+const DESC = {
+  alerts:["Most important events from all applications, filtered by severity.",["Flow broke / coverage dropped / run failed / crawl errors","Severity filter, link to the source application"]],
+  activity:["Latest crawls, builds and runs across applications.",["Job kind, application, status, duration","Link to job detail and its outcome records"]],
+  intake:["Bring requirements in: user stories, Excel workbooks, documents.",["Upload or paste; Jira later (P2)","Dedup and versioning of requirements"]],
+  mining:["Application-agnostic process mining from crawler journeys and test runs.",["Flows, variants, frequencies","Deviations: runs that left their expected path","Usage logs as an optional later source"]],
+  scen:["Traceability between requirements, application flows and tests.",["Requirement ↔ flow ↔ test matrix","Uncovered requirements and flows"]],
+  gen:["Draft tests for gaps, waiting for human approval.",["Approve / edit / reject","Every step shows its evidence: observed / reference / story"]],
+  map:["Inventory of pages and states found by the crawler.",["Screenshot per state","States per page, first and last seen"]],
+  flows:["Interactive state graph of the application.",["Click a state: screenshot, elements, tests that touch it","Highlight a test's path"]],
+  elements:["Elements per page, with locator stability over runs.",["Element kind, label, locator","Located / NO_MATCH history, unused elements"]],
+  approvals:["Runs that wait for an administrator's decision.",["Only administrators see this menu and decide"]],
+  health:["Problems the crawler saw while exploring, and the tests' locators.",["Findings tab: console errors, HTTP 4xx/5xx, broken links, slow pages","Locators tab: each test locator's health and proposed fixes, approved by a person allowed to fix locators"]],
+  config:["The crawl configuration of this application (read-only).",["Limits, deny actions, identities (secrets shown as references only)"]],
+  data:["Test inputs per test.",["Inputs from test cases, generated values by field kind","Secrets always redacted"]],
+  dupes:["Tests that duplicate or overlap each other.",["Exact and near duplicates, merge suggestions"]],
+  results:["Per-step results of a run.",["PASS / FAIL / WARN / NOT RUN / NOT BUILT","Failing keyword, what locate said, screenshot"]],
+  triage:["Failures grouped by likely cause.",["Locator broken / application changed / data / environment","Evidence for each classification"]],
+  env:["Is the environment ready to run?",["Application reachable, sign-in works, config valid, Ollama up"]],
+  flaky:["Tests whose result changes without a change in the app.",["Flakiness score, quarantine toggle"]],
+  select:["Run only the tests affected by a change.",["Uses the crawl diff and the coverage mapping"]],
+  feed:["Stream of events from all stages.",["New state found, flow broken, coverage dropped, job finished"]],
+  change:["What changed between two crawls and which tests it affects.",["New / removed / changed states","Impacted tests, suggested run set"]],
+  telemetry:["Execution trends over time.",["Pass rate, duration, failures per page and flow"]],
+  reports:["Written reports.",["Scheduled report export"]],
+  apps:["Add and edit applications and their environments.",["URL, crawl config editor, identities","Secrets only as ${secret:...} references"]],
+  models:["The local model service.",["Ollama status, installed models, latency","Fallback mode when the model is down"]],
+  audit:["Every agent action with inputs, outputs and evidence.",["Read from the outcome ledger","Filter by job, agent, test"]],
+  settings:["Platform-wide settings.",["Paths, retention, schedules"]],
+  connectors:["External systems (P2).",["Jira, Zephyr Scale","Connector SDK: credentials, sync, health"]]
+};
+
+const SCREENS = {};
+const A = id => `<span class="anno">${id}</span>`;
+const fresh = t => `<div class="fresh">${t}</div>`;
+
+SCREENS.portfolio = () => `
+<h1>Command Center</h1><p class="sub">All applications at a glance</p>
+<div class="grid g3">${[["Web Store (sample)","QA","412 states · 38 tests","86%","ok"],["Book Catalog (sample)","QA","57 states · 6 tests","100%","ok"],["Practice App (sample)","Staging","130 states · 0 tests","—","NR"]]
+ .map(a=>`<div class="card rel">${A("4.1.1")}<h3>${a[0]}</h3><div class="sub" style="margin:0">${a[1]} · ${a[2]}</div>
+ <div style="display:flex;justify-content:space-between;margin-top:10px"><span>Last run pass rate</span><b>${a[3]}</b></div>
+ ${a[3]==="—"?`<div class="empty" style="margin-top:8px">No tests yet. Next step: <b>Orchestrate</b></div>`:fresh("from run of 07 Oct")}</div>`).join("")}</div>
+<div class="grid g11" style="margin-top:12px">
+ <div class="card rel">${A("4.1.2")}<h3>Cross-app alerts</h3><div class="feed">
+  <div><span>⚠ Checkout flow failing in Web Store</span><small>2h</small></div>
+  <div><span>⚠ 14 states removed since last crawl (Book Catalog)</span><small>1d</small></div></div></div>
+ <div class="card rel">${A("4.1.3")}<h3>Recent agent activity</h3><div class="tw"><table>
+  <tr><th>Job</th><th>App</th><th>Status</th><th>Took</th></tr>
+  <tr><td>Run tests</td><td>Web Store</td><td><span class="st RUNNING">RUNNING</span></td><td>3m</td></tr>
+  <tr><td>Orchestrate</td><td>Web Store</td><td><span class="st DONE">DONE</span></td><td>11m</td></tr>
+  <tr><td>Crawl</td><td>Book Catalog</td><td><span class="st DONE">DONE</span></td><td>42m</td></tr></table></div></div>
+</div>`;
+
+SCREENS.crawl = () => `
+<h1>Crawl jobs</h1><p class="sub">Discover the application: pages, states and transitions</p>
+<div class="card rel" style="margin-bottom:12px">${A("4.3.1")}
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <label>Config <select><option>web_store.json</option></select></label>
+  <label>Mode <select><option>Site</option><option>Single page</option><option>Journey</option></select></label>
+  <label>Identity <select><option>none</option><option>customer</option></select></label>
+  <label>Max hours <input value="2" size="3"></label>
+  <button class="btn pri-a" data-job="Crawl">▶ Start crawl</button></div></div>
+<div class="grid g2">
+ <div class="card"><h3>History</h3><div class="tw"><table>
+  <tr><th>Started</th><th>Mode</th><th>Status</th><th>Pages</th><th>States</th><th>Transitions</th><th>New / removed</th><th>Took</th></tr>
+  <tr><td>06 Oct 10:12</td><td>Site</td><td><span class="st DONE">DONE</span></td><td>24</td><td>412</td><td>1,180</td><td>+31 / −4</td><td>1h 42m</td></tr>
+  <tr><td>29 Sep 09:01</td><td>Site</td><td><span class="st DONE">DONE</span></td><td>22</td><td>385</td><td>1,090</td><td>—</td><td>1h 35m</td></tr>
+  <tr><td>28 Sep 17:40</td><td>Journey</td><td><span class="st FAIL">FAIL</span></td><td>3</td><td>11</td><td>14</td><td>—</td><td>6m</td></tr></table></div></div>
+ <div class="card"><h3>Selected job: 06 Oct 10:12</h3><pre class="log">[10:12] crawl started (site mode, 4 workers)
+[10:14] page Home: 18 states
+[10:51] round 2: 3 pages still missing states
+[11:54] done: 24 pages, 412 states
+[11:54] ingested 1 crawl outcome, 412 state records</pre>
+ <p class="fresh">Output folder and every record kept as evidence in the outcome ledger.</p></div>
+</div>`;
+
+const stages = ["prune","merge","plan","locate","pages","generate"];
+const chipRow = arr => `<div class="chips">${stages.map((s,i)=>`<span class="chip ${arr[i]||""}">${s}</span>`).join("")}</div>`;
+SCREENS.builds = () => `
+<h1>Build jobs</h1><p class="sub">Orchestrator: turn test cases into Robot scripts. Running tests is a separate job.</p>
+<div class="card rel" style="margin-bottom:12px">${A("4.4.1")}
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <label>Tests <select><option>All tests (38)</option><option>Changed since last build</option><option>Pick…</option></select></label>
+  <label>Scans <select><option>Latest crawl (06 Oct)</option></select></label>
+  <label>Start at <select>${stages.map(s=>`<option>${s}</option>`).join("")}</select></label>
+  <button class="btn pri-a" data-job="Orchestrate">⚙ Start build</button></div></div>
+<div class="card"><h3>Build of 07 Oct 08:30 · 38 tests · 35 built · 3 with issues</h3><div class="tw"><table>
+ <tr><th>Test</th><th>Stages</th><th>Steps located</th><th>Result</th><th>Took</th></tr>
+ <tr><td>Add product to cart</td><td>${chipRow(["ok","ok","ok","ok","ok","ok"])}</td><td>9 / 9</td><td><span class="st DONE">BUILT</span></td><td>78s</td></tr>
+ <tr><td>Change shipping country</td><td>${chipRow(["ok","ok","ok","bad"])}</td><td>6 / 8 (2 NO_MATCH)</td><td><span class="st FAIL">ISSUES</span></td><td>51s</td></tr>
+ <tr><td>Search by keyword</td><td>${chipRow(["ok","ok","run"])}</td><td>—</td><td><span class="st RUNNING">RUNNING</span></td><td>…</td></tr></table></div>
+ <p class="fresh">Click a test to see each stage's inputs, outputs, warnings and model calls.</p></div>`;
+
+SCREENS.runs = () => `
+<h1>Run jobs</h1><p class="sub">Execute built scripts and record results per step</p>
+<div class="card rel" style="margin-bottom:12px">${A("4.5.1")}
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <label>Suite <select><option>All built tests (35)</option><option>Failed last time (4)</option></select></label>
+  <label>Mode <select><option>Live</option><option>Dry run</option></select></label>
+  <label>Browser <select><option>Headless</option><option>Headed</option></select></label>
+  <label>Parallel <input value="2" size="2"></label>
+  <button class="btn pri-a" data-job="Run tests">▶ Start run</button></div></div>
+<div class="grid g11">
+ <div class="card"><h3>History</h3><div class="tw"><table>
+  <tr><th>Started</th><th>Tests</th><th>Status</th><th>Pass</th><th>Fail</th><th>Took</th></tr>
+  <tr><td>07 Oct 14:05</td><td>35</td><td><span class="st RUNNING">RUNNING</span></td><td>21</td><td>2</td><td>…</td></tr>
+  <tr><td>07 Oct 09:10</td><td>35</td><td><span class="st DONE">DONE</span></td><td>30</td><td>5</td><td>18m</td></tr></table></div></div>
+ <div class="card rel">${A("4.5.2 · P1")}<h3>Steps of “Change shipping country” (07 Oct 09:10)</h3><div class="tw"><table>
+  <tr><th>#</th><th>Step</th><th>Result</th></tr>
+  <tr><td>1</td><td>Open home page</td><td><span class="st PASS">PASS</span></td></tr>
+  <tr><td>2</td><td>Click country selector</td><td><span class="st PASS">PASS</span></td></tr>
+  <tr><td>3</td><td>Select country ||Canada||</td><td><span class="st FAIL">FAIL</span></td></tr>
+  <tr><td>4</td><td>Verify currency is shown</td><td><span class="st NR">NOT RUN</span></td></tr></table></div></div>
+</div>`;
+
+SCREENS.appkpi = () => `
+<h1>Application KPIs</h1><p class="sub">Web Store (sample) · QA</p>
+<div class="tabs"><span class="on">Summary</span><span>Flows</span><span>Coverage</span></div>
+<div class="grid g4">
+ ${[["States discovered","412","+31 since last crawl","from crawl of 06 Oct"],["Flows","57","+3","from crawl + 9 runs"],["Last run pass rate","86%","+4 pts","from run of 07 Oct"],["Automation coverage","41%","states covered by a built test","from build of 07 Oct"]]
+  .map(k=>`<div class="card kpi rel">${A("4.6.1")}<div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div>${fresh(k[3])}</div>`).join("")}
+</div>
+<div class="grid g2" style="margin-top:12px">
+ <div class="card rel">${A("4.6.1")}<h3>Top flows by coverage</h3>
+  ${[["Home → Product → Cart",92],["Search → Results → Product",64],["Account → Sign in",47],["Cart → Checkout",18]].map(r=>`<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]}%"></i></div><b>${r[1]}%</b></div>`).join("")}
+  ${fresh("Coverage = states and transitions of the flow touched by a built test")}</div>
+ <div class="card rel">${A("4.6.1")}<h3>Flow health</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <div class="donut"><div>68%</div></div><div class="legend">
+  <span><i class="dot" style="background:var(--ok)"></i>Passing 68%</span><span><i class="dot" style="background:var(--warn)"></i>Flaky 8%</span>
+  <span><i class="dot" style="background:var(--bad)"></i>Failing 8%</span><span><i class="dot" style="background:var(--idle)"></i>Untested 16%</span></div></div>
+  <h3 style="margin-top:14px" class="rel">Intelligence feed ${A("4.6.2")}</h3><div class="feed">
+  <div><span>Checkout flow failing (step 3)</span><small>2h</small></div>
+  <div><span>31 new states found on Product page</span><small>1d</small></div>
+  <div><span>Coverage dropped 2 pts after crawl</span><small>1d</small></div></div></div>
+</div>`;
+
+SCREENS.solkpi = () => `
+<h1>Solution KPIs</h1><p class="sub">How well the platform itself performs. Metrics will be defined by the owner; the data is collected from the MVP onward.</p>
+<div class="note">Every job and agent step writes to the <b>outcome ledger</b>. Any metric defined later is a query over these records, so no history is lost.</div>
+<div class="grid g4">${["Build success rate","Steps located vs NO_MATCH","Generated-script pass rate","Model schema-valid rate"].map(t=>`<div class="card kpi rel">${A("4.6.3")}<div class="l">${t}</div><div class="v" style="color:var(--muted)">—</div>${fresh("to be defined")}</div>`).join("")}</div>
+<div class="card rel" style="margin-top:12px">${A("§5")}<h3>Outcome ledger (records collected)</h3><div class="tw"><table>
+ <tr><th>Record type</th><th>Count</th><th>Last written</th><th>Example fields</th></tr>
+ <tr><td>Job</td><td>27</td><td>07 Oct 14:05</td><td>kind, app, env, start, end, exit code, status</td></tr>
+ <tr><td>Stage outcome</td><td>214</td><td>07 Oct 08:41</td><td>stage, test, status, duration, counts in/out, warnings</td></tr>
+ <tr><td>Step outcome</td><td>1,302</td><td>07 Oct 14:09</td><td>step, action, located element / NO_MATCH, run result</td></tr>
+ <tr><td>Model call</td><td>466</td><td>07 Oct 08:40</td><td>agent, model, latency, schema-valid, retry, fallback</td></tr>
+ <tr><td>Crawl outcome</td><td>3</td><td>06 Oct 11:54</td><td>pages, states, transitions, new/removed</td></tr>
+ <tr><td>Artifact</td><td>118</td><td>07 Oct 08:41</td><td>file, kind, hash, producing job</td></tr></table></div></div>`;
+
+SCREENS.agents = () => `
+<h1>Agent configuration</h1><p class="sub">Which agents run, with which model and limits. Saved as JSON config and validated on save.</p>
+<div class="card rel">${A("4.7.2")}<div class="tw"><table>
+ <tr><th>Agent</th><th>Enabled</th><th>Uses model</th><th>Model</th><th>Temperature</th><th>Timeout</th><th>Retries</th><th>Limits</th></tr>
+ <tr><td>Crawler</td><td><span class="toggle"></span></td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>max hours 2 · workers auto</td></tr>
+ <tr><td>Planner</td><td><span class="toggle"></span></td><td>Yes</td><td><select><option>qwen2.5-coder:3b</option><option>qwen2.5:7b</option></select></td><td><input value="0" size="3"></td><td><input value="120s" size="5"></td><td><input value="1" size="2"></td><td>—</td></tr>
+ <tr><td>Locator</td><td><span class="toggle"></span></td><td>Yes</td><td><select><option>qwen2.5-coder:3b</option></select></td><td><input value="0" size="3"></td><td><input value="90s" size="5"></td><td><input value="1" size="2"></td><td>top-k candidates 8</td></tr>
+ <tr><td>Robot generator</td><td><span class="toggle"></span></td><td>No</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+ <tr><td>Labeller (flows, feed text)</td><td><span class="toggle off"></span></td><td>Yes</td><td><select><option>qwen2.5-coder:3b</option></select></td><td><input value="0" size="3"></td><td><input value="30s" size="5"></td><td><input value="0" size="2"></td><td>code fallback on</td></tr>
+ <tr><td>Test generator</td><td><span class="st NR">Later</span></td><td>Yes</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table></div>
+ <div style="margin-top:10px;display:flex;gap:8px"><button class="btn pri-a">Save</button><button class="btn">Validate</button><span class="fresh">Schedules and deny lists are on the next tab.</span></div></div>`;
+
+SCREENS.req = () => `
+<div class="note"><b>Later — out of scope for the MVP.</b> Layout shown so the section's place in the product is clear.</div>
+<h1>Requirements analysis</h1><p class="sub">From requirements to testable conditions, linked to the application's flows</p>
+<div class="grid g3">
+ <div class="card rel">${A("4.2.1")}<h3>Requirements</h3><div class="feed"><div><span>US-101 Change shipping country</span></div><div><span>US-102 Guest checkout</span></div><div><span>US-103 Wishlist</span></div></div></div>
+ <div class="card rel">${A("4.2.2")}<h3>Testable conditions (US-101)</h3><div class="feed"><div><span>Country list shows supported countries</span></div><div><span>Currency changes with country</span></div><div><span>⚠ Ambiguous: “appropriate tax”</span></div></div></div>
+ <div class="card rel">${A("4.2.4")}<h3>Linked flows & tests</h3><div class="feed"><div><span>Home → Country selector</span><span class="st PASS">covered</span></div><div><span>Cart → Currency</span><span class="st NR">gap</span></div></div></div>
+</div>`;
+
+function placeholder(item, sec){
+  const d = DESC[item[0]] || ["",[]];
+  const pri = PRI_LABEL[item[2]];
+  return `<div class="ph"><span class="pri ${item[2]}" style="font-size:12px">${pri}</span>
+  <h2>${item[1]}</h2><div>${sec.name} · plan item ${item[3]}</div><p>${d[0]}</p>
+  <ul>${d[1].map(x=>`<li>${x}</li>`).join("")}</ul>
+  <p style="margin-top:14px;font-size:12px">Wireframe not drawn yet. Detailed layout follows when this item is scheduled.</p></div>`;
+}
+
+function renderNav(cur){
+  document.getElementById("nav").innerHTML = NAV.map(s=>`
+   <div class="sec" data-sec="${s.id}"><button>${s.name}<span>▾</span></button><ul>
+   ${s.items.map(i=>`<li><a href="#/${s.id}/${i[0]}" class="${cur===i[0]?"on":""}"><span>${i[1]}</span><span class="pri ${i[2]}">${PRI_LABEL[i[2]]}</span></a></li>`).join("")}
+   </ul></div>`).join("");
+  document.querySelectorAll(".sec>button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("closed"));
+}
+
+function route(){
+  const [, secId="cc", itemId="portfolio"] = (location.hash||"#/cc/portfolio").split("/");
+  const sec = NAV.find(s=>s.id===secId) || NAV[0];
+  const item = sec.items.find(i=>i[0]===itemId) || sec.items[0];
+  renderNav(item[0]);
+  document.getElementById("crumb").innerHTML = `Web Store (sample) / ${sec.name} / <b>${item[1]}</b>`;
+  document.getElementById("page").innerHTML = SCREENS[item[0]] ? SCREENS[item[0]]() : placeholder(item, sec);
+  bindJobs();
+}
+
+/* job tray */
+const JOBS = [{kind:"Run tests",status:"RUNNING",detail:"21 / 35 tests · 3m",log:"[14:08] test 23: Search by keyword"}];
+function renderJobs(){
+  document.getElementById("jobs").innerHTML = JOBS.map((j,i)=>`<div class="job"><div class="h"><b>${j.kind}</b><span class="st ${j.status}">${j.status}</span></div>
+   <div class="fresh">${j.detail}</div><pre class="log" style="margin-top:6px">${j.log}</pre>
+   ${j.status==="RUNNING"||j.status==="QUEUED"?`<button class="btn" style="margin-top:6px" onclick="cancelJob(${i})">Cancel</button>`:""}</div>`).join("");
+  document.getElementById("jobCount").textContent = JOBS.filter(j=>j.status==="RUNNING"||j.status==="QUEUED").length;
+}
+function cancelJob(i){JOBS[i].status="FAIL";JOBS[i].detail="cancelled by user";renderJobs();}
+function bindJobs(){
+  document.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>{
+    JOBS.unshift({kind:b.dataset.job,status:"QUEUED",detail:"waiting to start (sample)",log:"queued"});
+    renderJobs(); document.getElementById("tray").classList.add("open");
+  });
+}
+document.getElementById("trayBtn").onclick=()=>document.getElementById("tray").classList.toggle("open");
+document.getElementById("trayClose").onclick=()=>document.getElementById("tray").classList.remove("open");
+document.getElementById("exportBtn").onclick=()=>alert("Export current view as HTML or PDF (4.0.6)");
+document.getElementById("themeBtn").onclick=()=>{
+  const r=document.documentElement; r.dataset.theme = r.dataset.theme==="dark" ? "light" : "dark";
+};
+document.getElementById("annoChk").onchange=e=>document.body.classList.toggle("annot-off",!e.target.checked);
+window.addEventListener("hashchange",route);
+renderJobs(); route();
+</script>
+</body>
+</html>

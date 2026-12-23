@@ -1,0 +1,376 @@
+{
+  "metadata": {
+    "sources": [
+      {
+        "scan": 1,
+        "url": "https://shop.example.com/?session=abc",
+        "title": "Shop"
+      }
+    ]
+  },
+  "elements": [
+    {
+      "key": "emailInput",
+      "tag": "input",
+      "role": "textbox",
+      "text": "",
+      "accessible_name": "Email",
+      "placeholder": "",
+      "title": "",
+      "type": "email",
+      "href": "",
+      "attributes": {
+        "data-testid": "email",
+        "id": "email"
+      },
+      "section": {
+        "role": "form",
+        "label": "Sign in",
+        "heading": "Sign in"
+      },
+      "selectors": [
+        {
+          "selector": "[data-testid=\"email\"]",
+          "kind": "testid",
+          "unique": true
+        },
+        {
+          "selector": "role=textbox[name=\"Email\"s]",
+          "kind": "role",
+          "unique": true
+        },
+        {
+          "selector": "form#sign-in > input:nth-of-type(1)",
+          "kind": "css-path",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "emailInput"
+        }
+      ]
+    },
+    {
+      "key": "nameInput",
+      "tag": "input",
+      "role": "textbox",
+      "text": "",
+      "accessible_name": "Display name",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "data-testid": "display-name"
+      },
+      "section": {
+        "role": "form",
+        "label": "Sign in",
+        "heading": "Sign in"
+      },
+      "selectors": [
+        {
+          "selector": "[data-testid=\"display-name\"]",
+          "kind": "testid",
+          "unique": true
+        },
+        {
+          "selector": "role=textbox[name=\"Display name\"s]",
+          "kind": "role",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "nameInput"
+        }
+      ]
+    },
+    {
+      "key": "signInButton",
+      "tag": "button",
+      "role": "button",
+      "text": "Sign in",
+      "accessible_name": "Sign in",
+      "placeholder": "",
+      "title": "",
+      "type": "submit",
+      "href": "",
+      "attributes": {
+        "type": "submit",
+        "class": "primary"
+      },
+      "section": {
+        "role": "form",
+        "label": "Sign in",
+        "heading": "Sign in"
+      },
+      "selectors": [
+        {
+          "selector": "role=button[name=\"Sign in\"s]",
+          "kind": "role",
+          "unique": true
+        },
+        {
+          "selector": "form#sign-in button.primary",
+          "kind": "class",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "signInButton"
+        }
+      ]
+    },
+    {
+      "key": "blueMugLink",
+      "tag": "a",
+      "role": "link",
+      "text": "Blue Mug",
+      "accessible_name": "Blue Mug",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "href": "/products/blue-mug"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "role=link[name=\"Blue Mug\"s]",
+          "kind": "role",
+          "unique": true
+        },
+        {
+          "selector": "a[href=\"/products/blue-mug\"]",
+          "kind": "href",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "blueMugLink"
+        }
+      ]
+    },
+    {
+      "key": "optionsButton",
+      "tag": "button",
+      "role": "button",
+      "text": "Options",
+      "accessible_name": "Options",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "aria-expanded": "false"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "role=button[name=\"Options\"s]",
+          "kind": "role",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "optionsButton"
+        }
+      ]
+    },
+    {
+      "key": "sizeSelect",
+      "tag": "select",
+      "role": "combobox",
+      "text": "",
+      "accessible_name": "Size",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "data-testid": "size"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "[data-testid=\"size\"]",
+          "kind": "testid",
+          "unique": true
+        },
+        {
+          "selector": "role=combobox[name=\"Size\"s]",
+          "kind": "role",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "sizeSelect"
+        }
+      ]
+    },
+    {
+      "key": "giftWrapCheckbox",
+      "tag": "input",
+      "role": "checkbox",
+      "text": "",
+      "accessible_name": "Gift wrap",
+      "placeholder": "",
+      "title": "",
+      "type": "checkbox",
+      "href": "",
+      "attributes": {
+        "id": "gift-wrap"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "#gift-wrap",
+          "kind": "id",
+          "unique": true
+        },
+        {
+          "selector": "role=checkbox[name=\"Gift wrap\"s]",
+          "kind": "role",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "giftWrapCheckbox"
+        }
+      ]
+    },
+    {
+      "key": "orderTotalText",
+      "tag": "p",
+      "role": "",
+      "text": "Order total: $12.00",
+      "accessible_name": "",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "data-testid": "order-total",
+        "class": "total"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "[data-testid=\"order-total\"]",
+          "kind": "testid",
+          "unique": true
+        },
+        {
+          "selector": "main > section > p.total",
+          "kind": "class",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "orderTotalText"
+        }
+      ]
+    },
+    {
+      "key": "saveButton",
+      "tag": "button",
+      "role": "button",
+      "text": "Save",
+      "accessible_name": "Save",
+      "placeholder": "",
+      "title": "",
+      "type": "",
+      "href": "",
+      "attributes": {
+        "data-testid": "save"
+      },
+      "section": {
+        "role": "main",
+        "label": "",
+        "heading": ""
+      },
+      "selectors": [
+        {
+          "selector": "role=button[name=\"Save\"s]",
+          "kind": "role",
+          "unique": true
+        },
+        {
+          "selector": "[data-testid=\"save\"]",
+          "kind": "testid",
+          "unique": true
+        }
+      ],
+      "scans": [
+        1
+      ],
+      "occurrences": [
+        {
+          "scan": 1,
+          "key": "saveButton"
+        }
+      ]
+    }
+  ]
+}

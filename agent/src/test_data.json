@@ -1,0 +1,36 @@
+{
+    "//": "Test data in test steps (agent/src/test_data.py): which values are data - an item, a size, a search term, changing from run to run and not necessarily crawled - and which are fixed labels. Application-specific kinds go in the app's crawl config (agent/crawl_configs/<app>.json, key 'data_kinds', same shape); they are added to these.",
+    "marker": "||",
+    "//marker": "A value written between two markers is always data: Click on the item ||Blue Notebook||. Use a string (the same marker before and after) or {\"open\": \"[[\", \"close\": \"]]\"}.",
+    "min_repeated_items": 3,
+    "//min_repeated_items": "A quoted value in no other rule is data when the crawl shows it as one of at least this many similar items in the page content (item tiles, size buttons); menus, headers, footers and breadcrumbs do not count.",
+    "data_kinds": {
+        "//": "kind: step_words (words in a step naming the kind: 'Click on the item \"X\"') and element_words (words in the classes / ids of the kind's elements on the page).",
+        "item": {
+            "step_words": ["product", "products", "item", "items"],
+            "element_words": ["product", "products", "pdp", "tile", "item", "sku"]
+        },
+        "size": {
+            "step_words": ["size", "sizes"],
+            "element_words": ["size", "sizes"]
+        },
+        "colour": {
+            "step_words": ["colour", "colours", "color", "colors", "swatch"],
+            "element_words": ["colour", "colours", "color", "colors", "swatch", "swatches"]
+        },
+        "width": {
+            "step_words": ["width", "widths"],
+            "element_words": ["width", "widths"]
+        },
+        "quantity": {
+            "step_words": ["quantity", "qty"],
+            "element_words": ["quantity", "qty"]
+        },
+        "result": {
+            "step_words": ["result", "results", "suggestion", "suggestions"],
+            "element_words": ["result", "results", "suggestion", "suggestions"]
+        }
+    },
+    "chrome_words": ["header", "footer", "nav", "navigation", "menu", "submenu", "megamenu", "breadcrumb", "breadcrumbs"],
+    "//chrome_words": "Words in classes / ids of site chrome: repeated links there are fixed labels, not data."
+}

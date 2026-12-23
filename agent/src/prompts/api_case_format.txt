@@ -1,0 +1,39 @@
+CASE FORMAT (each case is JSON):
+- title: what the case proves, short (no ID: the code numbers cases). objective: one sentence, "Verify that ...".
+- requirement: the requirement it covers, as the document names it (its ID or heading).
+- process: the business area. priority: P1 (core / money / security), P2, P3.
+- preconditions: what must hold first (data state, switches), in words.
+- steps: one request each, in order:
+    {"step": 1, "description": "Sign in as the customer.",
+     "request": {"method": "POST", "path": "/auth/login", "headers": {...}, "body": {...}},
+     "expect": {"status": 200, "body": {"accessToken": {"$exists": true}}},
+     "save": {"token": "accessToken"}}
+  - path: an operation of the API list below, with the base path left out; path parameters filled with
+    {{values}}. NEVER invent an operation, a path or a field that is not in the API list.
+  - {{name}}: a value from the ENVIRONMENT names, a data column, or a value an EARLIER step saved.
+    {{uuid:x}}: a new UUID per test (the same x gives the same UUID, for idempotent replays).
+    A value the requirements or the shared context write out (a user name, an amount, a code) is written as
+    it is, without {{ }}. Never make up a {{name}} that is not listed.
+  - Authorization: sign in through the API first (a step that saves the token), then
+    "headers": {"Authorization": "Bearer {{token}}"}.
+  - expect.status: the HTTP status (a list when several are right). expect.body: response path -> value or matcher.
+    Paths: a.b, [0].x, items[0].status, items[?status=FAILED] (matching items), items[?id={{x}}].status.
+    Matchers: {"$exists": true}, {"$absent": true}, {"$len": n} (list length), {"$count": n} (matches of a filter),
+    {"$num": 4.5} or {"$num": {"gt": 0}}, {"$regex": "^TXN-"}, {"$contains": "x"}. Put {"$len": n} on the
+    whole response as "body": {"$len": n}.
+  - expect.bodyExcludes: text that must not appear in the response (masked data).
+  - save: {value name: response path}, for later steps.
+  - poll (asynchronous work): {"until": {path: value}, "timeoutSeconds": 60} repeats the request until it holds.
+  - waitSeconds: seconds to wait before the step (only when a requirement names a delay).
+- expected_results: the outcome in words.
+- data: rows of values ({"Column": value}) when the same steps run for several inputs; steps then use {{Column}}.
+  Use it for rule tables (one row per rule) instead of near-identical cases.
+
+WHAT TO WRITE:
+- Cases for the requirements in this part that the API can show: the main path, each business rule and its
+  rejection (with the documented error code / status), validation, permissions, idempotency, asynchronous outcomes.
+- Expected values come from the requirement text (statuses, codes, amounts, messages). Do not guess a value the
+  text does not give: check that it exists instead ($exists) or leave it out.
+- A requirement only a screen shows (layout, wording on a page) or that no operation in the API list covers:
+  put it in not_testable with the reason. Do not force it into a case.
+- At most {max_cases} cases for this part; prefer fewer, complete cases over many thin ones.

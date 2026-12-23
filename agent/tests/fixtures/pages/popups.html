@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popups page</title>
+<style>
+  body { margin: 0; padding-top: 60px; font-family: sans-serif; }
+  .sticky { position: fixed; top: 0; left: 0; right: 0; height: 50px; background: #eee; }
+  .cookie-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 90px; background: #333; color: #fff; }
+  .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); }
+  .overlay .box { background: #fff; width: 420px; margin: 100px auto; padding: 24px; position: relative; }
+  .modal-close { position: absolute; top: 8px; right: 12px; cursor: pointer; font-size: 24px; }
+</style>
+</head>
+<body>
+<!-- On a first visit: a cookie banner (settings / accept), then a late
+     full-screen promo without a dialog role whose close is a styled span.
+     A fixed header must be left alone. Choices are kept in cookies. -->
+<div class="sticky"><button id="menu" onclick="fetch('/clicked?menu')">Menu</button></div>
+<main>
+  <h1>Popups page</h1>
+  <label><input type="checkbox" id="pick"> Pick me</label>
+</main>
+<script>
+  function seen(name) { return document.cookie.indexOf(name + "=1") >= 0; }
+  function remember(name) { document.cookie = name + "=1; path=/"; }
+
+  if (!seen("cookies_ok")) {
+    var bar = document.createElement("div");
+    bar.className = "cookie-bar";
+    bar.innerHTML = '<p>We use cookies to improve your visit.</p>' +
+      '<button id="cookie-settings">Cookie settings</button> <button id="cookie-accept">Accept all</button>';
+    document.body.appendChild(bar);
+    document.getElementById("cookie-settings").onclick = function () { fetch("/clicked?settings"); };
+    document.getElementById("cookie-accept").onclick = function () {
+      fetch("/clicked?accepted"); remember("cookies_ok"); bar.remove();
+    };
+  }
+  if (!seen("promo_seen")) {
+    setTimeout(function () {
+      var overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.innerHTML = '<div class="box"><span class="modal-close">&times;</span>' +
+        '<h2>Ten percent off</h2><input type="email" placeholder="Email"> ' +
+        '<button id="signup">Sign up</button></div>';
+      document.body.appendChild(overlay);
+      fetch("/clicked?promo-shown");
+      document.getElementById("signup").onclick = function () { fetch("/clicked?signup"); };
+      overlay.querySelector(".modal-close").onclick = function () {
+        fetch("/clicked?promo-closed"); remember("promo_seen"); overlay.remove();
+      };
+    }, 800);
+  }
+</script>
+</body>
+</html>

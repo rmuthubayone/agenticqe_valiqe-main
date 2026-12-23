@@ -1,0 +1,37 @@
+{
+  "_about": "Which model each agent activity uses (agent/src/model_backend.py). use: local (Ollama) or claude. escalate_to: claude - the local model's last try goes to Claude when its earlier tries failed. model: the Claude model of that activity. Claude runs through the Claude Code CLI on your Claude plan (Pro / Team), no API key. Check with: .venv\\Scripts\\python.exe agent\\src\\model_backend.py",
+  "claude": {
+    "_command": "empty: claude on PATH, else the VS Code extension's Claude Code CLI",
+    "_limit": "plan usage limit reached (DEC-04): the call waits for the reset time Claude names (plus half a minute) and asks again, at most four waits in a row; limit_wait_s: seconds to wait when Claude names no reset time (default 1800); limit_max_wait_s: a reset further away than this is not waited for and the call fails (default 43200, 12 hours)",
+    "command": "",
+    "model": "sonnet",
+    "timeout_s": 600,
+    "use_api_key": false
+  },
+  "local": {
+    "_about": "the one place of the local Ollama model: its name and address, read by every agent (plan, locator, task names, triage defaults, the reference reader); embed_model: its embedding model; keep_alive: how long Ollama keeps it loaded after a call (0 unloads it, the default); breaker_timeouts: timeouts in a row after which local calls fail at once for breaker_cooldown_s seconds, then one trial call (0: no breaker)",
+    "url": "http://127.0.0.1:11434/api/generate",
+    "model": "qwen2.5-coder:3b",
+    "timeout_s": 600
+  },
+  "activities": {
+    "test_case": {"use": "claude"},
+    "plan": {"use": "local", "escalate_to": "claude"},
+    "locator": {"use": "local", "escalate_to": "claude", "escalate_fallback": false,
+                "_escalate_fallback": "true: when no element passes the evidence check, Claude also searches the rest of the page for a candidate to review (many calls on a big page)"},
+    "task_names": {"use": "local", "model": "haiku"},
+    "triage": {"use": "local", "escalate_to": "claude"},
+    "gap_pages": {"use": "local", "escalate_to": "claude",
+                  "_about": "Identify pages: for a step in no page the route reaches, the page it happens on among the crawled pages showing its element; on in the Agent settings (orchestrator.py GAP_PAGES)"},
+    "supervisor": {"use": "claude", "model": "sonnet",
+                   "_about": "Claude checks and fixes the expand, plan, locate, pages, generate and run stages (agent/src/supervisor.py); modes per stage and the fix rounds are supervisor.py's settings"},
+    "concrete_steps": {"use": "claude", "model": "sonnet",
+                       "_about": "an abstract test case rewritten as concrete steps from the crawled pages, for you to approve step by step (agent/src/concrete_steps.py)"},
+    "page_types": {"use": "claude", "model": "sonnet",
+                   "_about": "the names of a crawl's page types named by code, 20 types a call after the crawl ends (agent/src/page_names.py); the crawl never waits for it"},
+    "page_names": {"use": "claude", "model": "sonnet",
+                   "_about": "the names of a crawl's pages, 100 pages a call, after the crawl ends (agent/src/page_names.py): each page's title and URL path, and for a page its title does not name what it shows; about 5,000 tokens a call"},
+    "api_cases": {"use": "claude", "model": "sonnet",
+                  "_about": "API test cases from requirement documents (agent/src/api_requirements.py, layer 1): one call per part of a document, plus a fix call for a case the code checks find errors in; settings in agent/api_test_config.json"}
+  }
+}

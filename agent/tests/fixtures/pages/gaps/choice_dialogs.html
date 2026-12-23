@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Shop front</title>
+<style>
+  .box { position: fixed; top: 10%; left: 15%; width: 70%; padding: 24px; background: #fff; border: 1px solid #333; }
+  .box[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shop front</h1>
+  <button id="open-cookies" type="button">Show popup A</button>
+  <button id="open-withdraw" type="button">Show popup B</button>
+  <button id="open-country" type="button">Show popup C</button>
+  <button id="open-plan" type="button">Show popup D</button>
+</main>
+
+<!-- A popup about cookies whose one button accepts them: what the popup closer clicks, tried. -->
+<div id="cookies" class="box" role="dialog" aria-label="We use cookies" hidden>
+  <p>Cookies keep this site working.</p>
+  <button id="accept-cookies" type="button">Accept all</button>
+</div>
+<!-- A popup about consent whose one button is no accept: its one way on, never clicked. -->
+<div id="withdraw" class="box" role="dialog" aria-label="Cookie consent" hidden>
+  <p>Your choices are stored.</p>
+  <button id="ok-withdraw" type="button">Withdraw consent</button>
+</div>
+<!-- A popup one can leave whose other button opens a choice not shown yet: tried. -->
+<div id="country" class="box" role="dialog" aria-label="We deliver to your country" hidden>
+  <p>Orders ship from the nearest store.</p>
+  <button id="change-country" type="button">Change your shipping country</button>
+  <button id="cancel-country" type="button">Got it</button>
+</div>
+<!-- The same words beside the choices shown: they commit the one picked, never clicked. -->
+<div id="plan" class="box" role="dialog" aria-label="Your plan" hidden>
+  <p>Pick the plan for the next period.</p>
+  <label><input type="radio" name="plan" value="solo" checked> Solo</label>
+  <label><input type="radio" name="plan" value="team"> Team</label>
+  <button id="ok-plan" type="button">Switch plan</button>
+  <button id="cancel-plan" type="button">Got it</button>
+</div>
+
+<script>
+const boxes = ['cookies', 'withdraw', 'country', 'plan'];
+const closeAll = () => boxes.forEach((k) => { document.getElementById(k).hidden = true; });
+for (const kind of boxes) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    closeAll(); document.getElementById(kind).hidden = false;
+  });
+}
+document.querySelectorAll('.box button').forEach((b) => {
+  b.addEventListener('click', () => { fetch('/clicked?' + b.id); b.closest('.box').hidden = true; });
+});
+</script>
+</body></html>

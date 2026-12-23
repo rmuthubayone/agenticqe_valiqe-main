@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALIQE · Automation Scenario Builder</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23844190'/><stop offset='1' stop-color='%23CC297A'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>V</text></svg>">
+<!-- the portal's styles and the builder's view (agent/intelligence/ui), served under /shared/ -->
+<link rel="stylesheet" href="/shared/css/app.css">
+<link rel="stylesheet" href="/shared/css/e2e.css"><script>
+  try { const t = localStorage.getItem("e2e.theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <div class="brand">
+      <img class="mark on-light" src="/shared/img/bayone-logo-color.svg" alt="BayOne">
+      <img class="mark on-dark" src="/shared/img/bayone-logo-white-text.png" alt="BayOne">
+      <div><b>VALIQE</b><small>SCENARIO BUILDER</small></div>
+    </div>
+    <div class="appcard" id="fwcard"><span class="spin"></span></div>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb" id="crumb"></div>
+      <button class="btn" id="themeBtn" title="Light / dark" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn" href="#/help" title="Help" aria-label="Help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg></a>
+      <span id="userSlot" class="toolbar" style="gap:6px"></span>
+    </header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

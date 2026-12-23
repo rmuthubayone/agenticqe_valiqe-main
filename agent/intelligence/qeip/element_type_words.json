@@ -1,0 +1,20 @@
+{
+  "note": "What an element is, in plain words (the Kind column of the element catalog). The kind of a control comes from the crawler's own element_kind (the words the framework maps use); a role or a tag named here is checked first, because it says more (a tab, a menu item, a table cell, a heading). Add a role or a tag to name more.",
+  "kinds": {
+    "textbox": "Text box", "button": "Button", "link": "Link", "dropdown": "Dropdown", "checkbox": "Checkbox",
+    "radio": "Radio button", "option": "Option", "file": "File upload", "frame": "Frame", "text": "Text"
+  },
+  "roles": {
+    "tab": "Tab", "menuitem": "Menu item", "menuitemcheckbox": "Menu item", "menuitemradio": "Menu item",
+    "gridcell": "Table cell", "cell": "Table cell", "columnheader": "Table heading", "rowheader": "Table heading",
+    "heading": "Heading", "img": "Image", "image": "Image", "switch": "Switch", "slider": "Slider",
+    "listbox": "List", "list": "List", "listitem": "List item", "treeitem": "Tree item", "table": "Table",
+    "row": "Table row", "dialog": "Dialog", "alert": "Message", "status": "Message", "navigation": "Navigation",
+    "searchbox": "Search box", "spinbutton": "Number box", "progressbar": "Progress bar"
+  },
+  "tags": {
+    "img": "Image", "svg": "Image", "picture": "Image", "h1": "Heading", "h2": "Heading", "h3": "Heading",
+    "h4": "Heading", "h5": "Heading", "h6": "Heading", "td": "Table cell", "th": "Table heading", "tr": "Table row",
+    "table": "Table", "li": "List item", "ul": "List", "ol": "List", "label": "Label", "p": "Text", "span": "Text"
+  }
+}

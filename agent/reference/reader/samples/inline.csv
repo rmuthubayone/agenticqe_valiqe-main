@@ -1,0 +1,3 @@
+Scenario,Test Steps,Expected
+Create a post through the API,1. Send POST /posts with a title 2. Send GET /posts/{id},The post is returned with status 200
+Switch site currency,1. Open the home page 2. Open the region and currency menu 3. Pick Canada / CAD,Prices show CAD

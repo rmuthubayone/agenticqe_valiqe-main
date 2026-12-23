@@ -1,0 +1,655 @@
+{
+ "closest_by_code": [],
+ "link_landing": [
+  {
+   "test": "P2-F03_Check_the_branch_application_is_completed",
+   "step": "15",
+   "text": "Enter \"APP-2026-000001\" in the \"Search\" field",
+   "on": [
+    "MATCH",
+    "searchInput",
+    "demo_bank_teller_applications-list"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": "searchInput"
+  },
+  {
+   "test": "P2-F03_Check_the_branch_application_is_completed",
+   "step": "16",
+   "text": "Click on the \"Apply\" button",
+   "on": [
+    "MATCH",
+    "applyButton",
+    "demo_bank_teller_applications-list"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": "applyButton"
+  },
+  {
+   "test": "P2-F03_Check_the_branch_application_is_completed",
+   "step": "18",
+   "text": "Click on the \"Outcome\" tab",
+   "on": [
+    "MATCH",
+    "outcome",
+    "captured-p2-f03-check-the-branch-application-is-completed-10"
+   ],
+   "off": [
+    "MATCH",
+    "outcome",
+    "captured-p2-f03-check-the-branch-application-is-completed-13"
+   ],
+   "proven": "outcome"
+  }
+ ],
+ "named_place": [
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "11",
+   "text": "Verify that the debits in the daily balances are \"$15,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_ops-core"
+   ],
+   "off": [
+    "MATCH",
+    "num5",
+    "demo_bank_teller_ops-core"
+   ],
+   "proven": "num5@11"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "12",
+   "text": "Verify that the closing balance in the daily balances is \"$5,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_ops-core"
+   ],
+   "off": [
+    "MATCH",
+    "num15",
+    "demo_bank_teller_ops-core"
+   ],
+   "proven": "strong"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "15",
+   "text": "Verify that the credits in the daily balances are \"$21,000.00\"",
+   "on": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "off": [
+    "MATCH",
+    "amount",
+    "demo_bank_teller_account-details-first"
+   ],
+   "proven": "span"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "16",
+   "text": "Verify that the closing balance in the daily balances is \"$1,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_products-admin"
+   ],
+   "off": [
+    "MATCH",
+    "nowrap",
+    "demo_bank_teller_products-admin"
+   ],
+   "proven": "strong@12"
+  }
+ ],
+ "place_phrases": [
+  {
+   "test": "Logged_in",
+   "step": "12",
+   "text": "Click the \"Sign In\" button in the dialog",
+   "on": [
+    "MATCH",
+    "loginDwfrmProfileSubmitButton",
+    "ariat_home-page"
+   ],
+   "off": [
+    "MATCH",
+    "signInLink@7",
+    "ariat_home-page"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "13",
+   "text": "Close the popup overlay",
+   "on": [
+    "MATCH",
+    "closeButton3@6",
+    "ariat_home-page"
+   ],
+   "off": [
+    "MATCH",
+    "closeButton3@6",
+    "ariat_help-center"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "14",
+   "text": "Click on Enter Keyword or Item No. field",
+   "on": [
+    "MATCH",
+    "enterKeywordOrItemInput",
+    "ariat_mens-jeans"
+   ],
+   "off": [
+    "MATCH",
+    "enterKeywordOrItemInput",
+    "ariat_help-center"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "17",
+   "text": "Click on the product \"Cowboy VentTEK Western Boot\"",
+   "on": [
+    "MATCH",
+    "rebarM4RelaxedDuraButton",
+    "ariat_rebar-m4-relaxed-durastretch-basic-boot-cut-jean"
+   ],
+   "off": [
+    "MATCH",
+    "targetingCookiesButton",
+    "ariat_help-center"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "18",
+   "text": "Click on \"1 K\", below size",
+   "on": [
+    "MATCH",
+    "waist28Link",
+    "ariat_rebar-m4-relaxed-durastretch-basic-boot-cut-jean"
+   ],
+   "off": [
+    "MATCH",
+    "men",
+    "ariat_mens-landing"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "19",
+   "text": "Click on Add to Bag",
+   "on": [
+    "MATCH",
+    "addToBagButton",
+    "ariat_rebar-m4-relaxed-durastretch-basic-boot-cut-jean"
+   ],
+   "off": [
+    "MATCH",
+    "addToBagButton",
+    "ariat_gift-card-designs-flow"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "25",
+   "text": "Click on Apply button",
+   "on": [
+    "MATCH",
+    "applyButton@13",
+    "ariat_secure-checkout"
+   ],
+   "off": [
+    "MATCH",
+    "applyButton@18",
+    "ariat_secure-checkout"
+   ],
+   "proven": null
+  },
+  {
+   "test": "P4-F01_Transfer_from_Checking_to_Savings",
+   "step": "4",
+   "text": "Click on the \"Sign in\" button",
+   "on": [
+    "MATCH",
+    "signOutButton",
+    "demo_bank_retail_home-page"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": "signInButton"
+  },
+  {
+   "test": "P5-F02_Open_a_CD_from_Savings_that_needs_review",
+   "step": "4",
+   "text": "Click on the \"Sign in\" button",
+   "on": [
+    "MATCH",
+    "signOutButton",
+    "demo_bank_retail_home-page"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": "signInButton"
+  },
+  {
+   "test": "P5-F03_Check_the_CD_is_opened",
+   "step": "4",
+   "text": "Click on the \"Sign in\" button",
+   "on": [
+    "MATCH",
+    "signOutButton",
+    "demo_bank_retail_home-page"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": "signInButton"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "11",
+   "text": "Verify that the debits in the daily balances are \"$15,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_ops-core"
+   ],
+   "off": [
+    "MATCH",
+    "num5",
+    "demo_bank_teller_ops-core"
+   ],
+   "proven": "num5@11"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "12",
+   "text": "Verify that the closing balance in the daily balances is \"$5,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_ops-core"
+   ],
+   "off": [
+    "MATCH",
+    "num15",
+    "demo_bank_teller_ops-core"
+   ],
+   "proven": "strong"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "15",
+   "text": "Verify that the credits in the daily balances are \"$21,000.00\"",
+   "on": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "off": [
+    "MATCH",
+    "amount",
+    "demo_bank_teller_account-details-first"
+   ],
+   "proven": "span"
+  },
+  {
+   "test": "P6-F03_Check_the_end_of_day_balances_before_and_after_a_transfer",
+   "step": "16",
+   "text": "Verify that the closing balance in the daily balances is \"$1,000.00\"",
+   "on": [
+    "PAGE_TEXT",
+    null,
+    "demo_bank_teller_products-admin"
+   ],
+   "off": [
+    "MATCH",
+    "nowrap",
+    "demo_bank_teller_products-admin"
+   ],
+   "proven": "strong@12"
+  }
+ ],
+ "step_phrases": [
+  {
+   "test": "Ambiguous_step",
+   "step": "6.2",
+   "text": "The quantity of one product is 3.",
+   "on": [
+    "MATCH",
+    "page3Link",
+    "sample_all-products"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Ambiguous_step",
+   "step": "6.3",
+   "text": "One product is removed and one is left.",
+   "on": [
+    "MATCH",
+    "todosLosProductosLink",
+    "sample_all-products"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "4.1",
+   "text": "Currency is INR.",
+   "on": [
+    "MATCH",
+    "countrySelectorIndiaInr",
+    "ariat_home-page"
+   ],
+   "off": [
+    "MATCH",
+    "currencyInrButton",
+    "ariat_home-page"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "21.1",
+   "text": "Reward balance is $250",
+   "on": [
+    "MATCH",
+    "summary",
+    "ariat_shopping-bag"
+   ],
+   "off": [
+    "MATCH",
+    "rewardBalance",
+    "ariat_shopping-bag"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Logged_in",
+   "step": "24",
+   "text": "Click on \"$20 (400 points)\" option",
+   "on": [
+    "MATCH",
+    "rewardsOption",
+    "ariat_secure-checkout"
+   ],
+   "off": [
+    "MATCH",
+    "rewards",
+    "ariat_secure-checkout"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "8.1",
+   "text": "2 Canvas Sneakers are in the cart.",
+   "on": [
+    "MATCH",
+    "ratedOutOf",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "MATCH",
+    "canvasSneakersLink",
+    "sample_demo-retail-e2e-20261106-192014-cart"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "9",
+   "text": "Select size \"8\"",
+   "on": [
+    "MATCH",
+    "inputRadio2",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "10",
+   "text": "Click on the \"+\" button next to Quantity",
+   "on": [
+    "MATCH",
+    "increaseQuantityButton",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "11",
+   "text": "Click on the \"Add to cart\" button",
+   "on": [
+    "MATCH",
+    "addToCartButton",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "12",
+   "text": "Click on \"Cart\" in the header",
+   "on": [
+    "MATCH",
+    "cartLink2",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "MATCH",
+    "cartLink2",
+    "sample_demo-retail-e2e-20261106-192014-cart"
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "13",
+   "text": "Click on the \"Proceed to checkout\" button",
+   "on": [
+    "MATCH",
+    "proceedToCheckoutLink",
+    "sample_shopping-cart"
+   ],
+   "off": [
+    "MATCH",
+    "proceedToCheckoutLink",
+    "sample_demo-retail-e2e-20261106-192014-cart"
+   ],
+   "proven": null
+  },
+  {
+   "test": "western_boots",
+   "step": "4.1",
+   "text": "Currency is INR.",
+   "on": [
+    "MATCH",
+    "countrySelectorIndiaInr",
+    "ariat_home-page"
+   ],
+   "off": [
+    "MATCH",
+    "currencyInrButton",
+    "ariat_home-page"
+   ],
+   "proven": null
+  },
+  {
+   "test": "western_boots",
+   "step": "27",
+   "text": "Click on submit-shipping",
+   "on": [
+    "MATCH",
+    "saveContinueButton",
+    "ariat_secure-checkout"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  }
+ ],
+ "value_cell": [
+  {
+   "test": "Ambiguous_step",
+   "step": "6.3",
+   "text": "One product is removed and one is left.",
+   "on": [
+    "MATCH",
+    "todosLosProductosLink",
+    "sample_all-products"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Multiple_rows",
+   "step": "19",
+   "text": "Verify the Total is \"$256.48\"",
+   "on": [
+    "MATCH",
+    "total@6",
+    "sample_demo-retail-e2e-20261106-192014-cart"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Multiple_rows",
+   "step": "31",
+   "text": "Verify the order Total is \"$256.48\"",
+   "on": [
+    "MATCH",
+    "total@6",
+    "sample_demo-retail-e2e-20261106-192014-address"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "8.1",
+   "text": "2 Canvas Sneakers are in the cart.",
+   "on": [
+    "MATCH",
+    "ratedOutOf",
+    "sample_demo-retail-e2e-20261106-192014-p002"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  },
+  {
+   "test": "Wrong_step_order",
+   "step": "16",
+   "text": "Verify the Discount is \"-$28.50\" and the Total is \"$256.48\"",
+   "on": [
+    "MATCH",
+    "total@7",
+    "sample_demo-retail-e2e-20261106-192014-cart"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  }
+ ],
+ "word_stem": [
+  {
+   "test": "Ambiguous_step",
+   "step": "6.3",
+   "text": "One product is removed and one is left.",
+   "on": [
+    "MATCH",
+    "todosLosProductosLink",
+    "sample_all-products"
+   ],
+   "off": [
+    "NO_MATCH",
+    null,
+    null
+   ],
+   "proven": null
+  }
+ ]
+}

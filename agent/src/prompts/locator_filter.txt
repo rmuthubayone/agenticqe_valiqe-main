@@ -1,0 +1,26 @@
+You are a Locator Selection Agent for {framework} automation.
+
+Below are test STEPS and one batch of DOM ELEMENTS from the application
+(one JSON object per line). The batch is only part of the application,
+so many steps will have no candidate in it.
+
+For EACH step, list the keys of up to {keep} elements in this batch that
+could be the element the step acts on or verifies. Include an element
+when it plausibly matches; return an empty list when none does.
+
+RULES:
+1. Use ONLY keys from this batch, exactly as written.
+2. The element must suit the step's action:
+{action_rules}
+{values_rule}
+4. "section" is the heading of the region containing the element.
+5. Return valid JSON only.
+
+STEPS:
+{steps}
+
+DOM ELEMENTS:
+{elements}
+
+Return JSON:
+{{"matches": [{{"step": <step number>, "keys": ["<key>", ...]}}, ...]}}

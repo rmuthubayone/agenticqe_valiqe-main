@@ -1,0 +1,507 @@
+{
+  "metadata": {
+    "test_case": "test_case.json"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "label": "1",
+      "action": "Open",
+      "action_type": "OPEN",
+      "description": "Open the shop https://shop.example.com/",
+      "capability": "Open Shop",
+      "arguments": {},
+      "expected_value": "",
+      "status": "NOT_REQUIRED"
+    },
+    {
+      "step": 2,
+      "label": "2",
+      "action": "Enter",
+      "action_type": "INPUT",
+      "description": "Enter \"user@example.com\" in Email",
+      "capability": "Enter Email",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "emailInput",
+        "tag": "input",
+        "role": "textbox",
+        "text": "",
+        "accessible_name": "Email",
+        "placeholder": "",
+        "title": "",
+        "type": "email",
+        "href": "",
+        "attributes": {
+          "data-testid": "email",
+          "id": "email"
+        },
+        "section": {
+          "role": "form",
+          "label": "Sign in",
+          "heading": "Sign in"
+        },
+        "selectors": [
+          {
+            "selector": "[data-testid=\"email\"]",
+            "kind": "testid",
+            "unique": true
+          },
+          {
+            "selector": "role=textbox[name=\"Email\"s]",
+            "kind": "role",
+            "unique": true
+          },
+          {
+            "selector": "form#sign-in > input:nth-of-type(1)",
+            "kind": "css-path",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "emailInput"
+          }
+        ]
+      },
+      "entered_value": "user@example.com"
+    },
+    {
+      "step": 3,
+      "label": "3",
+      "action": "Enter",
+      "action_type": "INPUT",
+      "description": "Enter \"Sam\" in Display name",
+      "capability": "Enter Display Name",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "nameInput",
+        "tag": "input",
+        "role": "textbox",
+        "text": "",
+        "accessible_name": "Display name",
+        "placeholder": "",
+        "title": "",
+        "type": "",
+        "href": "",
+        "attributes": {
+          "data-testid": "display-name"
+        },
+        "section": {
+          "role": "form",
+          "label": "Sign in",
+          "heading": "Sign in"
+        },
+        "selectors": [
+          {
+            "selector": "[data-testid=\"display-name\"]",
+            "kind": "testid",
+            "unique": true
+          },
+          {
+            "selector": "role=textbox[name=\"Display name\"s]",
+            "kind": "role",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "nameInput"
+          }
+        ]
+      },
+      "entered_value": "Sam"
+    },
+    {
+      "step": 4,
+      "label": "4",
+      "action": "Click",
+      "action_type": "CLICK",
+      "description": "Click Sign in",
+      "capability": "Click Sign In",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "signInButton",
+        "tag": "button",
+        "role": "button",
+        "text": "Sign in",
+        "accessible_name": "Sign in",
+        "placeholder": "",
+        "title": "",
+        "type": "submit",
+        "href": "",
+        "attributes": {
+          "type": "submit",
+          "class": "primary"
+        },
+        "section": {
+          "role": "form",
+          "label": "Sign in",
+          "heading": "Sign in"
+        },
+        "selectors": [
+          {
+            "selector": "role=button[name=\"Sign in\"s]",
+            "kind": "role",
+            "unique": true
+          },
+          {
+            "selector": "form#sign-in button.primary",
+            "kind": "class",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "signInButton"
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "label": "5",
+      "action": "Verify",
+      "action_type": "VERIFY",
+      "description": "Verify the Account page is shown",
+      "capability": "Verify Account Page",
+      "arguments": {},
+      "expected_value": "",
+      "status": "PAGE_STATE",
+      "page_check": {
+        "kind": "load",
+        "title": "Account"
+      },
+      "reason": "the page itself"
+    },
+    {
+      "step": 6,
+      "label": "6",
+      "action": "Click",
+      "action_type": "CLICK",
+      "description": "Click the product \"Blue Mug\"",
+      "capability": "Click Product",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "blueMugLink",
+        "tag": "a",
+        "role": "link",
+        "text": "Blue Mug",
+        "accessible_name": "Blue Mug",
+        "placeholder": "",
+        "title": "",
+        "type": "",
+        "href": "",
+        "attributes": {
+          "href": "/products/blue-mug"
+        },
+        "section": {
+          "role": "main",
+          "label": "",
+          "heading": ""
+        },
+        "selectors": [
+          {
+            "selector": "role=link[name=\"Blue Mug\"s]",
+            "kind": "role",
+            "unique": true
+          },
+          {
+            "selector": "a[href=\"/products/blue-mug\"]",
+            "kind": "href",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "blueMugLink"
+          }
+        ]
+      },
+      "data_value": "blue mug",
+      "data_kind": "product",
+      "entered_value": "Blue Mug"
+    },
+    {
+      "step": 7,
+      "label": "7",
+      "action": "Select",
+      "action_type": "SELECT",
+      "description": "Select size \"Large\"",
+      "capability": "Select Size",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "sizeSelect",
+        "tag": "select",
+        "role": "combobox",
+        "text": "",
+        "accessible_name": "Size",
+        "placeholder": "",
+        "title": "",
+        "type": "",
+        "href": "",
+        "attributes": {
+          "data-testid": "size"
+        },
+        "section": {
+          "role": "main",
+          "label": "",
+          "heading": ""
+        },
+        "selectors": [
+          {
+            "selector": "[data-testid=\"size\"]",
+            "kind": "testid",
+            "unique": true
+          },
+          {
+            "selector": "role=combobox[name=\"Size\"s]",
+            "kind": "role",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "sizeSelect"
+          }
+        ]
+      },
+      "entered_value": "Large",
+      "pre_actions": [
+        {
+          "key": "optionsButton",
+          "method": "aria-expanded"
+        },
+        {
+          "key": "optionsButton",
+          "method": "model-guess"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "label": "8",
+      "action": "Check",
+      "action_type": "CHECK",
+      "description": "Check Gift wrap",
+      "capability": "Check Gift Wrap",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "giftWrapCheckbox",
+        "tag": "input",
+        "role": "checkbox",
+        "text": "",
+        "accessible_name": "Gift wrap",
+        "placeholder": "",
+        "title": "",
+        "type": "checkbox",
+        "href": "",
+        "attributes": {
+          "id": "gift-wrap"
+        },
+        "section": {
+          "role": "main",
+          "label": "",
+          "heading": ""
+        },
+        "selectors": [
+          {
+            "selector": "#gift-wrap",
+            "kind": "id",
+            "unique": true
+          },
+          {
+            "selector": "role=checkbox[name=\"Gift wrap\"s]",
+            "kind": "role",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "giftWrapCheckbox"
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "label": "9",
+      "action": "Read",
+      "action_type": "READ",
+      "description": "Read the Order total",
+      "capability": "Read Order Total",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "orderTotalText",
+        "tag": "p",
+        "role": "",
+        "text": "Order total: $12.00",
+        "accessible_name": "",
+        "placeholder": "",
+        "title": "",
+        "type": "",
+        "href": "",
+        "attributes": {
+          "data-testid": "order-total",
+          "class": "total"
+        },
+        "section": {
+          "role": "main",
+          "label": "",
+          "heading": ""
+        },
+        "selectors": [
+          {
+            "selector": "[data-testid=\"order-total\"]",
+            "kind": "testid",
+            "unique": true
+          },
+          {
+            "selector": "main > section > p.total",
+            "kind": "class",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "orderTotalText"
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "label": "10",
+      "action": "Verify",
+      "action_type": "VERIFY",
+      "description": "Verify \"Order placed\" is shown",
+      "capability": "Verify Order Placed",
+      "arguments": {},
+      "expected_value": "Order placed",
+      "status": "PAGE_TEXT",
+      "seen_on": [
+        {
+          "key": "confirmation",
+          "text": "Order placed",
+          "scan": 2
+        }
+      ],
+      "reason": "text seen on the page"
+    },
+    {
+      "step": 11,
+      "label": "11",
+      "action": "Click",
+      "action_type": "CLICK",
+      "description": "Click Track order",
+      "capability": "Click Track Order",
+      "arguments": {},
+      "expected_value": "",
+      "status": "NO_MATCH",
+      "reason": "no element passes the evidence check",
+      "near_misses": [
+        {
+          "key": "trackLink",
+          "text": "Track",
+          "gate": "words"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "label": "12",
+      "action": "Click",
+      "action_type": "CLICK",
+      "description": "Click Save",
+      "capability": "Click Save",
+      "arguments": {},
+      "expected_value": "",
+      "status": "MATCH",
+      "element": {
+        "key": "saveButton",
+        "tag": "button",
+        "role": "button",
+        "text": "Save",
+        "accessible_name": "Save",
+        "placeholder": "",
+        "title": "",
+        "type": "",
+        "href": "",
+        "attributes": {
+          "data-testid": "save"
+        },
+        "section": {
+          "role": "main",
+          "label": "",
+          "heading": ""
+        },
+        "selectors": [
+          {
+            "selector": "role=button[name=\"Save\"s]",
+            "kind": "role",
+            "unique": true
+          },
+          {
+            "selector": "[data-testid=\"save\"]",
+            "kind": "testid",
+            "unique": true
+          }
+        ],
+        "scans": [
+          1
+        ],
+        "occurrences": [
+          {
+            "scan": 1,
+            "key": "saveButton"
+          }
+        ]
+      },
+      "warnings": [
+        "the supervisor chose save"
+      ]
+    }
+  ]
+}

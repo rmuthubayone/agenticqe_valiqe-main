@@ -1,0 +1,148 @@
+{
+  "rules": [
+    {
+      "category": "Not automated",
+      "why": "the step was not built",
+      "when": {
+        "result": [
+          "NOT_BUILT",
+          "NOT BUILT"
+        ]
+      }
+    },
+    {
+      "category": "Not automated",
+      "why": "locate found no element (NO_MATCH)",
+      "when": {
+        "locate": [
+          "NO_MATCH"
+        ]
+      }
+    },
+    {
+      "category": "Run timeout",
+      "why": "the test hit the run timeout",
+      "when": {
+        "result": [
+          "TIMEOUT"
+        ]
+      }
+    },
+    {
+      "category": "Setup / configuration",
+      "why": "a password or setting the run needs is not set",
+      "when": {
+        "message": "(?i)is not set: add the line|TEST_DATA_FORMAT is '|unknown time format|doesn't begin with an numeric value"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Setup / configuration",
+      "why": "a keyword, library, resource or variable the test uses is missing",
+      "when": {
+        "message": "(?i)No keyword with name|Resource file .* does not exist|Importing (test )?library .* failed|Variable '[$@&%]\\{[^}]+\\}' not found|expected \\d+( to \\d+)? arguments?, got \\d+"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Setup / configuration",
+      "why": "SAP did not accept the logon",
+      "when": {
+        "message": "(?i)name or password is incorrect|password logon no longer possible|user is locked|logon (failed|not possible)|client \\d+ is not available"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Environment",
+      "why": "SAP GUI is not running, not reachable or not scriptable",
+      "when": {
+        "message": "(?i)is Sap Logon Pad open|Cannot find an open Sap Login Pad|Could not connect to Session|No existing connection for|Cannot open connection|scripting (is )?(disabled|not enabled)|GetObject.*SAPGUI|enumerator of the collection cannot find an element|RPC server is unavailable|disconnected from the object|session .*(terminated|closed|lost)|Another Session is Active"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Environment",
+      "why": "a background job did not finish in time or was aborted",
+      "when": {
+        "message": "(?i)did not finish within|job .* (cancell?ed|aborted)"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Test data",
+      "why": "the test's data file, row or column is missing",
+      "when": {
+        "message": "(?i)Test data file not found|is in neither .* nor|No row with Environment|has no Environment or Identifier|DATA_ROW .* was asked for|No test data loaded|has no column '|has no row \\d|value\\(s\\) '.*' for \\d+ item\\(s\\)"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Test data",
+      "why": "SAP does not know the document or value the data gives",
+      "when": {
+        "message": "(?i)not in the database|does not exist|is not among the items|No row of .* has '|The order has (more than )?\\d+ item\\(s\\)|Unknown transaction"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Locator broken",
+      "why": "the SAP screen element was not found",
+      "when": {
+        "message": "(?i)Cannot find (Element|element with id|Button_id|Column_id|window with locator|tab '|\\w+ instance \\d+|\\w+ containing text)|The control could not be found by id|Unable to (select menu item|find or set value)|No (label|grid|tabstrip|purchase order history|SM37 job list)\\b|No \\w+ number \\d+ on the screen|is not shown|has no accounting document|'NoneType' object has no attribute"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Locator broken",
+      "why": "the element found is of another type than the keyword works on",
+      "when": {
+        "message": "(?i)Cannot use (keyword )?'[^']+' (for|on) element type|Cannot get value for element type|Incorrect value for element type|Cannot get selected cell info for element type"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Application changed / possible defect",
+      "why": "an SAP check did not see the expected value",
+      "when": {
+        "message": "(?i)Value should be '|should be '.*', but was '|does not contain '|didn't match the expected value|Value is '.*', but it should not be|Value contains '|Value is Empty|SAP status bar:"
+      },
+      "pack": "sap-gui"
+    },
+    {
+      "category": "Environment",
+      "why": "network, server or browser failure",
+      "when": {
+        "message": "(?i)net::ERR_|ECONNREFUSED|ECONNRESET|connection (refused|reset)|ENOTFOUND|name not resolved|getaddrinfo|\\b50[0-4]\\b|browser has been closed|target (page|closed)|crash"
+      }
+    },
+    {
+      "category": "Test data",
+      "why": "the value is not offered by the page",
+      "when": {
+        "message": "(?i)no option|did not find (the )?option|not in (the )?list|invalid value|option .* not found"
+      }
+    },
+    {
+      "category": "Locator broken",
+      "why": "the element was not found or not usable",
+      "when": {
+        "message": "(?i)strict mode violation|waiting for (locator|selector)|timeout \\d+ ?ms exceeded|element (is )?not (found|visible|attached|enabled|editable)|no element found|resolved to 0 elements"
+      }
+    },
+    {
+      "category": "Application changed / possible defect",
+      "why": "a check did not see what the test expects",
+      "when": {
+        "message": "(?i)should (be|contain|have|not|start|end)|!=|does not (contain|match)|expected .* (but|got)|assert"
+      }
+    },
+    {
+      "category": "Unclassified",
+      "why": "no rule matched",
+      "when": {}
+    }
+  ],
+  "packs": [
+    "sap-gui"
+  ]
+}

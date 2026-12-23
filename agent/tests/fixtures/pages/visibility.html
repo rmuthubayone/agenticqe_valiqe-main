@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visibility</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 20px; }
+  .skip { position: absolute; left: 0; top: 0; height: 0; overflow: hidden; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .offscreen { position: absolute; left: -9999px; }
+  .menu ul { height: 0; margin: 0; overflow: hidden; }
+  .dots button { width: 30px; height: 6px; padding: 0; border: 0; background: #999; }
+  .close { width: 9px; height: 12px; padding: 0; border: 0; font-size: 9px; line-height: 12px; }
+  .switch input { opacity: 0; position: absolute; }
+  #out { margin-top: 20px; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <main id="main">
+    <h1>Visibility</h1>
+    <button id="save" onclick="document.getElementById('out').textContent = 'saved'">Save</button>
+    <div class="menu"><button id="shop">Shop</button><ul><li><a href="/gadgets.html">Gadgets</a></li></ul></div>
+    <div class="dots"><button id="dot1" role="tab" aria-label="1 of 2" onclick="document.getElementById('out').textContent = 'slide 1'"></button></div>
+    <button id="close" class="close" aria-label="Close" onclick="document.getElementById('out').textContent = 'closed'">x</button>
+    <label class="switch"><input id="cookies" type="checkbox"> Cookies</label>
+    <span id="live" class="sr-only" role="status">Quantity 1</span>
+    <span class="offscreen" id="off">Price reduced from</span>
+    <p id="out"></p>
+  </main>
+  <script>
+    // A site script's helper field: tiny, straight in <body>, named like a code token.
+    const helper = document.createElement("input");
+    helper.id = "tmp-helper";
+    helper.setAttribute("aria-label", "tmp-helper-input");
+    helper.style.cssText = "position:absolute;right:0;top:0;width:8px;height:6px;border:0;padding:0";
+    document.body.appendChild(helper);
+  </script>
+</body>
+</html>

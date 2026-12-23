@@ -1,0 +1,58 @@
+{
+    "//": "Settings every crawl config gets (crawler.py load_config). A config's own value wins; lists are joined. \"use_defaults\": false in a config turns them off.",
+    "frame_exclude_patterns": [
+        "__SYSTEM__Storefront"
+    ],
+    "//frame_exclude_patterns": "Frames never scanned (regular expressions on the frame URL or its iframe selector). __SYSTEM__Storefront: the developer toolbar Salesforce Commerce Cloud shows on development and staging sites.",
+    "full_page_screenshots": true,
+    "screenshot_format": "jpeg",
+    "//screenshot_format": "Screenshots are saved as JPEG (about a third of a PNG's size); \"png\" keeps them PNG.",
+    "screenshot_quality": 70,
+    "value_variants_share": 0.25,
+    "//value_variants_share": "Of a page's state limit (limits.max_states_per_page), the share that states which differ from another state of the page only in the values typed into the same form, and states at the depth limit, may use (0.25 of 12 states: 3). Such states beyond the share are recorded but not counted and not gone through, so the page's other actions are tried first; another step of a form counts as any state. 0-1; without it every state counts.",
+    "//screenshot_quality": "JPEG quality, 1-100: 70 keeps text readable.",
+    "//full_page_screenshots": "Screenshots of a crawled state, a scanned tab, a recorded page and an error show the whole page, scrolled parts too (false: only the part in the browser window). A page too tall to draw whole gets the window.",
+    "never_repeat_actions": [
+        "pay",
+        "payment",
+        "transfer",
+        "approve",
+        "authorise",
+        "authorize",
+        "place order",
+        "submit order",
+        "confirm order",
+        "send money",
+        "withdraw",
+        "deposit",
+        "refund",
+        "close account",
+        "disburse"
+    ],
+    "deny_actions": [
+        "logout",
+        "log out",
+        "sign out",
+        "delete",
+        "close account",
+        "deactivate",
+        "unsubscribe",
+        "change password",
+        "reset password",
+        "place order",
+        "submit order",
+        "confirm order",
+        "send money",
+        "transfer funds"
+    ],
+    "//deny_actions": "Controls a crawl never acts on, in every application (matched as part of an element's text, any letter case): signing out, deleting, closing an account, changing a password, ordering or moving money. Calls that may change data are not sent while exploring anyway; these also stop what is done in the page itself or by a plain link. A config adds its own; a journey step that means one sets \"allow_denied\": true.",
+    "//never_repeat_actions": "A discovery round never runs a test again after a click, key press or confirm that names one of these has run (typing into a field whose label has the word does not count), even with 'Respect deny actions' off: a second round would move money, approve or order again on a shared application. A config adds its own.",
+    "//site.page_types": "What makes two pages one type in a site crawl (a config sets them under site.page_types; these are the defaults): similarity 0.7 (how alike two pages' control kinds must be), full_pages_per_type 2 (pages of a type crawled fully; the others get their scan and links only), signature [\"role\", \"tag\", \"parent\"] (what a control's kind is made of; add \"name\", \"region\" or \"type\" when an application built on one component library looks like one type), same_template false (true: only pages of one URL template are one type), flag_below 0.5 (run_summary.json lists a type's pages whose structure is less alike than this to its first page under \"different\"). Each page's crawl report says what was decided for it (page_type_choice).",
+    "page_type_defaults": {
+        "forms_apart": {
+            "fields_below": 0.25,
+            "submits_below": 0.5
+        }
+    },
+    "//page_type_defaults": "Page-type settings every config gets unless its site.page_types sets its own. forms_apart: two pages that both have a form are never one type on their likeness alone when their form fields are less alike than fields_below (0 none in common, 1 all) and the controls that send the forms less alike than submits_below: each gets its own type and a full crawl. A person's 'one type' correction still joins them; site.page_types.forms_apart false turns it off."
+}

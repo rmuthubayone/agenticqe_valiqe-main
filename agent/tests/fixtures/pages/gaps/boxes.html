@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Records</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  main { padding: 16px; }
+  [hidden] { display: none !important; }
+  /* A dimmed backdrop: a sibling of the box, not its parent. */
+  .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 10; }
+  /* A small box, well under a third of the screen, no dialog role. */
+  .small { top: 160px; left: 40%; width: 20%; padding: 12px; background: #fff; border: 1px solid #333; z-index: 11; }
+  #fixed { position: fixed; }
+  #absolute { position: absolute; }
+  /* In the page's flow, raised over its backdrop by its own z-index. */
+  #stacked { position: relative; top: 0; left: 0; margin: 16px auto; }
+  #panel { border: 1px solid #999; padding: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Records</h1>
+  <p>Deleted records stay in the bin for a while.</p>
+  <button id="open-fixed" type="button">Show question G</button>
+  <button id="open-absolute" type="button">Show question H</button>
+  <button id="open-stacked" type="button">Show question J</button>
+  <button id="open-inline" type="button">Show question I</button>
+  <button id="open-panel" type="button">Show the bin</button>
+  <!-- Shown inline by its button: no box, no role, no position. -->
+  <span id="inline" hidden>Delete this record?
+    <button id="ok-inline" type="button">Yes</button>
+    <button id="cancel-inline" type="button">Cancel</button>
+  </span>
+  <!-- A part with many controls: a view, not a question, although its words name the denied action. -->
+  <section id="panel" hidden>
+    <h2>Deleted records</h2>
+    <button id="ok-panel" type="button">Restore A</button>
+    <button id="b-panel" type="button">Restore B</button>
+    <button id="c-panel" type="button">Restore C</button>
+    <button id="d-panel" type="button">Restore D</button>
+    <button id="e-panel" type="button">Restore E</button>
+    <button id="f-panel" type="button">Restore F</button>
+    <button id="cancel-panel" type="button">Cancel</button>
+  </section>
+  <p id="result">none</p>
+</main>
+
+<div id="backdrop-fixed" class="backdrop" hidden></div>
+<div id="fixed" class="small" hidden>
+  <p>Delete this record?</p>
+  <button id="ok-fixed" type="button">OK</button>
+  <button id="cancel-fixed" type="button">Cancel</button>
+</div>
+
+<div id="backdrop-absolute" class="backdrop" hidden></div>
+<div id="absolute" class="small" hidden>
+  <p>Delete the attached file?</p>
+  <button id="ok-absolute" type="button">Go ahead</button>
+  <button id="cancel-absolute" type="button">Cancel</button>
+</div>
+
+<div id="backdrop-stacked" class="backdrop" hidden></div>
+<div id="stacked" class="small" hidden>
+  <p>Delete these records?</p>
+  <button id="ok-stacked" type="button">Confirm</button>
+  <button id="cancel-stacked" type="button">Cancel</button>
+</div>
+
+<script>
+const result = document.getElementById('result');
+const kinds = ['fixed', 'absolute', 'stacked', 'inline', 'panel'];
+const close = (kind) => {
+  document.getElementById(kind).hidden = true;
+  const backdrop = document.getElementById('backdrop-' + kind);
+  if (backdrop) backdrop.hidden = true;
+};
+const closeAll = () => kinds.forEach(close);
+for (const kind of kinds) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    closeAll();
+    document.getElementById(kind).hidden = false;
+    const backdrop = document.getElementById('backdrop-' + kind);
+    if (backdrop) backdrop.hidden = false;
+  });
+  document.getElementById('ok-' + kind).addEventListener('click', () => {
+    fetch('/clicked?ok-' + kind);
+    close(kind);
+    result.textContent = 'confirmed ' + kind;
+  });
+  document.getElementById('cancel-' + kind).addEventListener('click', () => {
+    fetch('/clicked?cancel-' + kind);
+    close(kind);
+    result.textContent = 'kept ' + kind;
+  });
+}
+</script>
+</body></html>

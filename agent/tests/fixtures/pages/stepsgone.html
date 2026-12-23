@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Steps gone</title></head>
+<body>
+<!-- A recorded step that no longer runs: "Open panel" is shown until a panel button was
+     clicked (the server says so), so replaying the panel's state fails at its first step.
+     Each panel button adds a control (a new state) and reports the click. -->
+<main>
+  <h1>Steps gone</h1>
+  <div id="opener"></div>
+  <div id="panel"></div>
+</main>
+<script>
+  fetch('/opener-shown').then((r) => r.text()).then((shown) => {
+    if (shown !== 'yes') return;
+    document.getElementById('opener').innerHTML = '<button id="open">Open panel</button>';
+    document.getElementById('open').addEventListener('click', () => {
+      document.getElementById('panel').innerHTML =
+        '<button id="x">Show x</button><div><button id="y">Show y</button></div>' +
+        '<p><button id="z">Show z</button></p><section><button id="w">Show w</button></section>';
+      for (const id of ['x', 'y', 'z', 'w']) {
+        const show = document.getElementById(id);
+        show.addEventListener('click', () => {
+          fetch('/clicked?' + id);
+          show.insertAdjacentHTML('afterend', '<button>Shown ' + id + '</button>');
+        });
+      }
+    });
+  });
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+A test case's steps are written abstractly. Before they are rewritten as concrete steps, name the crawled pages the test goes through, in the order it visits them (at most <<max_pages>>). A journey is a flow the crawler went through in order (its steps). One page type is often crawled several times in different situations (signed in or not, items in the bag, a section opened): for each part of the test choose the crawl whose dialogs and fields show what its steps need (the fields a step fills, the list it picks from), a journey's or another one. A page type's crawl stands for every page of that type: for an item that was not crawled, name a crawled page of its type. Use only names from the list.
+
+Objective: <<objective>>
+
+Steps:
+<<steps>>
+
+Crawled pages:
+<<crawls>>

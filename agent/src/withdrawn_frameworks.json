@@ -1,0 +1,4 @@
+{
+  "//": "Frameworks no longer offered: {name: why}. A build or publish asking for one stops and says so (script_language.not_offered); a project's existing folder of it is left as it is, no longer written.",
+  "vibium": "it was withdrawn by the product owner (24 Nov 2026); for Python use playwright-py. A project's existing vibium folder is left as it is and no longer written"
+}

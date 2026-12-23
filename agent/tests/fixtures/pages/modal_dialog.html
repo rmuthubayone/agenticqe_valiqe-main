@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dialog page</title>
+<style>
+  #chooser { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); }
+  #chooser[hidden], #flyout[hidden] { display: none; }
+  #chooser .box { background: #fff; margin: 80px auto; width: 300px; padding: 20px; }
+  #flyout { position: absolute; top: 40px; right: 10px; width: 160px; background: #eee; }
+</style></head>
+<body>
+<!-- A country chooser that opens as a modal dialog over the page (like a
+     ship-to selector), and a small mini-cart flyout marked as a dialog that
+     does not block the page. -->
+<main>
+  <h1>Dialog page</h1>
+  <button id="choose" onclick="document.getElementById('chooser').hidden = false">Choose country</button>
+  <button id="cart" onclick="document.getElementById('flyout').hidden = false">Open cart</button>
+  <button id="alpha" onclick="fetch('/clicked?alpha')">Alpha</button>
+</main>
+<div id="chooser" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Country">
+    <h2>Country</h2>
+    <button id="save" onclick="fetch('/clicked?save')">Save country</button>
+  </div>
+</div>
+<div id="flyout" role="dialog" aria-label="Cart" hidden><p>1 item</p><button onclick="fetch('/clicked?view')">View bag</button></div>
+</body></html>

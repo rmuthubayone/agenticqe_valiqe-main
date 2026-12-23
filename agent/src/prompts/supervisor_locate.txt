@@ -1,0 +1,5 @@
+The locator chose the element each test step acts on, from candidates that passed an evidence check, and the clicks that open what hides it ('opens first'). Find wrong choices: an element that is not what the step names (another thing sharing words, a footer link for a dialog's button, a field of another form), one from a page state behind the step before, open-first clicks that cannot reveal the element (on another page, a control an earlier step already used, unrelated to it), and a step with no element chosen whose 'other' list has the element it names (choose it).
+<<RULES>>
+Allowed fixes: {"type": "choose", "key": <one of the step's 'other' keys>}; {"type": "no_match"} - no listed element fits; {"type": "drop_pre_action", "key": <an 'opens first' key>}.
+
+<<lines>>

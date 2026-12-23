@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Files</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  [hidden] { display: none !important; }
+  /* The application's own frame: a fixed bar along the top, there from the start. */
+  .top { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #eee; z-index: 5;
+         display: flex; gap: 16px; align-items: center; padding: 0 16px; }
+  main { padding: 72px 16px 16px; }
+  /* A dimmed backdrop: a sibling of the drawer or sheet, not its parent. */
+  .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 10; }
+  /* Shaped like a frame (a bar along an edge), but opened by an action, over a backdrop, asking a question. */
+  .panel { position: fixed; background: #fff; z-index: 11; padding: 12px; box-sizing: border-box; overflow: auto; }
+  #drawer { top: 0; right: 0; height: 100%; width: 40%; }
+  #sheet { left: 0; right: 0; bottom: 0; height: 40%; }
+  #aside { top: 0; left: 0; height: 100%; width: 35%; }
+</style>
+</head>
+<body>
+<div class="top">
+  <span>Files are deleted after a year</span>
+  <button id="help" type="button">Help</button>
+</div>
+<main>
+  <h1>Files</h1>
+  <p>The files of the project.</p>
+  <button id="open-drawer" type="button">Show panel K</button>
+  <button id="open-sheet" type="button">Show panel L</button>
+  <button id="open-aside" type="button">Show panel M</button>
+  <p id="result">none</p>
+</main>
+
+<!-- A drawer from the right: 40% wide, full height, seven controls. -->
+<div id="backdrop-drawer" class="backdrop" hidden></div>
+<div id="drawer" class="panel" hidden>
+  <h2>Delete these records?</h2>
+  <label><input id="a-drawer" type="checkbox"> Record A</label>
+  <label><input id="b-drawer" type="checkbox"> Record B</label>
+  <label><input id="c-drawer" type="checkbox"> Record C</label>
+  <label><input id="d-drawer" type="checkbox"> Record D</label>
+  <label><input id="e-drawer" type="checkbox"> Record E</label>
+  <button id="ok-drawer" type="button">OK</button>
+  <button id="cancel-drawer" type="button">Cancel</button>
+</div>
+
+<!-- A sheet from the bottom: 40% high, full width, seven controls. -->
+<div id="backdrop-sheet" class="backdrop" hidden></div>
+<div id="sheet" class="panel" hidden>
+  <p>Delete the selected files?</p>
+  <label><input id="a-sheet" type="checkbox"> File A</label>
+  <label><input id="b-sheet" type="checkbox"> File B</label>
+  <label><input id="c-sheet" type="checkbox"> File C</label>
+  <label><input id="d-sheet" type="checkbox"> File D</label>
+  <label><input id="e-sheet" type="checkbox"> File E</label>
+  <button id="ok-sheet" type="button">Go ahead</button>
+  <button id="cancel-sheet" type="button">Cancel</button>
+</div>
+
+<!-- A drawer from the left that is a landmark (an aside), seven controls. -->
+<div id="backdrop-aside" class="backdrop" hidden></div>
+<aside id="aside" class="panel" hidden>
+  <p>Delete this folder and its files?</p>
+  <label><input id="a-aside" type="checkbox"> Folder A</label>
+  <label><input id="b-aside" type="checkbox"> Folder B</label>
+  <label><input id="c-aside" type="checkbox"> Folder C</label>
+  <label><input id="d-aside" type="checkbox"> Folder D</label>
+  <label><input id="e-aside" type="checkbox"> Folder E</label>
+  <button id="ok-aside" type="button">Confirm</button>
+  <button id="cancel-aside" type="button">Cancel</button>
+</aside>
+
+<script>
+const result = document.getElementById('result');
+const kinds = ['drawer', 'sheet', 'aside'];
+const close = (kind) => {
+  document.getElementById(kind).hidden = true;
+  document.getElementById('backdrop-' + kind).hidden = true;
+};
+document.getElementById('help').addEventListener('click', () => {
+  fetch('/clicked?help');
+  result.textContent = 'help';
+});
+for (const kind of kinds) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    kinds.forEach(close);
+    document.getElementById(kind).hidden = false;
+    document.getElementById('backdrop-' + kind).hidden = false;
+  });
+  document.getElementById('ok-' + kind).addEventListener('click', () => {
+    fetch('/clicked?ok-' + kind);
+    result.textContent = 'deleted ' + kind;
+    close(kind);
+  });
+  document.getElementById('cancel-' + kind).addEventListener('click', () => {
+    fetch('/clicked?cancel-' + kind);
+    result.textContent = 'kept ' + kind;
+    close(kind);
+  });
+}
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+SHARED CONTEXT (sections of the requirements every part may use: users, data, rules):
+<<sections>>
+

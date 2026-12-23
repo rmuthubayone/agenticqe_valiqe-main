@@ -1,0 +1,59 @@
+# Package metadata and the one dependency list of BayOne VALIQE (DEP-06, GAP-89). The code is run from the repository
+# (agent/), not installed as a package: installing this project installs its dependencies only. A new installation:
+# deploy\setup.ps1 does every install. By hand, from the repository root, with its environment:
+#   .venv\Scripts\python.exe -m pip install ".[postgres]"          the server: core and the PostgreSQL driver
+#   .venv\Scripts\python.exe -m pip install ".[postgres,robot]"    and projects on Robot Framework (then: rfbrowser init)
+#   .venv\Scripts\python.exe -m pip install .                      a tester's local program, Playwright frameworks
+# requirements-lock-hashes.txt pins the full resolved set of the core and the robot extra (made as
+# docs/DEPENDENCIES.md says). No LICENSE file exists in this repository, so the licence is declared as proprietary
+# (all rights reserved by BayOne) until the owner chooses another.
+[build-system]
+requires = ["setuptools>=84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valiqe"
+version = "1.0.0"
+description = "BayOne VALIQE: crawl an application, build and run its tests, and keep them healthy"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+classifiers = ["Private :: Do Not Upload"]   # PEP 639: the licence is the expression above, not a classifier
+authors = [{ name = "BayOne" }]
+dependencies = [
+  "playwright==1.63.0",       # crawler, page scans, recorder (agent/src/crawler.py, page_scanner.py)
+  "requests==2.34.2",         # the local model through Ollama (local_Agent.py, locator_agent.py, keyword_groups.py)
+  "openpyxl==3.1.5",          # test data workbooks (framework_publisher.py)
+  "python-docx==1.2.0",       # the agent tests' dry run of a published framework loads its Evidence library
+  "tzdata==2026.5",           # time zone names for the Claude plan-limit wait (NEW-69; Windows has no zone data)
+  # SEC-104: lowest versions of two packages the others pull in indirectly (no pinned package asks for these, so
+  # a fresh environment could keep an older, flagged release). Floors only, not pins.
+  "certifi>=2026.10.18",
+  "setuptools>=84.1.0",
+]
+
+[project.optional-dependencies]
+# RUL-24: Robot Framework only for a project on Robot Framework; a Playwright project never needs it.
+robot = [
+  "robotframework==7.5",            # running and dry-running the generated tests (orchestrator.py run stage)
+  "robotframework-browser==20.5.0",
+  "robotframework-pabot==5.2.2",    # all generated tests in one parallel run (orchestrator.py --parallel)
+]
+# The PostgreSQL database, the default of a new installation (agent/intelligence/qeip/db/postgresql_connection.py,
+# imported only when used). Not in the hashed lock: psycopg is LGPL, kept in an extra (package_licences.json).
+postgres = ["psycopg[binary]>=3.2"]
+# GAP-86: the needs that are optional (each import is inside a function or guarded by try/except ImportError).
+# Versions are those installed in the project environment; pypdf is not installed there, so it has a floor only.
+sap = ["pywin32==312; sys_platform == 'win32'"]   # agent/intelligence/qeip/sap_spy.py (SAP GUI scripting, Windows only)
+pdf = ["pypdf>=4"]                        # agent/src/api_requirements.py (a requirement document given as PDF)
+loadtest = ["psutil==7.2.2"]              # agent/loadtest/run_loadtest.py (machine load while a test runs)
+# VALIQE's own package notify: a local editable install from its folder, no index and no remote. Install, for
+# example:  pip install -e <ROOT>/notify   (agent/intelligence/qeip/notifications.py guards its import).
+# The extra only names it.
+notify = []
+# Self-healing (its own repository, never published) is NOT an extra: the server REQUIRES it (NEW-83). It is not a
+# pip dependency either (no index, no remote): the server finds the repository's folder (setting selfheal.folder,
+# default ../selfheal; SELFHEAL_REPO sets that default) and refuses to start without it. See docs/DEPENDENCIES.md.
+
+[tool.setuptools]
+packages = []                              # nothing is installed from here: the code runs from the repository

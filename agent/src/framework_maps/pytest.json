@@ -1,0 +1,15 @@
+{
+  "//": [
+    "Map of pytest with requests: a framework for API tests only (api_test_generator.py), no web actions. Its \"api\"",
+    "block is as in playwright-py.json; default: the API target of a project that names neither its targets nor its",
+    "framework."
+  ],
+  "framework": "pytest",
+  "title": "pytest (requests)",
+  "step_comment": "# ",
+  "declaration": "^\\s*(?:async\\s+)?def\\s+(?P<name>\\w+)\\s*\\(",
+  "method": {"//": "Where a method starts and ends in the framework's files (method_merge.py: a regenerated file keeps the methods a person edited): start - regexes with a group name; body - indent (the lines indented further) or braces (until they close); before - the first line of the lines directly above a start that belong to the method (decorators); section and sections - a file with sections: only the named ones hold methods; suffixes - the files this reads. imports - a regex of an import line (script_check.py: a script written or merged holds one whenever the generated one does). syntax - the command that checks the published files parse, never running them (script_check.py: given the files, it prints each that does not).", "syntax": ["{python}", "{here}/script_check.py", "--python"], "imports": "^\\s*(?:import|from)\\s+\\S", "suffixes": [".py"], "start": ["^\\s*(?:async\\s+)?def\\s+(?P<name>\\w+)\\s*\\("], "body": "indent", "lex": {"line_comment": "#", "quotes": ["\"", "'"], "triple": true, "brackets": true}, "before": "^\\s*@"},
+  "actions": {},
+  "api": {"folder": "Apps/{app}/api", "tag": "api_test", "target": "pytest", "title": "pytest (requests)", "writer": "python", "transport": "requests",
+          "requirements": "pytest\nrequests\n", "run": "`cd pytest` then `pytest`", "default": true}
+}

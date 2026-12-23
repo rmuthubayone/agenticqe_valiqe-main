@@ -1,0 +1,71 @@
+{
+  "//": [
+    "A framework family of the Scenario Builder (see robot.json for what each part says): Playwright Test, in",
+    "TypeScript or JavaScript. Its adapter is e2e/playwright.py. Playwright in Python (pytest) is not a family yet: its",
+    "tests' support (script_support/web_common.py) reads only its own data file and keeps no value for a later step,",
+    "so a step could not be given its data or pass values on. A folder of it is refused (e2e/families.py detect).",
+    "keywords: the functions of a spec through which a test reads its data sheet (\"read\": const values = await",
+    "data(\"<sheet>\"), then values[\"Column\"]), keeps a value under a name (\"write\": setData(\"Column\", value)) and",
+    "produces the value of a step (\"step\": let x = await step(page, \"34\", \"Read Order Number\", ...): the column is",
+    "the step's keyword without a first word of \"value_verbs\").",
+    "checks: how the missed-step checks (e2e/step_checks.py) read a spec: \"setup\" (the block run before each test),",
+    "\"call\" (a call of a test or of that block: group 1 its function, group 2 its arguments), \"check_words\"."
+  ],
+  "framework": "playwright",
+  "label": "Playwright",
+  "adapter": "e2e.playwright",
+  "publish_layout": false,
+  "keyword_catalog": false,
+  "build_run//": "What runs the built tests: a run started on its own (the Run button, a schedule: NEW-194), and a build's tests when the build ends (queued then, with the tests it built: NEW-145, NEW-176). job: \"pipeline\" - the pipeline's run job (the run stage, its discovery rounds its own), \"suite\" - the framework's own runner (frameworks.planned_run). rounds: the job discovery rounds run in when the Runner asks for them (\"pipeline\": the pipeline's run job), queued right after the build with the tests it was asked for (a partial build's steps are run too, to capture the page they need); when that is not the job above, the job above follows only if the rounds end without the tests passing (NEW-113).",
+  "build_run": {"job": "suite", "rounds": "pipeline"},
+  "screen": {"runs_with": "Node, its own Playwright", "argument_files": false,
+             "variables": "BASE_URL:http://… (environment variables)",
+             "found_by": "its Playwright config",
+             "folder_rule": "with a playwright.config.ts or .js and its packages installed (npm install done in it)",
+             "layout": "a folder with a playwright.config and node_modules/@playwright/test",
+             "without_browser": "run without a window",
+             "publish_note": "A build publishes its tests into this framework as Playwright TypeScript, ready to run; the framework needs the exceljs package for the tests' data.",
+             "reports": [{"label": "Execution report", "key": "execution_report"},
+                         {"label": "Playwright report", "file": "html/index.html"}],
+             "result_files": [{"label": "Execution report", "file": "report/index.html"},
+                              {"label": "Playwright report", "file": "html/index.html"}]},
+  "detect": {
+    "files": ["playwright.config.ts", "playwright.config.js", "playwright.config.mjs", "playwright.config.cjs"],
+    "package_needs": "@playwright/test"
+  },
+  "steps": {
+    "kinds": ["test"],
+    "skip_lines": false,
+    "what": "tests of a spec file (\"test\")",
+    "capture": {"contains": null, "names": "a step of the test, by its id or keyword, e.g. \"34\" or \"Read Order Number\""},
+    "handed_on": {"column": "value_column", "capture": "{keyword}", "within": false}
+  },
+  "data": {
+    "format": "excel",
+    "settings_file": "config.json",
+    "format_key": "TEST_DATA_FORMAT",
+    "delimiter_key": "DATA_DELIMITER",
+    "folder": "Test Data",
+    "common_sheet": "Common Test Data",
+    "app_marker": "app.json",
+    "app_data": "Data",
+    "environment_identifier": "optional",
+    "secrets_file": ".env"
+  },
+  "keywords": {
+    "read": "data",
+    "write": "setData",
+    "step": "step",
+    "value_verbs": ["Read", "Get", "Capture", "Store", "Save"]
+  },
+  "result": {
+    "missing": "the Playwright run wrote no report",
+    "exit": "Playwright exit code {rc}"
+  },
+  "checks": {
+    "setup": "\\btest\\.beforeEach\\s*\\(",
+    "call": "\\bawait\\s+(?:[A-Za-z_$][\\w$]*\\.)*([A-Za-z_$][\\w$]*)\\s*\\(((?:[^()]|\\([^()]*\\))*)\\)",
+    "check_words": ["expect", "verify", "check"]
+  },
+  "selfheal_map": "playwright-ts"
+}

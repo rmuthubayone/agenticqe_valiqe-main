@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>My Account</title></head>
+<body>
+<!-- The server redirects here to login.html without the auth cookie. -->
+<header><span id="who"></span> <a href="/account/signout.html">Sign out</a></header>
+<main>
+  <h1>My Account</h1>
+  <a href="/account/orders.html">Order history</a>
+  <button id="details" onclick="document.getElementById('panel').hidden = false">Show details</button>
+  <div id="panel" hidden><p>Saved address: 1 Test Street</p><button id="edit">Edit address</button></div>
+  <button id="password" onclick="fetch('/clicked?password')">Change password</button>
+</main>
+<script>
+  const auth = document.cookie.split('; ').find(c => c.startsWith('auth='));
+  document.getElementById('who').textContent = 'Signed in as ' + decodeURIComponent(auth ? auth.slice(5) : '');
+</script>
+</body></html>

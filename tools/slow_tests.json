@@ -1,0 +1,22 @@
+{
+  "_note": "Test modules left out of --fast that the runner cannot detect itself (it already leaves out every module whose source launches a browser): long crawls, a process started per file, long waits. Add a module here when its run takes over a minute. Names are file names without .py, per test folder.",
+  "pipeline": [
+    "test_crawler_pages",
+    "test_crawler_gaps",
+    "test_crawler_actions",
+    "test_crawler_frames_tabs",
+    "test_crawler_paging",
+    "test_crawler_sign_in",
+    "test_build_languages"
+  ],
+  "portal": [
+    "test_install_upgrade_restore",
+    "test_live",
+    "test_e2e_portal",
+    "test_ui_flows",
+    "test_ui_linkmap",
+    "test_ui_lists",
+    "test_ui_modules",
+    "test_ui_smoke"
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Workspace</title></head>
+<body>
+<nav>
+  <a href="#/">Start</a>
+  <a href="#/reports">Reports</a>
+  <a href="#/settings">Settings</a>
+  <a href="#top">Back to top</a>
+</nav>
+<main>
+  <h1 id="view">Start</h1>
+  <p id="body"></p>
+</main>
+<script>
+// A single-page application: the '#/' route names the view.
+const views = {
+  '': ['Start', 'Pick a view.'],
+  'reports': ['Reports', 'The reports of this workspace.'],
+  'settings': ['Settings', 'The settings of this workspace.'],
+};
+function show() {
+  const route = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
+  const [title, body] = views[route] || ['Not found', ''];
+  document.getElementById('view').textContent = title;
+  document.getElementById('body').textContent = body;
+  document.title = title + ' | Workspace';
+}
+addEventListener('hashchange', show);
+show();
+</script>
+</body></html>

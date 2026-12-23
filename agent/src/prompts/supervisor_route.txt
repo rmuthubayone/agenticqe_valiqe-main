@@ -1,0 +1,7 @@
+Identify pages: code (no model) followed the test's steps through the page states a crawler recorded of the application, placed each step in the state it runs in, in the test's order, and tied a step to a recorded element of that state when the element's words matched the step's. The later stages search each step's element in its state and use a tie when it passes their evidence check. Check the placing and the ties: a step placed on a page or in a state where it cannot happen (another page than the test's flow is on, a state that does not show what the step acts on or checks); a step placed in a state behind the test (before the step before's state, when the flow does not come back to it); a tie to another element that shares some words with the step; a step placed in no state although a listed route state shows what it needs (report it with fix none).
+<<RULES>>
+Allowed fixes: {"type": "unbind"} - the tie is wrong, the state is right: the locator searches the step's element in that state; {"type": "unplace"} - the state is wrong: the step's state and its tie are dropped, the locator searches without them.
+
+Route states in order (route state, page, its scan): <<states>>
+
+<<lines>>

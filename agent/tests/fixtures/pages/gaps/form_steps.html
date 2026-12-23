@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Request</title></head>
+<body>
+<main>
+  <h1>Request</h1>
+  <!-- A form with two steps: Continue (with a name typed) shows the next step's fields, another state of the form,
+       not a value-only variant (NEW-93). -->
+  <!-- No more than two fields share a structure: three alike would be one repeated collection in a state id. -->
+  <form id="step-one" onsubmit="return false">
+    <p><label>Name <input id="name" type="text"></label></p>
+    <p><label>Street <input id="street" type="text"></label></p>
+    <div><label>Town <input id="town" type="text"></label></div>
+    <div><label>Region <input id="region" type="text"></label></div>
+    <fieldset><label>Company <input id="company" type="text"></label></fieldset>
+    <fieldset><label>Department <input id="department" type="text"></label></fieldset>
+    <section><label>Title <input id="title" type="text"></label></section>
+    <section><label>Nickname <input id="nickname" type="text"></label></section>
+    <button id="continue" type="button">Continue</button>
+  </form>
+  <form id="step-two" hidden onsubmit="return false">
+    <h2>Delivery</h2>
+    <label>Delivery note <textarea id="note"></textarea></label>
+    <button id="check" type="button">Check delivery</button>
+  </form>
+</main>
+<script>
+document.getElementById('continue').addEventListener('click', () => {
+  if (!document.getElementById('name').value) return;
+  document.getElementById('step-one').hidden = true;
+  document.getElementById('step-two').hidden = false;
+});
+document.getElementById('check').addEventListener('click', () => fetch('/clicked?step-two'));
+// The page marks a field typed into (as many forms do): what was typed changes the page.
+document.querySelectorAll('input, textarea').forEach((f) => f.addEventListener('input', () => f.closest('label').classList.toggle('filled', !!f.value)));
+</script>
+</body></html>

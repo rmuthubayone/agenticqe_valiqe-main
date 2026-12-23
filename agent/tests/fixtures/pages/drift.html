@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Drift</title></head>
+<body>
+<!-- S4 fixture: the panel's heading is named by the server, another name on each request,
+     so replaying "Open panel" reaches another state every time. Each "Show" button adds a
+     control (a new state that cannot be undone: going back to the panel needs a replay). -->
+<main>
+  <h1>Drift</h1>
+  <button id="open">Open panel</button>
+  <div id="panel"></div>
+</main>
+<script>
+  document.getElementById('open').addEventListener('click', async () => {
+    const word = await (await fetch('/drift-word')).text();
+    document.getElementById('panel').innerHTML =
+      '<h2>' + word + '</h2>' +
+      '<button id="a">Show alpha</button>' +
+      '<div><button id="b">Show beta</button></div>' +
+      '<p><button id="c">Show gamma</button></p>' +
+      '<section><button id="d">Show delta</button></section>';
+    for (const id of ['a', 'b', 'c', 'd']) {
+      const show = document.getElementById(id);
+      show.addEventListener('click', () => show.insertAdjacentHTML('afterend', '<button>Shown ' + id + '</button>'));
+    }
+  });
+</script>
+</body></html>

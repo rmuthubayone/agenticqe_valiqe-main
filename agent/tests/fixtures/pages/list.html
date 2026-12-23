@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>List</title></head>
+<body>
+<main>
+  <h1>Products</h1>
+  <button id="sort">Sort Z-A</button>
+  <ul id="items"></ul>
+</main>
+<script>
+const all = ['Alpha Item', 'Bravo Item', 'Charlie Item', 'Delta Item', 'Echo Item', 'Foxtrot Item'];
+function render(list) {
+  document.getElementById('items').innerHTML =
+    list.slice(0, 3).map((n) => `<li><a href="#${n.replace(/ /g, '-')}">${n}</a></li>`).join('');
+}
+render(all);
+document.getElementById('sort').addEventListener('click', () => render([...all].reverse()));
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Late page</title></head>
+<body>
+<!-- Nothing on the page until its content arrives, 1.8 s after it loaded
+     (a page scanned between two loads looks like this). -->
+<script>
+  setTimeout(() => {
+    document.body.innerHTML = '<main><h1>Late page</h1>' +
+      '<button type="button" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\', \'true\')">Show more</button></main>';
+  }, 1800);
+</script>
+</body>
+</html>

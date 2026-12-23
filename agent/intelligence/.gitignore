@@ -1,0 +1,7 @@
+# Runtime data: the ledger, users, browser profiles, recordings, results, backups
+data/
+__pycache__/
+*.pyc
+*.tmp
+# A console redirected to a file by hand (the server now writes data/logs/server.log itself)
+*.log

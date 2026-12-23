@@ -1,0 +1,68 @@
+.venv/
+__pycache__/
+*.pyc
+Results/*
+!Results/.gitkeep
+# Excel / Word lock files
+~$*
+pabot_manager.log
+.pabotsuitenames
+.robocop_cache/
+# crawler output (agent/crawler.py)
+crawl_out/
+agent/generated
+agent/output
+# reference workbooks and indexes stay local; the reader is code the platform loads
+agent/reference/*
+!agent/reference/reader/
+
+# Robot / Playwright output of runs from the repository root
+/log.html
+/output.xml
+playwright-log.txt
+/report.html
+/browser/screenshot
+agent/input
+# The owner's own notes kept beside the code, not part of VALIQE
+/Sample prompt.md
+# Agentic QE Intelligence platform: in this repository since 2026-10-25 (its runtime data/ is ignored by agent/intelligence/.gitignore)
+apps
+evidence
+# Local secrets (agent/src/qe_common.py load_env_file, crawl config credentials_file): never committed
+agent/.env
+**/.env
+*.secrets.json
+.claude
+.agents/skills
+agent/crawl
+node_modules
+# Other credential and local-state files (SEC-110): keys and certificates, saved browser sessions, local databases, backups, logs
+*.pem
+*.pfx
+*.p12
+*.key
+*storage-state*.json
+*storage_state*.json
+*storageState*.json
+*cookies*.json
+*.sqlite
+*.sqlite3
+*.bak
+*.log
+CHANGELOG.md
+# ARC-50: the start-up file (may hold a database password) and the state files an upgrade kept
+startup.json
+*.migrated-to-db*
+
+# Client crawl setups are not shipped (DEC-41): an installation keeps its own in its home folder (crawl_configs/)
+agent/crawl_configs/ariat.json
+agent/crawl_configs/Staples.json
+agent/crawl_configs/manhattan_omni.json
+agent/crawl_configs/Archieve/
+
+# pip install . (pyproject.toml, deploy/setup.ps1) builds the project metadata here
+*.egg-info/
+/build/
+
+# Personal editor settings stay on each machine
+.vscode/

@@ -1,0 +1,58 @@
+# A local trial of BayOne VALIQE in containers (DEP-06): the portal, one worker, and a volume for the data.
+# The first time, make the first administrator before the portal starts (sign-in is on from the start; the
+# password is asked for twice and kept only in the data volume, never in this file):
+#   docker compose build
+#   docker compose run --rm portal python agent/intelligence/run_platform.py create-admin <your sign-in name> --data /data
+#   docker compose up
+# then open http://127.0.0.1:8765 and sign in. Without an administrator the portal refuses to start and says so.
+# The portal runs behind a proxy (Dockerfile): here that is Docker's own port forwarding on this machine, which
+# reaches the container from the gateway of the network below, so the gateway is the one trusted proxy and the port
+# is published on this machine only. Not for production: no TLS. For anyone else, put a TLS reverse proxy in front
+# and name its address in QEIP_TRUSTED_PROXIES instead (docs/DEPLOYMENT.md). If the network's addresses are in use
+# on this machine, change the subnet, the gateway and QEIP_TRUSTED_PROXIES together.
+# Not built or run in the repository's own checks; a test runs the portal's command with these settings through
+# the start-up check (agent/intelligence/tests/test_container_start.py).
+# Self-healing is required (NEW-83): both images copy the self-healing repository in as the named build context
+# `selfheal`, set below to ../selfheal (beside this folder); change the path if it is kept elsewhere.
+services:
+  portal:
+    build:
+      context: .
+      additional_contexts:
+        selfheal: ../selfheal              # the self-healing repository (Dockerfile: COPY --from=selfheal)
+      target: portal
+    ports:
+      - "127.0.0.1:8765:8765"          # this machine only: the gateway below is trusted as its proxy
+    volumes:
+      - valiqe-data:/data
+    networks:
+      - valiqe
+    environment:
+      QE_JOBS_RUN_HERE: "0"             # the worker runs the jobs
+      QEIP_TRUSTED_PROXIES: "172.29.65.1"   # the network's gateway: Docker's port forwarding on this machine
+  worker:
+    build:
+      context: .
+      additional_contexts:
+        selfheal: ../selfheal
+      target: worker
+    depends_on:
+      - portal
+    volumes:
+      - valiqe-data:/data               # the same data folder: the database, the job logs
+    networks:
+      - valiqe
+    environment:
+      QE_JOBS_RUN_HERE: "0"
+      # QE_DATABASE_URL, ANTHROPIC_API_KEY ...: set in a git-ignored .env file, never here
+    env_file:
+      - path: .env
+        required: false
+networks:
+  valiqe:
+    ipam:
+      config:
+        - subnet: 172.29.65.0/24
+          gateway: 172.29.65.1
+volumes:
+  valiqe-data:

@@ -1,0 +1,7 @@
+A generated test failed when it ran. From the failure, the failing step's {fw:unit} and the locator's choices for it and the steps before it, say why it failed and which fix it needs.
+<<RULES>>
+Allowed fixes: {"type": "unbind"} - the crawl route's tie of the step is wrong; {"type": "unplace"} - the crawl route's page state of the step is wrong; {"type": "choose", "key": <an 'other' key of the failing step>}; {"type": "no_match"}; {"type": "drop_pre_action", "key": <an 'opens first' key>}; else {"type": "none"}.
+
+Failure: <<failure>>
+Failing step <<number>>: {fw:unit} <<keyword>>
+<<lines>>

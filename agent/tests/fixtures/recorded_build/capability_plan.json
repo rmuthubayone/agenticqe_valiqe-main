@@ -1,0 +1,188 @@
+{
+  "pages": [
+    {
+      "name": "Sign In",
+      "components": [
+        {
+          "name": "Sign In",
+          "capabilities": [
+            {
+              "name": "Enter Email",
+              "action_type": "INPUT",
+              "arguments": [
+                "email"
+              ]
+            },
+            {
+              "name": "Enter Display Name",
+              "action_type": "INPUT",
+              "arguments": [
+                "display_name"
+              ]
+            },
+            {
+              "name": "Click Sign In",
+              "action_type": "CLICK",
+              "arguments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "components": [
+        {
+          "name": "Account",
+          "capabilities": [
+            {
+              "name": "Open Shop",
+              "action_type": "OPEN",
+              "arguments": []
+            },
+            {
+              "name": "Verify Account Page",
+              "action_type": "VERIFY",
+              "arguments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "components": [
+        {
+          "name": "Catalog",
+          "capabilities": [
+            {
+              "name": "Click Product",
+              "action_type": "CLICK",
+              "arguments": [
+                "product"
+              ]
+            },
+            {
+              "name": "Select Size",
+              "action_type": "SELECT",
+              "arguments": [
+                "size"
+              ]
+            },
+            {
+              "name": "Check Gift Wrap",
+              "action_type": "CHECK",
+              "arguments": []
+            },
+            {
+              "name": "Read Order Total",
+              "action_type": "READ",
+              "arguments": []
+            },
+            {
+              "name": "Verify Order Placed",
+              "action_type": "VERIFY",
+              "arguments": [
+                "message"
+              ]
+            },
+            {
+              "name": "Click Track Order",
+              "action_type": "CLICK",
+              "arguments": []
+            },
+            {
+              "name": "Click Save",
+              "action_type": "CLICK",
+              "arguments": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test_mapping": [
+    {
+      "source_step": 1,
+      "action_type": "OPEN",
+      "capability": "Open Shop",
+      "arguments": {}
+    },
+    {
+      "source_step": 2,
+      "action_type": "INPUT",
+      "capability": "Enter Email",
+      "arguments": {
+        "email": "user@example.com"
+      }
+    },
+    {
+      "source_step": 3,
+      "action_type": "INPUT",
+      "capability": "Enter Display Name",
+      "arguments": {
+        "display_name": "Sam"
+      }
+    },
+    {
+      "source_step": 4,
+      "action_type": "CLICK",
+      "capability": "Click Sign In",
+      "arguments": {}
+    },
+    {
+      "source_step": 5,
+      "action_type": "VERIFY",
+      "capability": "Verify Account Page",
+      "arguments": {}
+    },
+    {
+      "source_step": 6,
+      "action_type": "CLICK",
+      "capability": "Click Product",
+      "arguments": {
+        "product": "Blue Mug"
+      }
+    },
+    {
+      "source_step": 7,
+      "action_type": "SELECT",
+      "capability": "Select Size",
+      "arguments": {
+        "size": "Large"
+      }
+    },
+    {
+      "source_step": 8,
+      "action_type": "CHECK",
+      "capability": "Check Gift Wrap",
+      "arguments": {}
+    },
+    {
+      "source_step": 9,
+      "action_type": "READ",
+      "capability": "Read Order Total",
+      "arguments": {}
+    },
+    {
+      "source_step": 10,
+      "action_type": "VERIFY",
+      "capability": "Verify Order Placed",
+      "arguments": {
+        "message": "Order placed"
+      }
+    },
+    {
+      "source_step": 11,
+      "action_type": "CLICK",
+      "capability": "Click Track Order",
+      "arguments": {}
+    },
+    {
+      "source_step": 12,
+      "action_type": "CLICK",
+      "capability": "Click Save",
+      "arguments": {}
+    }
+  ]
+}

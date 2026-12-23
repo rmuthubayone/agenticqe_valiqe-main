@@ -1,0 +1,24 @@
+{
+  "app": "Sample",
+  "start_url": "http://127.0.0.1:8800/",
+  "limits": {
+    "max_states_per_page": 12,
+    "max_actions_per_state": 15,
+    "max_depth": 2
+  },
+  "deny_actions": [
+    "logout",
+    "log out",
+    "sign out",
+    "delete",
+    "remove",
+    "place order",
+    "pay now",
+    "submit payment",
+    "unsubscribe"
+  ],
+  "site": {
+    "max_pages": 20,
+    "max_pages_per_template": 2
+  }
+}

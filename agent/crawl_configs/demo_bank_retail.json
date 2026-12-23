@@ -1,0 +1,112 @@
+{
+  "//": "Demo Bank Retail Banking web app (Demo-Bank project, npm run dev:retail). Signed in as the seeded customer avery (KYC verified, savings and checking). The sign-in token lives in sessionStorage: the saved session carries it.",
+  "app": "demo_bank_retail",
+  "title": "Bank - Retail",
+  "start_url": "http://localhost:5173/",
+  "credentials_file": "demo_bank.secrets.json",
+  "identity": "customer",
+  "identities": {
+    "customer": {
+      "login_url": "http://localhost:5173/login",
+      "login": [
+        {
+          "type": "fill",
+          "target": {
+            "css": "[data-testid='login-username']"
+          },
+          "value": "avery"
+        },
+        {
+          "type": "fill",
+          "target": {
+            "css": "[data-testid='login-password']"
+          },
+          "value": "${secret:password}"
+        },
+        {
+          "type": "click",
+          "target": {
+            "css": "[data-testid='login-submit']"
+          }
+        }
+      ],
+      "signed_in": {
+        "text": "Sign out"
+      }
+    }
+  },
+  "//pages": "Pages the tests use signed out: a signed-in crawl never sees them (the start page goes to the dashboard, not to the login page).",
+  "pages": [
+    {
+      "name": "login",
+      "url": "http://localhost:5173/login",
+      "identity": null
+    },
+    {
+      "name": "apply",
+      "url": "http://localhost:5173/apply",
+      "identity": null
+    },
+    {
+      "name": "apply-status",
+      "url": "http://localhost:5173/apply/status",
+      "identity": null
+    }
+  ],
+  "//data_kinds": "Values the tests click that change from run to run: account numbers, customer numbers, application references.",
+  "data_kinds": {
+    "account": {
+      "step_words": [
+        "account",
+        "accounts"
+      ],
+      "element_words": [
+        "account",
+        "accounts"
+      ]
+    },
+    "customer": {
+      "step_words": [
+        "customer",
+        "customers"
+      ],
+      "element_words": [
+        "customer",
+        "customers"
+      ]
+    },
+    "application": {
+      "step_words": [
+        "application",
+        "applications"
+      ],
+      "element_words": [
+        "application",
+        "applications"
+      ]
+    }
+  },
+  "limits": {
+    "max_states_per_page": 12,
+    "max_actions_per_state": 15,
+    "max_depth": 2
+  },
+  "//deny_actions": "Nothing that moves money, opens a product or changes the profile: the confirm buttons of the app's dialogs and forms.",
+  "deny_actions": [
+    "logout",
+    "log out",
+    "sign out",
+    "delete",
+    "remove",
+    "send",
+    "submit",
+    "change password",
+    "reset password",
+    "update",
+    "reject"
+  ],
+  "site": {
+    "max_pages": 60,
+    "max_pages_per_template": 2
+  }
+}

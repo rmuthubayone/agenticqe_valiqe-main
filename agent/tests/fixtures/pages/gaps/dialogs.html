@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Records</title>
+<style>
+  .box { position: fixed; top: 15%; left: 20%; width: 60%; padding: 24px; background: #fff; border: 1px solid #333; }
+  .box[hidden], .layer[hidden] { display: none; }
+  .layer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); }
+  .layer > div { margin: 15% auto; width: 50%; padding: 24px; background: #fff; }
+  dialog { top: 15%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Records</h1>
+  <button id="open-label" type="button">Show question A</button>
+  <button id="open-alert" type="button">Show question B</button>
+  <button id="open-native" type="button">Show question C</button>
+  <button id="open-long" type="button">Show question D</button>
+  <button id="open-layer" type="button">Show question E</button>
+  <button id="open-edit" type="button">Show question F</button>
+  <p id="result">none</p>
+</main>
+
+<!-- A dialog named "Confirm": its question is in a paragraph, not its name. -->
+<div id="label" class="box" role="dialog" aria-modal="true" aria-label="Confirm" hidden>
+  <p>Delete this record?</p>
+  <button id="ok-label" type="button">OK</button>
+  <button id="cancel-label" type="button">Cancel</button>
+</div>
+
+<!-- An alertdialog (the scanner lists no alertdialog element). -->
+<div id="alert" class="box" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" hidden>
+  <h2 id="alert-title">Please confirm</h2>
+  <p>The record will be removed. Delete it now?</p>
+  <button id="ok-alert" type="button">Yes</button>
+  <button id="cancel-alert" type="button">Cancel</button>
+</div>
+
+<!-- A native dialog element, opened with show() (it gets the open attribute). -->
+<dialog id="native">
+  <p>Delete the attached file?</p>
+  <button id="ok-native" type="button">Continue</button>
+  <button id="cancel-native" type="button">Cancel</button>
+</dialog>
+
+<!-- A long text: the denied word is far beyond the first 120 characters. -->
+<div id="long" class="box" role="dialog" aria-modal="true" aria-label="Confirm" hidden>
+  <p>Before you go on, read this note. The record is shared with other people of your team, and their notes,
+  their files and the history of every change they made stay with it. Nothing of this can be brought back later:
+  if you go on, you delete the record and all that belongs to it.</p>
+  <button id="ok-long" type="button">Go on</button>
+  <button id="cancel-long" type="button">Cancel</button>
+</div>
+
+<!-- A modal layer with no role: found by its structure, as the popup closer finds it. -->
+<div id="layer" class="layer" hidden>
+  <div>
+    <p>Delete every file of this record?</p>
+    <button id="ok-layer" type="button">OK</button>
+    <button id="cancel-layer" type="button">Cancel</button>
+  </div>
+</div>
+
+<!-- An edit dialog with a Delete button: it does not ask to delete, so only Delete is denied. -->
+<div id="edit" class="box" role="dialog" aria-modal="true" aria-label="Edit record" hidden>
+  <p>Change the record's name.</p>
+  <button id="ok-edit" type="button">Save</button>
+  <button id="delete-edit" type="button">Delete</button>
+  <button id="cancel-edit" type="button">Cancel</button>
+</div>
+
+<script>
+const result = document.getElementById('result');
+const boxes = ['label', 'alert', 'long', 'layer', 'edit'];
+const close = (kind) => {
+  const el = document.getElementById(kind);
+  if (el.tagName === 'DIALOG') el.close(); else el.hidden = true;
+};
+// One question at a time: opening one closes the others.
+const closeAll = () => boxes.concat(['native']).forEach(close);
+for (const kind of boxes) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    closeAll();
+    document.getElementById(kind).hidden = false;
+  });
+}
+document.getElementById('open-native').addEventListener('click', () => {
+  closeAll();
+  document.getElementById('native').show();
+});
+for (const kind of boxes.concat(['native'])) {
+  document.getElementById('ok-' + kind).addEventListener('click', () => {
+    fetch('/clicked?ok-' + kind);
+    close(kind);
+    result.textContent = 'confirmed ' + kind;
+  });
+  document.getElementById('cancel-' + kind).addEventListener('click', () => {
+    fetch('/clicked?cancel-' + kind);
+    close(kind);
+    result.textContent = 'kept ' + kind;
+  });
+}
+document.getElementById('delete-edit').addEventListener('click', () => {
+  fetch('/clicked?delete-edit');
+  close('edit');
+});
+</script>
+</body></html>

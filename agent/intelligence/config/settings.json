@@ -1,0 +1,6 @@
+{
+  "schedules": [],
+  "auth": {
+    "idle_minutes": 480
+  }
+}

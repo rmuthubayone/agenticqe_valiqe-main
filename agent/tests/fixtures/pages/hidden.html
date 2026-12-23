@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden controls page</title>
+<style>
+  .sr-only { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .sr-only:focus { left: 0; width: auto; height: auto; }
+  .covered { position: relative; }
+  .cover { position: absolute; inset: 0; background: #fff; }
+</style>
+</head>
+<body>
+<!-- A skip link (hidden until focused), a button that can never be
+     clicked (covered by another element) and a checkbox that works. -->
+<a class="sr-only" href="#main">Skip to main content</a>
+<main id="main">
+  <h1>Hidden controls page</h1>
+  <div class="covered"><button id="stuck" onclick="fetch('/clicked?stuck')">Covered button</button><div class="cover"></div></div>
+  <label><input type="checkbox" id="works"> Works</label>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popup flow shop</title>
+<style>
+  #promo { position: fixed; top: 80px; left: 80px; width: 420px; background: #fff; padding: 16px; z-index: 5; }
+  #shipping { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 10; }
+  #shipping .box { background: #fff; margin: 260px auto 0; width: 480px; padding: 16px; }
+</style>
+</head>
+<body>
+<!-- Two popups: a promo whose "Shipping rates" link is the only one to
+     rates.html, and a shipping popup opened on top of it. -->
+<main><h1>Popup flow shop</h1><p>Welcome to the shop.</p></main>
+<div id="promo" role="dialog" aria-label="Ten percent off">
+  <h2>Ten percent off</h2>
+  <a href="rates.html" onclick="sessionStorage.setItem('via', 'popup')">Shipping rates</a>
+  <button type="button" onclick="document.getElementById('promo').remove()">No thanks</button>
+</div>
+<div id="shipping" role="dialog" aria-modal="true" aria-label="We ship to India">
+  <div class="box">
+    <h2>We ship to India</h2>
+    <button type="button" onclick="document.getElementById('shipping').remove()">Continue to shop</button>
+  </div>
+</div>
+</body>
+</html>

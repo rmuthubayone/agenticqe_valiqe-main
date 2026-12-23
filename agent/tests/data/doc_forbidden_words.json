@@ -1,0 +1,13 @@
+{
+  "note": "Words no tracked .md file may contain (regular expressions, case-insensitive): client, application and test names. Extend the list when a name must stay out of the documents.",
+  "words": [
+    "ariat",
+    "sauce ?demo",
+    "stylitics",
+    "logitech",
+    "western[_ ]boots",
+    "shipping[_ -]country",
+    "development[.][a-z]+[.]com"
+  ],
+  "never_edit": []
+}

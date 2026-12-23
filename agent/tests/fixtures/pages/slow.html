@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slow</title></head>
+<body>
+<main>
+  <h1>Slow loading</h1>
+  <button id="more">Load more</button>
+  <ul id="items"></ul>
+</main>
+<script>
+document.getElementById('more').addEventListener('click', async () => {
+  const response = await fetch('/slow?ms=1200');
+  const names = await response.json();
+  document.getElementById('items').innerHTML = names.map((n) => `<li><button>${n}</button></li>`).join('');
+});
+</script>
+</body></html>

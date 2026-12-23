@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Panel feed</title>
+<style>#panel { height: 300px; overflow-y: auto; border: 1px solid #ccc; } .row { height: 100px; }</style></head>
+<body>
+<h1>Panel feed</h1>
+<div id="panel"></div>
+<script>
+  // A list inside a scroll panel (the page itself does not scroll) that loads more rows at the panel's end, twice.
+  const panel = document.getElementById("panel");
+  let batches = 0, loading = false;
+  function add() {
+    for (let i = 0; i < 10; i++) {
+      const id = panel.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<a href="entry.html?id=${id}">Entry ${id}</a>`;
+      panel.appendChild(row);
+    }
+    loading = false;
+  }
+  add();
+  panel.addEventListener("scroll", () => {
+    if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 50 && !loading && batches < 2) {
+      batches++;
+      loading = true;
+      setTimeout(add, 150);
+    }
+  });
+</script>
+</body>
+</html>

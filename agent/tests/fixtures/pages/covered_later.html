@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Covered after a dialog</title>
+<style>
+  .search { position: relative; width: 300px; height: 36px; }
+  .search-field { width: 100%; height: 36px; }
+  .search-term { position: absolute; inset: 0; background: #fff; padding: 8px; }
+  .dialog { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+</style>
+</head>
+<body>
+<header>
+  <div class="search">
+    <!-- Read-only until opened; a suggested term sits on top of it. -->
+    <input class="search-field" type="search" name="q" aria-label="Search products" readonly>
+    <div class="search-term" onclick="this.style.display='none'; const f = document.querySelector('.search-field'); f.readOnly = false; f.focus();">Outdoor sensors</div>
+  </div>
+</header>
+<!-- A dialog closing after the page loads (a country selector fading out). -->
+<div class="dialog" role="dialog" aria-modal="true"></div>
+<script>setTimeout(() => document.querySelector('.dialog').remove(), 1500);</script>
+</body>
+</html>

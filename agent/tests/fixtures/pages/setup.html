@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setup page</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  main { height: 900px; padding: 20px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: #eee; }
+  .cookie-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 90px; background: #333; color: #fff; }
+</style>
+</head>
+<body>
+<!-- A site whose visitors choose a ship-to country (a cookie, set from the
+     footer: what pre_actions do), with a cookie banner on a first visit that
+     covers the footer (closed by the crawler's popup handler; kept by a page
+     that crawls its popups). -->
+<main>
+  <h1>Setup page</h1>
+  <p id="country"></p>
+</main>
+<footer><button id="ship-us">Ship to United States</button></footer>
+<script>
+  function seen(name) { return document.cookie.indexOf(name + "=") >= 0; }
+  var match = document.cookie.match(/country=(\w+)/);
+  document.getElementById("country").textContent = "Country: " + (match ? match[1] : "IN");
+  document.getElementById("ship-us").onclick = function () {
+    fetch("/clicked?ship-us");
+    document.cookie = "country=US; path=/";
+    document.getElementById("country").textContent = "Country: US";
+  };
+  if (!seen("cookies_ok")) {
+    var bar = document.createElement("div");
+    bar.className = "cookie-bar";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Cookies");
+    bar.innerHTML = '<p>We use cookies to improve your visit.</p><button id="cookie-accept">Accept all</button>';
+    document.body.appendChild(bar);
+    document.getElementById("cookie-accept").onclick = function () {
+      document.cookie = "cookies_ok=1; path=/";
+      bar.remove();
+    };
+  }
+</script>
+</body>
+</html>

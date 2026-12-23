@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Promo page</title>
+<style>
+  #promo { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); }
+  #promo .box { background: #fff; margin: 80px auto; width: 300px; padding: 20px; }
+  #menu-list[hidden] { display: none; }
+</style>
+</head>
+<body>
+<!-- A promo popup that shows after load until it is closed once (cookie),
+     a header / footer shared with promo2.html, and page content. -->
+<header>
+  <a href="/promo.html">Home</a>
+  <nav>
+    <button id="menu" aria-expanded="false">Menu</button>
+    <ul id="menu-list" hidden><li><a href="/promo2.html">Second page</a></li></ul>
+  </nav>
+</header>
+<main>
+  <h1>Promo page</h1>
+  <img src="/img/dot.png" alt="" width="10" height="10">
+  <label><input type="checkbox" id="first"> First</label>
+  <label><input type="checkbox" id="second"> Second</label>
+</main>
+<footer>
+  <button id="top">Back to top</button>
+</footer>
+<script>
+  document.getElementById("menu").addEventListener("click", function () {
+    var list = document.getElementById("menu-list");
+    list.hidden = !list.hidden;
+    this.setAttribute("aria-expanded", String(!list.hidden));
+  });
+  document.getElementById("top").addEventListener("click", function () {
+    fetch("/clicked?top");
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") fetch("/clicked?escape");
+  });
+  if (document.cookie.indexOf("promo_closed=1") < 0) {
+    setTimeout(function () {
+      var promo = document.createElement("div");
+      promo.id = "promo";
+      promo.innerHTML = '<div class="box" role="dialog" aria-label="Join us">' +
+        '<h2>Join us</h2><button id="promo-close" aria-label="Close">x</button></div>';
+      document.body.appendChild(promo);
+      fetch("/clicked?promo-shown");
+      document.getElementById("promo-close").addEventListener("click", function () {
+        document.cookie = "promo_closed=1; path=/";
+        promo.remove();
+      });
+    }, 300);
+  }
+</script>
+</body>
+</html>

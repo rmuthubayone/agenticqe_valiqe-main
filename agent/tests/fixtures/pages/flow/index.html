@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow shop</title>
+<style>
+  #shipping { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 10; }
+  #shipping .box { background: #fff; margin: 60px auto; width: 480px; padding: 16px; }
+</style>
+</head>
+<body>
+<!-- A shop whose home page opens with a shipping-country popup (on every
+     visit): change the country, see the currency change, save. -->
+<header><nav aria-label="Main"><a href="catalogue.html">Catalogue</a> <a href="about.html">About</a></nav></header>
+<main><h1>Flow shop</h1><p>Welcome to the flow shop.</p>
+  <button type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', 'true')">Show offers</button></main>
+<div id="shipping" role="dialog" aria-modal="true" aria-label="We deliver to Norway">
+  <div class="box">
+    <h2>We deliver to Norway</h2>
+    <p>Currency: <span id="currency">NOK</span></p>
+    <button type="button" id="change" onclick="document.getElementById('countries').hidden = false">Change your shipping country</button>
+    <button type="button" onclick="document.getElementById('shipping').remove()">Continue to shop</button>
+    <div id="countries" hidden>
+      <ul>
+        <li><button type="button" onclick="pick('AFN')">Afghanistan</button></li>
+        <li><button type="button" onclick="pick('BRL')">Brazil</button></li>
+        <li><button type="button" onclick="pick('CAD')">Canada</button></li>
+        <li><button type="button" onclick="pick('DKK')">Denmark</button></li>
+        <li><button type="button" onclick="pick('USD')">United States</button></li>
+      </ul>
+      <button type="button" onclick="document.getElementById('shipping').remove()">Save &amp; Continue</button>
+    </div>
+  </div>
+</div>
+<script>
+  function pick(currency) { document.getElementById('currency').textContent = currency; }
+</script>
+</body>
+</html>

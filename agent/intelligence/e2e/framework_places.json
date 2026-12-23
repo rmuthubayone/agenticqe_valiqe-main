@@ -1,0 +1,29 @@
+{
+  "//": "Where a person may keep their copy of a project's framework (FEA-15, e2e/places.py): one entry per kind of place. reach: how the builder gets to it ('folder': a folder path the runs read; another reach, such as a git repository or a pipeline, needs its code in e2e/places.py, and scenarios stay as they are since they name a framework, never a place). pattern: a regular expression the path must match, and pattern_says: what to write when it does not. An administrator may also limit the folders people point to (setting scenario.framework_places).",
+  "kinds": {
+    "local": {
+      "label": "A folder on this computer",
+      "help": "A folder on the computer the Scenario Builder runs on",
+      "reach": "folder",
+      "hint": "C:\\Work\\My-Framework",
+      "pattern": "^(?![\\\\/]{2})",
+      "pattern_says": "a folder on this computer starts with its drive or root (C:\\... or /...), not \\\\server"
+    },
+    "shared": {
+      "label": "A shared folder on the server",
+      "help": "A folder of the server's own disks that several people use",
+      "reach": "folder",
+      "hint": "D:\\Shared\\Frameworks\\My-Framework",
+      "pattern": "^(?![\\\\/]{2})",
+      "pattern_says": "a shared server folder starts with the server's drive or root (D:\\... or /...); a \\\\server\\share path is a network path"
+    },
+    "network": {
+      "label": "A network path",
+      "help": "A folder on another machine, reached by its network name",
+      "reach": "folder",
+      "hint": "\\\\fileserver\\share\\My-Framework",
+      "pattern": "^[\\\\/]{2}[^\\\\/]+[\\\\/][^\\\\/]+",
+      "pattern_says": "a network path starts with \\\\server\\share"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "_note": "Licence of every package a delivery names (the lock, requirements files, extras), by normalised name: from the installed metadata, or from the package's source where that states none (psycopg: https://www.psycopg.org/psycopg3/docs/index.html licence section, LGPL v3; pypdf: https://pypi.org/pypi/pypdf/json, BSD-3-Clause; checked 2026-11-27). A new name in the lock or an extra needs a row here.",
+ "accepted_copyleft": {
+  "psycopg": "OWNER DECISION PENDING: LGPL-3.0, only in the postgresql extra (DEP-03, not yet usable), never in the lock; confirm before that extra is used in a delivery."
+ },
+ "licences": {
+  "certifi": "MPL-2.0",
+  "charset-normalizer": "MIT",
+  "click": "BSD-3-Clause",
+  "et-xmlfile": "MIT",
+  "greenlet": "MIT AND PSF-2.0",
+  "grpcio": "Apache-2.0",
+  "grpcio-tools": "Apache-2.0",
+  "idna": "BSD-3-Clause",
+  "lxml": "BSD-3-Clause",
+  "natsort": "MIT",
+  "openpyxl": "MIT",
+  "overrides": "Apache License, Version 2.0",
+  "playwright": "Apache-2.0",
+  "protobuf": "3-Clause BSD License",
+  "psutil": "BSD-3-Clause",
+  "psycopg": "LGPL-3.0-only",
+  "pyee": "MIT",
+  "pypdf": "BSD-3-Clause",
+  "python-docx": "MIT",
+  "pywin32": "PSF",
+  "pyyaml": "MIT",
+  "requests": "Apache-2.0",
+  "robotframework": "Apache License 2.0",
+  "robotframework-assertion-engine": "Apache-2.0",
+  "robotframework-browser": "Apache-2.0",
+  "robotframework-pabot": "Apache License, Version 2.0",
+  "robotframework-pythonlibcore": "Apache-2.0",
+  "seedir": "MIT",
+  "setuptools": "MIT",
+  "typing-extensions": "PSF-2.0",
+  "tzdata": "Apache-2.0",
+  "urllib3": "MIT",
+  "wrapt": "BSD-2-Clause"
+ }
+}

@@ -1,0 +1,62 @@
+/* BayOne VALIQE - the application link map (views/linkmap.js), beside app.css's .lm-* rules.
+   Page type colours: eight hues in a fixed order (the largest page types first, the rest one grey), each at least
+   3:1 against the map's background in its theme (checked: light on #fcfcfb, dark on #1a1a19, adjacent pairs
+   separable under colour blindness). A type is never told by colour alone: the map labels its area, the legend
+   and the page's tooltip, panel and list name it. */
+:root{--lm-1:#2a78d6;--lm-2:#d0541f;--lm-3:#0a8a66;--lm-4:#a36d00;--lm-5:#c63f78;--lm-6:#008300;--lm-7:#6250d6;--lm-8:#c93636;--lm-other:#8a8a8a}
+:root[data-theme="dark"]{--lm-1:#3987e5;--lm-2:#d95926;--lm-3:#199e70;--lm-4:#c98500;--lm-5:#d55181;--lm-6:#0ca30c;--lm-7:#9085e9;--lm-8:#e66767;--lm-other:#8f8f8f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lm-1:#3987e5;--lm-2:#d95926;--lm-3:#199e70;--lm-4:#c98500;--lm-5:#d55181;--lm-6:#0ca30c;--lm-7:#9085e9;--lm-8:#e66767;--lm-other:#8f8f8f}}
+
+/* the legend: a page type is a button that highlights it (and narrows the page list); a coverage band likewise */
+.lm-legend .lm-type,.lm-legend .lm-band,.lm-legend .lm-more{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:0;border-radius:var(--radius-full);padding:3px 9px 3px 7px;margin:-3px -4px;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:background-color var(--ease),box-shadow var(--ease),color var(--ease)}
+.lm-legend .lm-type:hover,.lm-legend .lm-band:hover,.lm-legend .lm-more:hover{background:var(--panel-2);color:var(--text)}
+.lm-legend .lm-type[aria-pressed="true"],.lm-legend .lm-band[aria-pressed="true"]{color:var(--on-soft);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent);font-weight:700}
+.lm-legend .lm-more[aria-expanded="true"]{color:var(--text)}
+.lm-legend .lm-clear{margin-left:auto}
+.lm-legend .lm-others{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:4px}
+.lm-legend .lm-sep{flex-basis:100%;height:0}
+
+/* the page list: the keyboard's and the screen reader's way through the map */
+.lm-list{border-top:1px solid var(--line)}
+.lm-list>summary{cursor:pointer;padding:10px 16px;font-weight:700;color:var(--text);list-style-position:inside}
+.lm-list>summary .muted{font-weight:400}
+.lm-list>summary:hover{background:var(--panel-2)}
+.lm-list .lm-listhint{margin:0 16px 8px}
+.lm-listbox{max-height:min(340px,40vh);overflow-y:auto;margin:0 8px 10px;padding:4px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--panel)}
+.lm-listbox:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lm-listbox .lm-group+.lm-group{margin-top:6px}
+.lm-listbox .lm-gh{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px 2px;position:sticky;top:-4px;background:var(--panel)}
+.lm-listbox [role="option"]{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text)}
+.lm-listbox [role="option"]:hover{background:var(--panel-2)}
+.lm-listbox [role="option"] .n{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.lm-listbox [role="option"][aria-selected="true"]{background:var(--accent-soft);color:var(--on-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.lm-listbox [role="option"][aria-selected="true"] .n{color:var(--on-soft)}
+.lm-listbox .lm-empty{padding:8px;color:var(--muted)}
+
+.lm-search label{align-items:flex-start}
+
+/* the level chips lie over the map: the chosen one opaque too (its soft tint is see-through in dark), so no dot or
+   link shows through its name */
+.lm-level button.on{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--panel)}
+
+/* the wheel's hint: the page scrolls until the map is clicked (or Ctrl / Cmd is held) */
+.lm-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:8px 14px;font-weight:600;opacity:0;transition:opacity var(--ease)}
+.lm-hint.on{opacity:1}
+.lm-panel h2:focus{outline:none}
+.lm-panel h2:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
+
+.lm-full .lm-list[open] .lm-listbox{max-height:24vh}
+@media (max-width:720px){.lm-legend .lm-clear{margin-left:0}}
+@media (prefers-reduced-motion: reduce){.lm-hint,.lm-legend .lm-type,.lm-legend .lm-band,.lm-legend .lm-more{transition:none}}
+
+/* test coverage (FEA-02, views/linkmap_coverage.js; NEW-199): four hues far apart in both themes - no test red,
+   1 test amber, 2 to 4 green, 5 or more blue - each at least 3:1 on the map and at least 100 apart (RGB distance)
+   from the others; a screen no test reaches is also a hollow dot, and every band is named */
+:root{--lm-cov-0:#c8203c;--lm-cov-1:#9a6700;--lm-cov-2:#0b7f5e;--lm-cov-3:#3f4fd0}
+:root[data-theme="dark"]{--lm-cov-0:#ff6b81;--lm-cov-1:#e0ad2e;--lm-cov-2:#2ec497;--lm-cov-3:#8f97ff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lm-cov-0:#ff6b81;--lm-cov-1:#e0ad2e;--lm-cov-2:#2ec497;--lm-cov-3:#8f97ff}}
+/* coloured by coverage, the bands take the page types' place at the top of the legend */
+.lm-legend .lm-types{display:contents}
+.lm-cov{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;color:var(--muted)}
+.lm-cov .lm-covsum{flex-basis:100%;color:var(--text)}
+.lm-dot.hollow{background:transparent;border:2.5px solid;box-sizing:border-box}

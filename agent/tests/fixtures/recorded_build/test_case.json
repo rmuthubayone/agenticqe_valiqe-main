@@ -1,0 +1,66 @@
+{
+  "name": "Shop order",
+  "objective": "Sign in and order a product at https://shop.example.com/",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Open",
+      "description": "Open the shop https://shop.example.com/"
+    },
+    {
+      "step": 2,
+      "action": "Enter",
+      "description": "Enter \"user@example.com\" in Email"
+    },
+    {
+      "step": 3,
+      "action": "Enter",
+      "description": "Enter \"Sam\" in Display name"
+    },
+    {
+      "step": 4,
+      "action": "Click",
+      "description": "Click Sign in"
+    },
+    {
+      "step": 5,
+      "action": "Verify",
+      "description": "Verify the Account page is shown"
+    },
+    {
+      "step": 6,
+      "action": "Click",
+      "description": "Click the product \"Blue Mug\""
+    },
+    {
+      "step": 7,
+      "action": "Select",
+      "description": "Select size \"Large\""
+    },
+    {
+      "step": 8,
+      "action": "Check",
+      "description": "Check Gift wrap"
+    },
+    {
+      "step": 9,
+      "action": "Read",
+      "description": "Read the Order total"
+    },
+    {
+      "step": 10,
+      "action": "Verify",
+      "description": "Verify \"Order placed\" is shown"
+    },
+    {
+      "step": 11,
+      "action": "Click",
+      "description": "Click Track order"
+    },
+    {
+      "step": 12,
+      "action": "Click",
+      "description": "Click Save"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unchanged page</title>
+<style>.on { outline: 3px solid red; }</style>
+</head>
+<body>
+<!-- Buttons that change nothing, only a class, only a text, and a
+     checkbox (its ticked state is a property, not a DOM change). -->
+<main>
+  <h1>Unchanged page</h1>
+  <button id="noop" type="button">Nothing happens</button>
+  <button id="restyle" type="button" onclick="this.classList.toggle('on')">Restyle me</button>
+  <button id="write" type="button" onclick="document.getElementById('out').textContent = 'Written'">Write text</button>
+  <label><input type="checkbox" id="tick"> Tick me</label>
+  <p id="out">Nothing written</p>
+</main>
+</body>
+</html>

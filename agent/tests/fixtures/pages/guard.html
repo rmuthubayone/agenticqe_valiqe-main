@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Guarded</title></head>
+<body>
+<!-- R2 fixture: the page sets a cookie a bot check would set; the server answers 403 to it. -->
+<main><h1>Guarded page</h1><a href="/other.html">Other page</a></main>
+<script>document.cookie = 'flagged=1; path=/';</script>
+</body></html>

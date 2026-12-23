@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Notes</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  main { padding: 16px; }
+  [hidden] { display: none !important; }
+  /* Room for the popups: nothing of the page lies under them. */
+  .area { position: relative; height: 260px; }
+  /* A small popup confirmation with no backdrop and no role, in an empty spot. */
+  #pc { position: absolute; top: 10px; left: 640px; width: 220px; padding: 8px; border: 1px solid #333;
+        background: #fff; z-index: 3; }
+  #more { position: absolute; top: 140px; left: 640px; width: 160px; padding: 8px; border: 1px solid #333;
+          background: #fff; z-index: 3; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notes</h1>
+  <p>Each record keeps its notes.</p>
+  <button id="open-q" type="button">Ask question Q</button>
+  <button id="show-notes" type="button">Show notes</button>
+  <!-- Asked inline, and left open while the notes are shown. -->
+  <span id="q" hidden>Delete this record?
+    <button id="ok-q" type="button">Yes</button>
+    <button id="cancel-q" type="button">Cancel</button>
+  </span>
+  <div id="notes" hidden><button id="add-note" type="button">Add a note</button></div>
+  <div class="area">
+    <button id="open-pc" type="button">Ask question P</button>
+    <button id="open-more" type="button">More</button>
+    <div id="pc" hidden>Delete the attached file?
+      <button id="ok-pc" type="button">Yes</button>
+      <button id="cancel-pc" type="button">Cancel</button>
+    </div>
+    <!-- Another popup, opened while the question stays open. -->
+    <div id="more" hidden><button id="details" type="button">Details</button></div>
+  </div>
+  <p id="result">none</p>
+</main>
+<script>
+const result = document.getElementById('result');
+const show = (id) => () => { document.getElementById(id).hidden = false; };
+document.getElementById('open-q').addEventListener('click', show('q'));
+document.getElementById('show-notes').addEventListener('click', show('notes'));
+document.getElementById('open-pc').addEventListener('click', show('pc'));
+document.getElementById('open-more').addEventListener('click', show('more'));
+for (const [id, box] of [['ok-q', 'q'], ['cancel-q', 'q'], ['ok-pc', 'pc'], ['cancel-pc', 'pc'],
+                         ['add-note', null], ['details', null]]) {
+  document.getElementById(id).addEventListener('click', () => {
+    fetch('/clicked?' + id);
+    if (box) document.getElementById(box).hidden = true;
+    result.textContent = id;
+  });
+}
+</script>
+</body></html>

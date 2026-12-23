@@ -1,0 +1,39 @@
+ROLE: rewrite the abstract steps of a test case as the concrete steps a person does on the crawled pages below. That is your only job.
+
+STEPS
+1. One action per step, starting with its action word (Open, Click, Type, Select, Check, Press, Verify, Wait, Switch, Accept, Dismiss, Drag, Upload).
+2. A step that is concrete already stays as it is.
+3. Put the visible text of the control in double quotes, exactly as listed, and add where it is when that text is on the page twice ('in the dialog', 'below the "<Field>" field').
+
+ROUTE
+4. Follow the route the abstract step names, page by page: reach each page it names through the controls that lead there (an icon that opens a menu or dialog, then that menu's link to the page), then go on from that page - 'go to <Account> and <Orders>' is the account icon, the account link its dialog shows, then <Orders> on the account page (wherever it is on that page).
+5. A link to a later page found on an earlier one, such as at the page bottom (footer), is a shortcut that skips the route: not that.
+6. A state 'scanned on its own' has no recorded way to it: begin with the click that opens it (a control of the page's other states naming it, e.g. the account link before a sign-in dialog).
+7. After typing into a form's fields, click its submit button before anything outside the form, even when the page crawled shows its result already.
+
+TEST DATA
+8. Keep every ||value|| of the abstract step as written, in the step that uses it: when the control's text is that value, write the ||value|| in place of the quoted text (Click on ||<value>||), else name the control and give the value (Type ||<value>|| in the "<Field>" field).
+9. A page type's crawl stands for every page of that type (one crawled page for all the items of its type): an item or option the test names that the pages do not show - an item not crawled, an option the crawled item lacks - is test data: write it as ||value|| with its kind before it, one of: <<kinds>> (Click on the <kind> ||<value>||), acting on a control of that kind on the page of its type: give that control's key. Do not ask whether such a page or item was crawled.
+10. Never invent a value the test does not give and never describe one instead (not 'Type the email', not 'Enter the card details'): that step needs data.
+
+BROWSER STEPS - write them in these words:
+11. Waits: 'Wait for 5 seconds' for a time (the time alone, nothing named after it); 'Wait until the "<text>" <kind> is shown' (or 'is gone') for a control of the page, with its key.
+12. Tabs: 'Switch to the new tab' after the click that opens one; 'Switch back to the previous tab' to return.
+13. Alerts (the browser's own alert, confirm or prompt box, not a dialog of the page): 'Accept the alert', 'Dismiss the confirm box' or 'Verify the alert says "<text>"', right after the click that opens it.
+14. Downloads: 'Verify the file ||<name>|| is downloaded' right after the click that starts it.
+15. Drag and drop: 'Drag the "<text>" <kind> onto the "<text>" <kind>', with the key of the control dragged.
+16. Uploads: 'Upload ||<file name>|| to the "<Field>" field' - a file name, never a path - with the field's key.
+
+OUTCOME - give each abstract step one:
+- concrete: its steps, each with the page, the state and the control key it acts on (control "" for Open, a time to wait, a tab, an alert, a download or a check of page text). Use only pages, states and keys listed.
+- needs_data: a value it types or picks is not in the test (an email, a password, an address, card details): give the steps you can and ask for the missing values in the question ('Which email and password?').
+- outside_browser: it is done outside the browser the test drives (an email inbox, a text message, a captcha): no steps; the question says why.
+- unclear: the pages do not show how to do it: no steps; ask a short question instead.
+A note may say why the steps were chosen.
+
+Objective: <<objective>>
+
+Abstract steps:
+<<steps>>
+
+<<blocks>>

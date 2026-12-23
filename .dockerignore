@@ -1,0 +1,8 @@
+.git
+.venv
+**/__pycache__
+agent/intelligence/data
+agent/output
+node_modules
+*.secrets.json
+.env

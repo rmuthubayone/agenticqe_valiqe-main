@@ -1,0 +1,5 @@
+The generator wrote a {fw:code} {fw:unit} per test step. Find {fw:units} that do not do what their step says: another action, a locator of another element than the step names, an open-first check (Reveal For) on another locator than the one clicked, a check that repeats another, a {fw:unit} placed on a page it does not belong to.
+<<RULES>>
+Allowed fixes: {"type": "rename", "capability": <{fw:unit}>, "name": <new name>}; {"type": "choose", "key": <an 'other' key of a step with no locator>} - a listed element is the one the step names; {"type": "no_match"} - the step's element is wrong and none fits; {"type": "drop_pre_action", "key": <the element key of a pre-action>}; {"type": "move_keyword", "capability": <{fw:unit}>, "name": <another listed page>}; else {"type": "none"}.
+
+<<lines>>

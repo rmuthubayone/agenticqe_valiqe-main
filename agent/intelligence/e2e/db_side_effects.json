@@ -1,0 +1,12 @@
+{
+  "_about": "Functions a read-only database step refuses even inside a select: they act on the server, the disk or the network. An administrator may add names. Compared in lower case, only when followed by '('.",
+  "functions": [
+    "pg_sleep", "pg_sleep_for", "pg_sleep_until", "pg_read_file", "pg_read_binary_file", "pg_ls_dir", "pg_stat_file",
+    "pg_terminate_backend", "pg_cancel_backend", "pg_reload_conf", "pg_rotate_logfile", "pg_switch_wal",
+    "pg_create_restore_point", "pg_advisory_lock", "pg_advisory_xact_lock", "pg_try_advisory_lock",
+    "set_config", "nextval", "setval", "lo_import", "lo_export", "lo_create", "lo_unlink", "lo_put", "lowrite",
+    "dblink", "dblink_exec", "dblink_connect", "dblink_send_query", "copy_to_program",
+    "load_extension", "load_file", "sleep", "benchmark", "get_lock", "release_lock", "sys_exec", "sys_eval",
+    "xp_cmdshell", "openrowset", "opendatasource", "readfile", "writefile", "edit"
+  ]
+}

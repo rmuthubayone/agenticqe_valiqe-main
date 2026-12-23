@@ -1,0 +1,23 @@
+{
+  "locator_filter": 1,
+  "locator_decide": 1,
+  "locator_choose": 1,
+  "locator_reveal": 1,
+  "plan_instructions": 1,
+  "api_case_format": 1,
+  "supervisor_rules": 1,
+  "model_system": 1,
+  "keyword_group_name": 1,
+  "supervisor_route": 1,
+  "supervisor_plan": 1,
+  "supervisor_locate": 1,
+  "supervisor_pages": 1,
+  "supervisor_generate": 1,
+  "supervisor_run": 1,
+  "triage_failure": 1,
+  "concrete_pages": 1,
+  "concrete_steps": 1,
+  "concrete_repair": 1,
+  "api_case_new": 1,
+  "api_case_fix": 1
+}

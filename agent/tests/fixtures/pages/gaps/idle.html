@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Entries</title></head>
+<body>
+<main>
+  <h1>Entries</h1>
+  <!-- A control of the page's frame that changes nothing a crawl sees (a refresh, a theme switch). -->
+  <div class="bar"><button id="refresh" type="button">Refresh</button></div>
+  <!-- A control that adds something: tried in every state. -->
+  <button id="notes" type="button">Show notes</button>
+  <div id="notes-text" hidden><p>Notes of the entries: three of them are waiting.</p>
+    <button id="reply" type="button">Reply</button><input id="reply-text" aria-label="Reply text"></div>
+  <form id="entry" onsubmit="return false">
+    <label>Kind <select id="kind"><option>Plain</option><option>Special</option></select></label>
+    <!-- A button in a form: tried in every state (what it does depends on the form). -->
+    <button id="check" type="button">Check</button>
+  </form>
+  <section id="special" hidden><h2>Special entry</h2><p>A special entry needs a second look.</p></section>
+</main>
+<script>
+document.getElementById('refresh').addEventListener('click', () => fetch('/clicked?refresh'));
+document.getElementById('check').addEventListener('click', () => fetch('/clicked?check'));
+document.getElementById('notes').addEventListener('click', () => {
+  fetch('/clicked?notes');
+  const text = document.getElementById('notes-text');
+  text.hidden = !text.hidden;
+});
+document.getElementById('kind').addEventListener('change', (e) => {
+  document.getElementById('special').hidden = e.target.value !== 'Special';
+});
+</script>
+</body></html>

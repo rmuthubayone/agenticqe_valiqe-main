@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hover menu</title>
+<style>.sub { display: none; } .menu:hover .sub { display: block; }</style></head>
+<body>
+<!-- S3 fixture: "New featured" shows only while its menu is hovered. -->
+<nav><ul><li class="menu"><a href="#" id="shop">Shop</a>
+  <ul class="sub"><li><button id="nf" onclick="fetch('/clicked?featured')">New featured</button></li></ul>
+</li></ul></nav>
+<main><h1>Hover menu</h1></main>
+</body></html>

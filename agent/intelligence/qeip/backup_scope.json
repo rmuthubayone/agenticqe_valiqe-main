@@ -1,0 +1,44 @@
+{
+  "//": "What a platform backup keeps (GAP-97). Classes: 'backed up' (put in every backup), 'rebuildable' (made again by a crawl, build or run: left out), 'not kept' (never in a backup: the backups themselves, logs, exports). A data folder not listed here is backed up, so new user-made content is never lost by default.",
+  "classes": ["backed up", "rebuildable", "not kept"],
+  "data_folders": {
+    "envs": {"class": "backed up", "why": "environment settings"},
+    "workspaces": {"class": "backed up", "why": "each project's own folder (its output folder is rebuildable)"},
+    "test_data": {"class": "backed up", "why": "edited test data values"},
+    "versions": {"class": "backed up", "why": "test case history"},
+    "scenarios": {"class": "backed up", "why": "scenarios made in the Scenario Builder"},
+    "step_words": {"class": "backed up", "why": "step words learned or added"},
+    "overrides": {"class": "backed up", "why": "settings changed on screen"},
+    "recorder_profiles": {"class": "backed up", "why": "recorder profiles"},
+    "by_project": {"class": "backed up", "why": "per-project data"},
+    "deleted": {"class": "backed up", "why": "deleted items that can still be restored"},
+    "page_scans": {"class": "rebuildable", "why": "made again by a crawl"},
+    "crawl_graphs": {"class": "rebuildable", "why": "made again by a crawl"},
+    "crawl_health": {"class": "rebuildable", "why": "made again by a crawl"},
+    "health": {"class": "rebuildable", "why": "made again by a crawl"},
+    "builds": {"class": "rebuildable", "why": "build output, made again by a build"},
+    "recordings": {"class": "rebuildable", "why": "recordings, made again by recording"},
+    "suite_runs": {"class": "rebuildable", "why": "run output, made again by a run"},
+    "deliveries": {"class": "rebuildable", "why": "a build's files for a tester's local program, made again by a build"},
+    "selfheal_runs": {"class": "rebuildable", "why": "run output, made again by a run"},
+    "triage": {"class": "rebuildable", "why": "made again from the results"},
+    "backups": {"class": "not kept", "why": "the backups themselves"},
+    "logs": {"class": "not kept", "why": "logs"},
+    "exports": {"class": "not kept", "why": "files made for download"}
+  },
+  "data_files": {"class": "backed up", "why": "the settings files (*.json) in the data folder; the database is always included"},
+  "agent_folders": {
+    "input": {"class": "backed up", "why": "the test cases"},
+    "crawl_configs": {"class": "backed up", "why": "crawl settings"},
+    "input/crawl_backups": {"class": "rebuildable", "why": "earlier crawls kept when a new crawl starts, made again by a crawl (Settings > Backups can include them)"},
+    "output/data": {"class": "backed up", "why": "test data values of generated tests"},
+    "output": {"class": "rebuildable", "why": "generated page code and results, made again by a build"},
+    "generated": {"class": "rebuildable", "why": "generated code, made again by a build"}
+  },
+  "agent_files": {
+    "*.json": {"class": "backed up", "why": "the agent's settings"},
+    "src/test_data.json": {"class": "backed up", "why": "the test data kinds the portal writes"},
+    "src/action_catalog.json": {"class": "backed up", "why": "the action catalog the portal writes"}
+  },
+  "elsewhere": "Framework and scenario project folders outside the repository, and the reference workbooks, are not part of a platform backup: keep them in their own source control."
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Work queue</title>
+<style>
+  .box { position: fixed; top: 10%; left: 15%; width: 70%; padding: 24px; background: #fff; border: 1px solid #333; }
+  .box[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Work queue</h1>
+  <button id="open-plain" type="button">Show question A</button>
+  <button id="open-alert" type="button">Show question B</button>
+  <button id="open-element" type="button">Show question C</button>
+  <button id="open-modal" type="button">Show question D</button>
+  <button id="open-notice" type="button">Show notice</button>
+  <button id="open-thanks" type="button">Show question E</button>
+</main>
+
+<!-- Dialogs with one button that acts and no way to decline: that button confirms what each asks. -->
+<div id="plain" class="box" role="dialog" aria-label="Ready" hidden>
+  <p>Every open entry is closed and recorded.</p>
+  <button id="ok-plain" type="button">Close the period</button>
+</div>
+<div id="alert" class="box" role="alertdialog" aria-label="Ready" hidden>
+  <p>The batch is sent on.</p>
+  <button id="ok-alert" type="button">Send it on</button>
+</div>
+<dialog id="element">
+  <p>The figures are worked out again.</p>
+  <button id="ok-element" type="button">Work them out</button>
+</dialog>
+<div id="modal" class="box" aria-modal="true" aria-label="Ready" hidden>
+  <p>The queue is emptied.</p>
+  <button id="ok-modal" type="button">Empty the queue</button>
+</div>
+<!-- A lone button beside a notice's closing words: still the dialog's one way on. -->
+<div id="thanks" class="box" role="dialog" aria-label="Ready" hidden>
+  <p>Every entry is marked done.</p>
+  <button id="ok-thanks" type="button">Mark them done</button>
+  <button id="cancel-thanks" type="button">Got it</button>
+</div>
+<!-- A notice whose only button closes it. -->
+<div id="notice" class="box" role="dialog" aria-label="Notice" hidden>
+  <p>The queue was refreshed.</p>
+  <button id="cancel-notice" type="button">Close</button>
+</div>
+
+<script>
+const boxes = ['plain', 'alert', 'modal', 'notice', 'thanks'];
+const closeAll = () => { boxes.forEach((k) => { document.getElementById(k).hidden = true; });
+                         const d = document.getElementById('element'); if (d.open) d.close(); };
+for (const kind of boxes) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    closeAll(); document.getElementById(kind).hidden = false;
+  });
+}
+document.getElementById('open-element').addEventListener('click', () => {
+  closeAll(); document.getElementById('element').showModal();
+});
+document.querySelectorAll('button[id^="ok-"]').forEach((b) => {
+  b.addEventListener('click', () => { fetch('/clicked?' + b.id); });
+});
+document.querySelectorAll('button[id^="cancel-"]').forEach((b) => {
+  b.addEventListener('click', () => { document.getElementById(b.id.slice(7)).hidden = true; });
+});
+</script>
+</body></html>

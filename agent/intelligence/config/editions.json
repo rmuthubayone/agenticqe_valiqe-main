@@ -1,0 +1,42 @@
+{
+  "//": "The editions one VALIQE installation starts as (ARC-26, qeip/editions.py). routes: the API route patterns the edition serves ('*': every one; a pattern ending in * covers what starts with it); a route not named is not served. background: the scheduler and the background catalog reading start. carry_over: at its start, what an older standalone Scenario Builder kept in the scenario folder's .access is carried over. page: the page served at '/', relative to agent/intelligence. screens: the menu of the edition's page (none: the page's own). folder_settings: the screen path of the scenario folder's settings, as a message says it. notifications: where a run's message links to, which results a channel can be sent.",
+  "valiqe": {
+    "title": "BayOne VALIQE",
+    "folder_settings": "Platform settings > Automation Scenario Builder > Folder settings",
+    "page": "ui",
+    "routes": ["*"],
+    "background": true
+  },
+  "scenario_builder": {
+    "title": "VALIQE Scenario Builder",
+    "folder_settings": "Administration > Folder settings",
+    "page": "e2e/page",
+    "port": 8780,
+    "background": false,
+    "carry_over": true,
+    "routes": [
+      "/api/health", "/api/edition", "/api/where",
+      "/api/session", "/api/session/project", "/api/login", "/api/logout", "/api/account/*",
+      "/api/users*", "/api/roles*", "/api/projects", "/api/projects/{pid}", "/api/projects/{pid}/members*", "/api/projects/{pid}/personas*",
+      "/api/notifications*", "/api/audit", "/api/audit/*", "/api/live",
+      "/api/e2e/*", "/api/results-link/*"
+    ],
+    "screens": [
+      {"id": "dashboard", "name": "Dashboard", "icon": "ins"},
+      {"id": "scenarios", "name": "Scenarios"},
+      {"id": "fields", "name": "Same fields"},
+      {"id": "runs", "name": "Scenario runs"},
+      {"id": "duplicates", "name": "Duplicate scenario checker"},
+      {"id": "administration", "name": "Administration", "admin": true, "items": [
+        {"id": "frameworks", "name": "Frameworks"},
+        {"id": "settings", "name": "Folder settings"},
+        {"id": "projects", "name": "Projects", "icon": "admin"},
+        {"id": "users", "name": "Users"},
+        {"id": "roles", "name": "Roles"},
+        {"id": "notifications", "name": "Notifications"},
+        {"id": "audit", "name": "Audit log"}
+      ]}
+    ],
+    "notifications": {"routes": {"e2e": "#/runs/"}, "results": ["scenario"], "open_label": "Open the runs", "sent_scope": "default"}
+  }
+}

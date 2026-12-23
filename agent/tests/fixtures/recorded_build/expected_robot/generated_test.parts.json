@@ -1,0 +1,791 @@
+{
+    "model_version": 1,
+    "test_name": "Shop order",
+    "test_case": "test_case.json",
+    "documentation": "Sign in and order a product at https://shop.example.com/",
+    "locators": [
+        {
+            "name": "EMAIL_INPUT",
+            "selector": "role=textbox[name=\"Email\"s]",
+            "pages": [
+                "Sign In"
+            ],
+            "kind": "textbox",
+            "fallbacks": [
+                "[data-testid=\"email\"]"
+            ]
+        },
+        {
+            "name": "NAME_INPUT",
+            "selector": "role=textbox[name=\"Display name\"s]",
+            "pages": [
+                "Sign In"
+            ],
+            "kind": "textbox",
+            "fallbacks": [
+                "[data-testid=\"display-name\"]"
+            ]
+        },
+        {
+            "name": "SIGN_IN_BUTTON",
+            "selector": "role=button[name=\"Sign in\"s]",
+            "pages": [
+                "Sign In"
+            ],
+            "kind": "button"
+        },
+        {
+            "name": "PRODUCT_ITEM",
+            "selector": "role=link[name=\"{{product}}\"s] >> visible=true >> nth=0",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "link"
+        },
+        {
+            "name": "SIZE_SELECT",
+            "selector": "role=combobox[name=\"Size\"s]",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "dropdown",
+            "fallbacks": [
+                "[data-testid=\"size\"]"
+            ]
+        },
+        {
+            "name": "OPTIONS_BUTTON",
+            "selector": "role=button[name=\"Options\"s]",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "button"
+        },
+        {
+            "name": "GIFT_WRAP",
+            "selector": "#gift-wrap",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "checkbox",
+            "fallbacks": [
+                "role=checkbox[name=\"Gift wrap\"s]"
+            ]
+        },
+        {
+            "name": "ORDER_TOTAL_TEXT",
+            "selector": "[data-testid=\"order-total\"]",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "text"
+        },
+        {
+            "name": "SAVE_BUTTON",
+            "selector": "role=button[name=\"Save\"s]",
+            "pages": [
+                "Catalog"
+            ],
+            "kind": "button",
+            "fallbacks": [
+                "[data-testid=\"save\"]"
+            ]
+        }
+    ],
+    "keywords": [
+        {
+            "name": "Open Shop",
+            "page": "Account",
+            "params": [
+                "url"
+            ],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "open",
+                    "args": []
+                }
+            ]
+        },
+        {
+            "name": "Enter Email",
+            "page": "Sign In",
+            "params": [
+                "email"
+            ],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "fill",
+                    "args": [
+                        {
+                            "loc": "EMAIL_INPUT"
+                        },
+                        {
+                            "var": "email"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Enter Display Name",
+            "page": "Sign In",
+            "params": [
+                "display_name"
+            ],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "fill",
+                    "args": [
+                        {
+                            "loc": "NAME_INPUT"
+                        },
+                        {
+                            "var": "display_name"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Click Sign In",
+            "page": "Sign In",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "click_as_user",
+                    "args": [
+                        {
+                            "loc": "SIGN_IN_BUTTON"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Verify Account Page",
+            "page": "Account",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "wait_for_load",
+                    "args": [
+                        {
+                            "text": "load"
+                        }
+                    ]
+                },
+                {
+                    "op": "title_should_contain",
+                    "args": [
+                        {
+                            "text": "Account"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Click Product",
+            "page": "Catalog",
+            "params": [
+                "product"
+            ],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "resolve",
+                    "args": [
+                        {
+                            "loc": "PRODUCT_ITEM"
+                        }
+                    ],
+                    "assign": "item"
+                },
+                {
+                    "op": "click_as_user",
+                    "args": [
+                        {
+                            "var": "item"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Select Size",
+            "page": "Catalog",
+            "params": [
+                "size"
+            ],
+            "notes": [
+                "unverified pre-action (model-guess): a click on optionsButton may reveal the element; not run - add it to the step's page method if it does"
+            ],
+            "ops": [
+                {
+                    "op": "reveal_for",
+                    "args": [
+                        {
+                            "loc": "OPTIONS_BUTTON"
+                        },
+                        {
+                            "loc": "SIZE_SELECT"
+                        }
+                    ]
+                },
+                {
+                    "op": "select_option",
+                    "args": [
+                        {
+                            "loc": "SIZE_SELECT"
+                        },
+                        {
+                            "var": "size"
+                        }
+                    ],
+                    "by": "label"
+                }
+            ]
+        },
+        {
+            "name": "Check Gift Wrap",
+            "page": "Catalog",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "check_as_user",
+                    "args": [
+                        {
+                            "loc": "GIFT_WRAP"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Read Order Total",
+            "page": "Catalog",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "get_text",
+                    "args": [
+                        {
+                            "loc": "ORDER_TOTAL_TEXT"
+                        }
+                    ],
+                    "assign": "text"
+                },
+                {
+                    "op": "value_only",
+                    "args": [
+                        {
+                            "var": "text"
+                        }
+                    ],
+                    "assign": "value"
+                },
+                {
+                    "op": "return",
+                    "args": [
+                        {
+                            "var": "value"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Verify For Text",
+            "page": "Catalog",
+            "params": [
+                "message"
+            ],
+            "notes": [
+                "page-wide text check: no element was located for this value"
+            ],
+            "ops": [
+                {
+                    "op": "text_should_contain",
+                    "args": [
+                        {
+                            "raw": [
+                                {
+                                    "text": "xpath=//body"
+                                }
+                            ]
+                        },
+                        {
+                            "var": "message"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Click Track Order",
+            "page": "Catalog",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "fail",
+                    "args": [
+                        {
+                            "text": "No element located. step 11: NO_MATCH - no element passes the evidence check"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Click Save",
+            "page": "Catalog",
+            "params": [],
+            "notes": [],
+            "ops": [
+                {
+                    "op": "click_as_user",
+                    "args": [
+                        {
+                            "loc": "SAVE_BUTTON"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Enter Email And Display Name",
+            "page": "Sign In",
+            "params": [
+                "email",
+                "display_name"
+            ],
+            "ops": [
+                {
+                    "op": "call",
+                    "args": [
+                        {
+                            "text": "Enter Email"
+                        },
+                        {
+                            "var": "email"
+                        }
+                    ]
+                },
+                {
+                    "op": "call",
+                    "args": [
+                        {
+                            "text": "Enter Display Name"
+                        },
+                        {
+                            "var": "display_name"
+                        }
+                    ]
+                },
+                {
+                    "op": "call",
+                    "args": [
+                        {
+                            "text": "Click Sign In"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Enter Size",
+            "page": "Catalog",
+            "params": [
+                "size"
+            ],
+            "ops": [
+                {
+                    "op": "call",
+                    "args": [
+                        {
+                            "text": "Select Size"
+                        },
+                        {
+                            "var": "size"
+                        }
+                    ]
+                },
+                {
+                    "op": "call",
+                    "args": [
+                        {
+                            "text": "Check Gift Wrap"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "step": 1,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 1: Open the shop https://shop.example.com/"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Open Shop",
+            "page": "Account",
+            "args": [
+                "APP_URL"
+            ],
+            "soft": false,
+            "assign": null,
+            "action": "Open",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "NOT_REQUIRED",
+                "element": null,
+                "capability": "Open Shop",
+                "reason": ""
+            }
+        },
+        {
+            "step": 2,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 2: Enter \"user@example.com\" in Email"
+                        }
+                    ]
+                }
+            ],
+            "keyword": null,
+            "page": null,
+            "args": [],
+            "task": "Enter Email And Display Name",
+            "action": "Enter",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Enter Email",
+                "reason": ""
+            }
+        },
+        {
+            "step": 3,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 3: Enter \"Sam\" in Display name"
+                        }
+                    ]
+                }
+            ],
+            "keyword": null,
+            "page": null,
+            "args": [],
+            "task": "Enter Email And Display Name",
+            "action": "Enter",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Enter Display Name",
+                "reason": ""
+            }
+        },
+        {
+            "step": 4,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 4: Click Sign in"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Enter Email And Display Name",
+            "page": "Sign In",
+            "args": [
+                "EMAIL",
+                "DISPLAY_NAME"
+            ],
+            "task": "Enter Email And Display Name",
+            "action": "Click",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Click Sign In",
+                "reason": ""
+            }
+        },
+        {
+            "step": 5,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 5: Verify the Account page is shown"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Verify Account Page",
+            "page": "Account",
+            "args": [],
+            "soft": false,
+            "assign": null,
+            "action": "Verify",
+            "check": true,
+            "notes": [
+                "PAGE_STATE: the page itself"
+            ],
+            "built": {
+                "status": "PAGE_STATE",
+                "element": null,
+                "capability": "Verify Account Page",
+                "reason": "the page itself"
+            }
+        },
+        {
+            "step": 6,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 6: Click the product \"Blue Mug\""
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Click Product",
+            "page": "Catalog",
+            "args": [
+                "PRODUCT"
+            ],
+            "soft": false,
+            "assign": null,
+            "action": "Click",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Click Product",
+                "reason": ""
+            }
+        },
+        {
+            "step": 7,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 7: Select size \"Large\""
+                        }
+                    ]
+                }
+            ],
+            "keyword": null,
+            "page": null,
+            "args": [],
+            "task": "Enter Size",
+            "action": "Select",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Select Size",
+                "reason": ""
+            }
+        },
+        {
+            "step": 8,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 8: Check Gift wrap"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Enter Size",
+            "page": "Catalog",
+            "args": [
+                "SIZE"
+            ],
+            "task": "Enter Size",
+            "action": "Check",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Check Gift Wrap",
+                "reason": ""
+            }
+        },
+        {
+            "step": 9,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 9: Read the Order total"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Read Order Total",
+            "page": "Catalog",
+            "args": [],
+            "soft": false,
+            "assign": "READ_ORDER_TOTAL",
+            "action": "Read",
+            "check": false,
+            "notes": [],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Read Order Total",
+                "reason": ""
+            }
+        },
+        {
+            "step": 10,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 10: Verify \"Order placed\" is shown"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Verify For Text",
+            "page": "Catalog",
+            "args": [
+                "MESSAGE"
+            ],
+            "soft": false,
+            "assign": null,
+            "action": "Verify",
+            "check": true,
+            "notes": [
+                "PAGE_TEXT: text seen on the page",
+                "seen on: confirmation \"Order placed\" (scan 2)"
+            ],
+            "built": {
+                "status": "PAGE_TEXT",
+                "element": null,
+                "capability": "Verify Order Placed",
+                "reason": "text seen on the page"
+            }
+        },
+        {
+            "step": 11,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 11: Click Track order"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Click Track Order",
+            "page": "Catalog",
+            "args": [],
+            "soft": false,
+            "assign": null,
+            "action": "Click",
+            "check": false,
+            "not_automated": "NO_MATCH",
+            "notes": [
+                "not automated: NO_MATCH - no element passes the evidence check",
+                "near miss: trackLink \"Track\" (words)"
+            ],
+            "built": {
+                "status": "NO_MATCH",
+                "element": null,
+                "capability": "Click Track Order",
+                "reason": "no element passes the evidence check"
+            }
+        },
+        {
+            "step": 12,
+            "ops": [
+                {
+                    "op": "comment",
+                    "args": [
+                        {
+                            "text": "Step 12: Click Save"
+                        }
+                    ]
+                }
+            ],
+            "keyword": "Click Save",
+            "page": "Catalog",
+            "args": [],
+            "soft": false,
+            "assign": null,
+            "action": "Click",
+            "check": false,
+            "notes": [
+                "warning: the supervisor chose save"
+            ],
+            "built": {
+                "status": "MATCH",
+                "element": null,
+                "capability": "Click Save",
+                "reason": ""
+            }
+        }
+    ],
+    "session": null,
+    "columns": {
+        "EMAIL": "Email",
+        "DISPLAY_NAME": "Display Name",
+        "PRODUCT": "Product",
+        "SIZE": "Size",
+        "MESSAGE": "Shown"
+    },
+    "data": {
+        "APP_URL": "https://shop.example.com/",
+        "EMAIL": "user@example.com",
+        "DISPLAY_NAME": "Sam",
+        "PRODUCT": "Blue Mug",
+        "SIZE": "Large",
+        "MESSAGE": "Order placed"
+    }
+}

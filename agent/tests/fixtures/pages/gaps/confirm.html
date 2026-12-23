@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Order</title>
+<style>
+  #ask { position: fixed; top: 20%; left: 20%; width: 60%; padding: 24px; background: #fff; border: 1px solid #333; }
+  #ask[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Order seven</h1>
+  <button id="trash" type="button" class="icon"><svg width="16" height="16"><rect width="16" height="16"></rect></svg></button>
+  <button id="archive" type="button">Archive order</button>
+  <p id="result">none</p>
+</main>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden>
+  <h2 id="ask-title">Delete this order?</h2>
+  <button id="ok" type="button">OK</button>
+  <button id="cancel" type="button">Cancel</button>
+</div>
+<script>
+const ask = document.getElementById('ask');
+const result = document.getElementById('result');
+document.getElementById('trash').addEventListener('click', () => { ask.hidden = false; });
+document.getElementById('ok').addEventListener('click', () => {
+  fetch('/clicked?ok');
+  ask.hidden = true;
+  result.textContent = 'deleted';
+});
+document.getElementById('cancel').addEventListener('click', () => {
+  ask.hidden = true;
+  result.textContent = 'kept';
+});
+document.getElementById('archive').addEventListener('click', () => {
+  if (confirm('Delete the archived copy too?')) {
+    fetch('/clicked?confirmed');
+    result.textContent = 'confirmed';
+  } else {
+    result.textContent = 'cancelled';
+  }
+});
+</script>
+</body></html>

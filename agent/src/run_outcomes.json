@@ -1,0 +1,68 @@
+{
+  "//": "NEW-124: what a failed run should do next - Rebuild, Rerun or Find and fix - with a one-line reason from the run's own evidence. One table read by the run (run_outcome.py writes run_report.json's \"next_action\"), the portal (the run result, the job notice, its Rerun and Rebuild buttons) and the report. The evidence names are the existing failure kinds (run_repair.FAILURE_KINDS, a discovery round's kind: \"kind:<kind>\") and the run's other facts (run_outcome.facts_of; the portal adds ran_since and pages_changed). A project extends the words; a reason never advises changing the test case.",
+
+  "//outcomes": "What each outcome is called on screen and the portal action its button starts (none for Find and fix: a person acts).",
+  "outcomes": {
+    "rebuild": {"title": "Rebuild", "action": "rebuild"},
+    "rerun": {"title": "Rerun", "action": "rerun"},
+    "find_and_fix": {"title": "Find and fix", "action": null}
+  },
+
+  "//rules": "Tried in order: the first rule whose evidence the run has decides. Placeholders: {step}, {words} (the run's own words for the failure), {pages}, {needs}, {ran_since}, {needs_hint}, {refused} and {field} (the earlier step whose value the page marks refused, and its field: run_repair.refused_before); \"reason_many\" is said instead when {ran_since} names more than one test. The last rule (evidence \"any\") is the evidence that settles nothing: Find and fix with that evidence, never a guess.",
+  "rules": [
+    {"evidence": "timeout", "outcome": "rerun",
+     "reason": "The run ran out of time{at_step}: nothing in it says the test or the application is wrong. Run it again."},
+    {"evidence": "kind:flaky", "outcome": "rerun",
+     "reason": "Step {step}: the application did not answer ({words}): it was down for a moment. Run it again."},
+    {"evidence": "setup", "outcome": "find_and_fix",
+     "reason": "The run failed before its steps, in {words}: the test could not be set up. Look at the application's address and whether it is up."},
+    {"evidence": "sign_in", "outcome": "find_and_fix",
+     "reason": "Step {step}: signing in failed ({words}). Look at the user name and password the project keeps for this user, and whether the account is locked."},
+    {"evidence": "refused", "outcome": "find_and_fix",
+     "reason": "Step {step}: the control is there but disabled, and the page marks the field step {refused} filled ({field}) as refused: the value step {refused} enters is the likely cause. Look at that value in the test data."},
+    {"evidence": "kind:state", "outcome": "find_and_fix",
+     "reason": "Step {step}: the control is there but disabled, so the data has already changed (an earlier run may have made this change already). Look at the data: reset it, or give the test another value."},
+    {"evidence": "ran_since", "outcome": "rerun",
+     "reason": "Step {step}: the application answered differently ({words}); {ran_since}, which this test needs (its test case names it), has run since. Run it again.",
+     "reason_many": "Step {step}: the application answered differently ({words}); {ran_since}, which this test needs (its test case names them), have run since. Run it again."},
+    {"evidence": "kind:app", "outcome": "find_and_fix",
+     "reason": "Step {step}: the application answered differently ({words}).{needs_hint} Look at the application and the data it holds."},
+    {"evidence": "kind:data", "outcome": "find_and_fix",
+     "reason": "Step {step}: the application refused the test data ({words}). Look at the test data."},
+    {"evidence": "healed", "outcome": "rebuild",
+     "reason": "The run healed step {step}'s element, and the test's code does not have it yet. Rebuild the test."},
+    {"evidence": "page_saved", "outcome": "rebuild",
+     "reason": "The run saved the page where step {step} happens ({pages}), and no step was healed or repaired: the test's code does not have that page yet. Rebuild the test."},
+    {"evidence": "pages_changed", "outcome": "rebuild",
+     "reason": "Pages this test passes through changed since its last build ({pages}). Rebuild the test."},
+    {"evidence": "kind:code", "outcome": "find_and_fix",
+     "reason": "Step {step}: the test's own code failed ({words}). A developer looks at the published code."},
+    {"evidence": "any", "outcome": "find_and_fix",
+     "reason": "Step {step} failed and the run's evidence does not settle what to do: {words}. Look at the step's result and its screenshot."}
+  ],
+
+  "//failure_types": "NEW-129: what to do next for each failure type (failure_type.py: Page not found, Locator issue ...) - the report's failure_type \"next\" when a build stopped; a failed run's is its next action's words (the rules above). Never advises changing the step or the test case: a step the build cannot read is the build's to learn.",
+  "failure_types": {
+    "page": "Crawl or record that page; a discovery run can capture it when the steps before it pass.",
+    "locator": "Find elements again; if the page changed or the state is missing, crawl that state.",
+    "data": "Look at the test data: the application has no such value. The crawl and the locator are fine.",
+    "state": "Check the data the test starts from. The test case, the crawl and the locator are fine.",
+    "wording": "VALIQE could not read this step as written (the evidence says where). Pass it to the VALIQE team so the build learns to read it; the test case stays as it is.",
+    "application": "Look at the application and the data it holds: it answered differently from what the test expects.",
+    "code": "A developer looks at the published code.",
+    "other": "Read the Full log."
+  },
+
+  "//needs_hint": "Added to a reason ({needs_hint}) when the test case names tests this one needs; \"many\" when it names more than one.",
+  "needs_hint": {"one": " This test needs {needs} (its test case names it): if it has not run since the data changed, run it first, then this test again.",
+                 "many": " This test needs {needs} (its test case names them): if one of them has not run since the data changed, run it first, then this test again."},
+
+  "//sign_in_words": "A failure in a keyword or step group with one of these words is signing in.",
+  "sign_in_words": ["sign in", "sign-in", "signin", "log in", "login", "log on", "logon"],
+
+  "//warn": "A Rerun of a test whose steps change data (a never_repeat_actions or deny_actions phrase, a confirmation dialog's button: discovery_rounds.changing_step) asks first.",
+  "warn": "This test changes data: running it again will do '{change}' again.",
+
+  "//words_max": "The run's own words in a reason are cut at this many characters.",
+  "words_max": 160
+}

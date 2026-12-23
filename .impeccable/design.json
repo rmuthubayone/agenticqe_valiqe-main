@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-09T00:00:00Z",
+  "title": "Design System: BayOne VALIQE",
+  "extensions": {
+    "colorMeta": {
+      "purpl-magenta": { "role": "primary", "displayName": "Purpl Magenta", "canonical": "#cc297a",
+        "tonalRamp": ["#a01e61", "#cc297a", "#dc3d8d", "#e85ea8", "#f093c1", "#f7bdda", "#fce4f0", "#fdf2f8"] },
+      "purpl-plum": { "role": "secondary", "displayName": "Purpl Plum", "canonical": "#844190",
+        "tonalRamp": ["#63306b", "#844190", "#9751ac", "#ab68bf", "#c494d1", "#dcbfe2", "#f0e5f2", "#f8f2f9"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#171717",
+        "tonalRamp": ["#171717", "#262626", "#404040", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#f5f5f5"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "One page title per screen." },
+      "metric": { "displayName": "Metric", "purpose": "KPI figures." },
+      "mono": { "displayName": "Mono", "purpose": "Machine text only: selectors, logs, paths, commands." },
+      "chip": { "displayName": "Chip", "purpose": "Chips, badges and pills only; the smallest size in the interface." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06)", "purpose": "Cards on the light canvas; dark theme uses a 1px inset line instead." },
+      { "name": "overlay", "value": "0 20px 24px -4px rgba(0,0,0,.10), 0 8px 8px -4px rgba(0,0,0,.04)", "purpose": "Dialogs and drawers." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(204,41,122,.25)", "purpose": "Soft magenta halo on focused inputs." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "150ms ease", "purpose": "Hover, focus, fold and tab changes only." }
+    ],
+    "breakpoints": [],
+    "gradients": [
+      { "name": "brand", "value": "linear-gradient(64deg,#48224e,#66316f,#a01e5e)", "purpose": "Brand moments only: sign-in, brand mark, reports and exported covers." }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The one main action of a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start build</button>",
+      "css": ".ds-btn{font:600 14px/20px 'Nunito Sans',sans-serif;min-height:32px;padding:6px 12px;border:0;border-radius:4px;cursor:pointer;transition:background .15s ease}.ds-btn-primary{background:#cc297a;color:#fff}.ds-btn-primary:hover{background:#a01e61}.ds-btn:focus-visible{outline:3px solid rgba(204,41,122,.35);outline-offset:1px}" },
+    { "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Every other action.",
+      "html": "<button class=\"ds-btn2\">Build again</button>",
+      "css": ".ds-btn2{font:600 14px/20px 'Nunito Sans',sans-serif;min-height:32px;padding:6px 12px;border:0;border-radius:4px;background:#fff;color:#171717;box-shadow:inset 0 0 0 1.5px #d4d4d4;cursor:pointer;transition:background .15s ease}.ds-btn2:hover{background:#f5f5f5}.ds-btn2:focus-visible{outline:3px solid rgba(204,41,122,.35);outline-offset:1px}" },
+    { "name": "Text Field", "kind": "input", "refersTo": "input", "description": "Inputs and selects in forms and toolbars.",
+      "html": "<label class=\"ds-lbl\">Folder<input class=\"ds-input\" placeholder=\"a folder of scans\"></label>",
+      "css": ".ds-lbl{display:flex;flex-direction:column;gap:4px;font:600 12px/18px 'Nunito Sans',sans-serif;color:#525252}.ds-input{font:400 14px/20px 'Nunito Sans',sans-serif;padding:6px 10px;border:0;border-radius:4px;background:#fff;color:#171717;box-shadow:inset 0 0 0 1.5px #d4d4d4}.ds-input:focus{outline:none;box-shadow:inset 0 0 0 1.5px #cc297a,0 0 0 3px rgba(204,41,122,.25)}" },
+    { "name": "Status Chip", "kind": "chip", "refersTo": "chip", "description": "A job's or step's status, with its label.",
+      "html": "<span class=\"ds-chip ds-ok\">DONE</span> <span class=\"ds-chip ds-bad\">FAILED</span> <span class=\"ds-chip\">QUEUED</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;font:600 11px/16px 'Nunito Sans',sans-serif;padding:2px 8px;border-radius:9999px;color:#171717;background:#f5f5f5;--dot:#737373}.ds-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--dot)}.ds-ok{background:#dcfce7;--dot:#16a34a;box-shadow:inset 0 0 0 1px #16a34a}.ds-bad{background:#fee2e2;--dot:#dc2626;box-shadow:inset 0 0 0 1px #dc2626}" },
+    { "name": "Card", "kind": "card", "refersTo": "card", "description": "Panels on the canvas.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-h3\">Last build</h3><p class=\"ds-p\">Published into the active framework.</p></div>",
+      "css": ".ds-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06)}.ds-h3{font:600 14px/20px Figtree,sans-serif;margin:0 0 12px;color:#171717}.ds-p{font:400 14px/20px 'Nunito Sans',sans-serif;color:#525252;margin:0}" },
+    { "name": "Sidebar Item", "kind": "nav", "refersTo": "nav-item-active", "description": "Navigation items; the active one in magenta mist.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a\" href=\"#\">Test cases</a><a class=\"ds-nav-a ds-on\" href=\"#\">Build jobs</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:240px}.ds-nav-a{font:400 13px/20px 'Nunito Sans',sans-serif;padding:6px 10px 6px 36px;border-radius:8px;color:#404040;text-decoration:none;transition:background .15s ease}.ds-nav-a:hover{background:#f5f5f5;color:#171717}.ds-on{background:#fce4f0;color:#a01e61;font-weight:600}" }
+  ],
+  "narrative": {
+    "northStar": "The Control Room",
+    "overview": "VALIQE is where engineers watch agents work and step in when a person is needed. Like a good control room, it is calm under load: many live facts on quiet neutral surfaces, every reading in the same place every time, and colour reserved for what needs attention. Magenta means \"act here\"; status colours mean \"this changed\"; everything else stays grey so those two signals carry.",
+    "keyCharacteristics": [
+      "Neutral canvas, white panels, one magenta action per view.",
+      "Status shown by colour plus text or icon, never colour alone.",
+      "Compact 32px controls, 13px tables, 4px spacing grid.",
+      "Live work (jobs, runs) shown as strips, chips and logs that update in place.",
+      "Light and dark themes from the same Purpl ramps."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Each view has at most one filled magenta button. Every other action is a secondary (outlined) or ghost button.", "section": "colors" },
+      { "name": "The Signal Rule", "body": "Status colours are for status only (pass, fail, warning, info). They never decorate, categorise or brand.", "section": "colors" },
+      { "name": "The Brand Moment Rule", "body": "The plum-to-magenta gradient appears only on brand moments: the sign-in screen, the brand mark, reports and exported covers. Never on buttons, cards, charts or working screens.", "section": "colors" },
+      { "name": "The Purpl-Only Rule", "body": "No colour outside the Purpl ramps and status set. A new need maps to an existing token; a missing token is a decision for the owner, not a new hex.", "section": "colors" },
+      { "name": "The Machine Text Rule", "body": "Anything an engine wrote or a person must copy exactly is monospace; nothing else is.", "section": "typography" },
+      { "name": "The Quiet Surface Rule", "body": "Depth separates layers (page, card, dialog); it never decorates. A card inside a card is flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do take every colour, font, radius, shadow and spacing value from the Purpl tokens in agent/intelligence/ui/css/app.css (var(--…)), never a literal.",
+      "Do keep one filled magenta action per view (The One Action Rule).",
+      "Do pair every status colour with its text or icon (WCAG 2.2 AA: never colour alone).",
+      "Do keep text contrast at 4.5:1 or more (3:1 for large text and control outlines) in both themes.",
+      "Do show focus with the magenta ring on every interactive element.",
+      "Do use monospace only for machine text (The Machine Text Rule)."
+    ],
+    "donts": [
+      "Don't use the brand gradient on working screens, buttons, cards or charts (The Brand Moment Rule).",
+      "Don't introduce a colour, font or radius outside Purpl (The Purpl-Only Rule).",
+      "Don't use status colours to decorate or categorise (The Signal Rule).",
+      "Don't nest shadowed cards; a card inside a card is flat.",
+      "Don't add motion beyond Purpl's 150ms ease on hover, focus and open/close; respect reduced motion."
+    ]
+  }
+}

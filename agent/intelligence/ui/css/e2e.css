@@ -1,0 +1,127 @@
+/* Automation Scenario Builder across frameworks (views/e2e.js): what app.css has no style for. */
+.fwbadge{font-size:11px;line-height:16px;padding:1px 8px;border-radius:var(--radius-full);font-weight:600;white-space:nowrap;
+  color:var(--text);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.kindbadge{font-size:11px;padding:0 6px;border-radius:var(--radius-full);border:1px solid var(--line);color:var(--muted)}
+.scgroup{border:1px solid var(--line);border-radius:var(--radius-md);padding:6px;display:flex;flex-direction:column;gap:6px;background:var(--panel-2)}
+.scgroup>.ghead{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);padding:0 4px}
+.scgroup>.ghead b{color:var(--text)}
+.scstep.joined{margin-left:22px}
+.argrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px;align-items:center;margin-top:4px}
+.argrow input{width:100%}
+.flowstep{margin-bottom:12px}
+.flowstep h3{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.needs td{vertical-align:top}
+.needs .val{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.needs .val select{max-width:300px}
+.needs .val input{min-width:180px;flex:1}
+.needs tr.MISSING td:first-child::before,.needs tr.output td:first-child::before,.needs.gives td:first-child::before,
+.needlist tr.MISSING td:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;
+  vertical-align:middle;background:var(--ok)}
+.needs tr.MISSING td:first-child::before{background:var(--bad)}
+.needlist tr.MISSING td:first-child::before{background:var(--warn)}
+.needs .from{color:var(--muted);font-size:12px}
+.needs .suggest{color:var(--accent);font-size:12px}
+.console{background:var(--code-bg);color:var(--code-text);border-radius:var(--radius-md);padding:10px;max-height:420px;overflow:auto;
+  font-family:var(--font-mono);font-size:12px;white-space:pre-wrap;margin:8px 0 0}
+.datagrid input{width:100%;min-width:120px}
+.datagrid th .small{font-weight:400;display:block;color:var(--muted)}
+.howto{counter-reset:how;padding-left:0;list-style:none}
+.howto>li{counter-increment:how;margin:0 0 10px;padding-left:30px;position:relative}
+.howto>li::before{content:counter(how);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:var(--on-soft);font-size:12px;display:grid;place-items:center;font-weight:600}
+.stepno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--on-soft);
+  font-size:12px;margin-right:4px}
+.chip.toggle{cursor:pointer;background:var(--panel)}
+.chip.toggle.on{background:var(--accent-soft);color:var(--on-soft);border-color:var(--accent)}
+.pickfile>summary{cursor:pointer;padding:4px 2px}
+.palgroup{margin-top:10px}.palhead{margin-bottom:6px}
+.pname{font-weight:600}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Tests / Keywords lists, a test's lines */
+.picktabs{display:flex;width:100%}.picktabs button{flex:1}.picktabs button.on .muted{color:inherit;opacity:.85}
+.pickrow .grow{flex:1;min-width:0}
+.btn.xs{padding:0 6px;font-size:12px;line-height:18px;min-height:0}
+.lines{margin-top:4px}.lines>summary{cursor:pointer;color:var(--on-soft)}
+.complist{margin:6px 0;padding-left:28px;font-size:12px;max-height:340px;overflow:auto}
+.complist li{padding:2px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.complist li::marker{color:var(--muted)}
+.complist label{display:flex;gap:6px;align-items:flex-start;min-width:0;flex:1 1 100%}
+.complist code{font-family:var(--font-mono);font-size:11.5px;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap}
+.complist li.off code{text-decoration:line-through;color:var(--muted)}
+.complist .rd,.complist .wr{font-size:11px;padding:0 6px;border-radius:var(--radius-full);border:1px solid var(--line);white-space:nowrap;color:var(--text)}
+.complist .rd::before,.complist .wr::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.complist .rd::before{background:var(--info)}.complist .wr::before{background:var(--purple)}
+.palkind{font-size:12px;font-weight:600;margin:8px 0 4px}.palkind .muted{font-weight:400}
+/* Data flow: takes / gives, connections */
+.flowcols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.flowcols h4{margin:4px 0 6px;font-size:13px}
+@media (max-width:900px){.flowcols{grid-template-columns:1fr}}
+.links td{vertical-align:top}
+.sepbar{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+label.btn{cursor:pointer}label.btn[disabled]{opacity:.5;pointer-events:none}
+[hidden]{display:none !important}
+/* a run's result: the run, then one line per step (name, status, why) */
+.scstep.off{border-style:dashed;background:var(--bg)}
+.scstep.off .what>b,.scstep.off .what>.kindbadge{text-decoration:line-through;opacity:.6}
+.offnote{color:var(--muted);font-style:italic}
+/* a step the person's persona does by hand (persona steps) */
+.scstep.byhand{border-left:4px solid var(--warn)}
+.handnote{color:var(--warn-text)}
+.note.handnote{color:var(--text)}
+.mvname{display:inline-block;min-width:14em;font-weight:600}
+.runres{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.runsteps{margin-top:4px;display:grid;gap:3px}
+/* a scenario's step (views/e2e.js): a flat row on the quiet panel inside the Steps card, not a second card.
+   Its name and lines take the row; the framework badge and the actions sit on the line below
+   (the actions at most 60% of the row, wrapping; the badge always keeps its own width). */
+.scsteps.e2e .scstep{grid-template-columns:auto auto minmax(min-content,1fr) fit-content(60%);align-items:start;row-gap:6px;
+  background:var(--panel-2);border-color:var(--line);box-shadow:none}
+.scsteps.e2e .scstep.sel{background:var(--accent-soft);border-color:var(--accent);box-shadow:none}
+.scsteps.e2e .scstep.off{background:var(--bg)}
+.scsteps.e2e .scstep:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.scsteps.e2e .scstep .grip,.scsteps.e2e .scstep .no{padding-top:2px}
+.scsteps.e2e .scstep .what{grid-column:3/-1}
+.scsteps.e2e .scstep>.fwbadge{grid-column:3;grid-row:2;justify-self:start;align-self:center}
+.scsteps.e2e .scstep .acts{grid-column:4;grid-row:2;flex-wrap:wrap;justify-content:flex-end}
+.scsteps.e2e .scstep .acts .btn{box-shadow:none;background:transparent;color:var(--muted)}
+.scsteps.e2e .scstep .acts .btn:hover:not(:disabled){background:var(--accent-soft);color:var(--on-soft)}
+.scsteps.e2e .scstep.dropbefore{box-shadow:0 -3px 0 var(--accent)}
+.scsteps.e2e .scstep.dropafter{box-shadow:0 3px 0 var(--accent)}
+@media (max-width:1100px) and (min-width:701px){
+  .scsteps.e2e .scstep>.fwbadge{grid-column:3/-1}
+  .scsteps.e2e .scstep .acts{grid-column:3/-1;grid-row:3;justify-content:flex-start;margin-left:-8px}
+}
+@media (max-width:700px){
+  .scsteps.e2e .scstep{grid-template-columns:minmax(0,1fr) auto}
+  .scsteps.e2e .scstep .what{grid-column:1/-1}
+  .scsteps.e2e .scstep>.fwbadge{grid-column:1}
+  .scsteps.e2e .scstep .acts{grid-column:2}
+}
+/* the test library stays beside the steps down to 760px; narrower, the steps come first */
+@media (max-width:1100px) and (min-width:761px){
+  .scgrid.e2e.g12,.scgrid.e2e.g2{grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr)}
+  .scgrid.e2e .scpicker,.scgrid.e2e .scfollow{position:sticky;top:12px;max-height:calc(100vh - 120px);overflow:auto}
+}
+@media (max-width:760px){.scgrid.e2e>.scpicker{order:2}}
+.scgrid.e2e .scpicker,.scgrid.e2e .scfollow{overflow-wrap:anywhere}
+/* "Advanced": the technical forms ({{step.Column}}, framework syntax, run options), folded away for a business tester */
+details.adv{margin-top:6px}
+details.adv>summary{cursor:pointer;color:var(--muted);width:max-content}
+details.adv>summary:hover{color:var(--on-soft)}
+details.adv[open]{padding:6px 8px;border-radius:var(--radius-md);background:var(--panel-2);border:1px solid var(--line)}
+details.adv[open]>summary{margin-bottom:4px}
+details.adv label{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* the one list of where a value comes from: wide enough for "Step 2 · Ship (Beta)" groups */
+.needs .val select[data-source]{min-width:200px;max-width:100%}
+/* the check before a run: ready, or the list of what to fix first */
+.runcheck .note{margin:0 0 6px}
+.checklist{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:13px}
+.checklist li{overflow-wrap:anywhere}
+.runopts{row-gap:8px}
+/* a failed step in the runs list: why, in words, and its screenshot */
+.failwhy{margin-top:2px;overflow-wrap:anywhere}
+.failwhy .why{color:var(--text)}
+@media (max-width:700px){
+  .needs .val select[data-source]{min-width:0;width:100%}
+  .needs .val input{min-width:0}
+}

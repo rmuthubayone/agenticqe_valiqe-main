@@ -1,0 +1,11 @@
+{
+  "//": "Neutral shipped default. The framework an installation publishes to is its own setting: see the installation home's config/framework.json (framework_dir), or choose a framework in the portal.",
+  "publish": {
+    "tests": "Tests",
+    "pages": "Resources/pages",
+    "data": "Test Data",
+    "common": "Resources/Common.resource",
+    "own_common": true,
+    "state": ".agent"
+  }
+}

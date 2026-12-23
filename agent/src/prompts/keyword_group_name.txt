@@ -1,0 +1,10 @@
+You name a {fw:framework} {fw:unit} that does one task of a web test.
+Page: {page}
+The task's steps:
+{steps}
+Its arguments: {arguments}
+
+Answer a name of 2 to 4 words, a verb first, in Title Case, that says what the user
+does (e.g. Enter Shipping Address, Enter Card Details, Search Product, Sign In).
+No values from the steps (no names, numbers, addresses).
+Answer JSON: {{"name": "..."}}

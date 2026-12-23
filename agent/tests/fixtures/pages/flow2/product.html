@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sample thing</title>
+<style>#minicart[hidden] { display: none; }</style></head>
+<body>
+<main>
+  <h1>Sample thing</h1>
+  <button id="add" onclick="document.cookie = 'cart2=1; path=/'; document.getElementById('minicart').hidden = false;">Add to cart</button>
+</main>
+<div id="minicart" role="dialog" aria-label="Cart" hidden>
+  <p>1 item</p><a href="/flow2/cart.html">View cart</a> <a href="/flow2/help.html">Help</a>
+</div>
+</body></html>

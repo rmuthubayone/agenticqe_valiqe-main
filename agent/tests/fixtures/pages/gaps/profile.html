@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Profile</title></head>
+<body>
+<main>
+  <h1>Profile</h1>
+  <p id="shown">Access code: Quiet Harbor+7731</p>
+  <label>Access code <input id="code" value="Quiet Harbor+7731"></label>
+  <a href="other.html?token=Quiet%20Harbor%2B7731">Help with code</a>
+  <button id="reveal" type="button" aria-label="Copy Quiet Harbor+7731">Copy</button>
+</main>
+<script>
+document.getElementById('reveal').addEventListener('click', () => {
+  document.getElementById('shown').textContent = 'Copied: Quiet Harbor+7731';
+});
+</script>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Service console</title>
+<style>
+  .switch { appearance: none; width: 36px; height: 20px; border-radius: 10px; background: #ccc; }
+  .switch:checked { background: #2a7; }
+  [role="switch"] { display: inline-block; padding: 4px 8px; border: 1px solid #333; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Service console</h1>
+  <p id="state">idle</p>
+  <!-- Controls that start an action on the system: never clicked while exploring. -->
+  <button id="inject" type="button">Inject this failure</button>
+  <div id="simulate" role="switch" aria-checked="false" tabindex="0">Simulate an outage</div>
+  <label><input id="trigger" class="switch" type="checkbox" role="switch"> Trigger alerts</label>
+  <label><input id="restart" class="switch" type="checkbox"> Restart the workers</label>
+  <button id="flood" type="button">Flood the queue</button>
+  <!-- A display word beside an acting word clears nothing (NEW-170). -->
+  <button id="show-run-failure" type="button">Show and run failure</button>
+  <button id="trigger-view" type="button">Trigger view</button>
+  <!-- Controls that only change how the page shows: still tried. -->
+  <div id="dark" role="switch" aria-checked="false" tabindex="0">Dark theme</div>
+  <label><input id="compact" class="switch" type="checkbox"> Compact view</label>
+  <button id="reset-view" type="button">Reset the view</button>
+  <button id="sort" type="button">Sort by name</button>
+  <!-- Everyday verbs are no system action (NEW-170): still tried. -->
+  <button id="run-search" type="button">Run search</button>
+  <button id="send-feedback" type="button">Send feedback</button>
+  <!-- A check box in a form only sets its field. -->
+  <form id="note" onsubmit="event.preventDefault()">
+    <label><input id="send-copy" type="checkbox" name="copy"> Send me a copy</label>
+  </form>
+</main>
+<script>
+document.querySelectorAll('button, [role="switch"], input[type="checkbox"]').forEach((c) => {
+  c.addEventListener('click', () => {
+    fetch('/clicked?' + c.id);
+    if (c.getAttribute('role') === 'switch' && c.tagName !== 'INPUT')
+      c.setAttribute('aria-checked', c.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+You are a UI automation assistant.
+
+An element is hidden until a control on the page is clicked. Typical
+examples: a dropdown button opens a list of options, a menu button
+opens a menu, a tab shows its panel, an accordion header expands its
+section.
+
+HIDDEN ELEMENT (appears only after the click):
+{target}
+
+VISIBLE CONTROLS before the click (one JSON object per line):
+{controls}
+
+Which control must be clicked to reveal the hidden element? Choose the
+control whose purpose fits the hidden element (for example, the
+dropdown whose list the hidden option belongs to). Answer "{no_match}"
+only if none of the controls could reveal it.
+
+Return JSON:
+{{"selected_key": "<key or {no_match}>", "reason": "<short explanation>"}}

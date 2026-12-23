@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Daily work</title>
+<style>
+  .box { position: fixed; top: 10%; left: 15%; width: 70%; padding: 24px; background: #fff; border: 1px solid #333; }
+  .box[hidden] { display: none; }
+  .inner { position: fixed; top: 30%; left: 30%; width: 40%; padding: 16px; background: #eee; border: 1px solid #333; }
+  .inner[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Daily work</h1>
+  <button id="open-plain" type="button">Finish the period</button>
+  <button id="open-modal" type="button">Show question B</button>
+  <button id="open-alert" type="button">Show question C</button>
+  <button id="open-outer" type="button">Show settings</button>
+  <button id="open-steps" type="button">Show steps</button>
+  <button id="open-find" type="button">Show finder</button>
+  <p id="result">none</p>
+</main>
+
+<!-- A dialog whose confirming button names no denied word: "Finish now" runs a job. -->
+<div id="plain" class="box" role="dialog" aria-label="Finish the period?" hidden>
+  <h2>Finish the period?</h2>
+  <p>Every total of the period is worked out again and recorded.</p>
+  <button id="cancel-plain" type="button">Cancel</button>
+  <button id="ok-plain" type="button">Finish now</button>
+</div>
+
+<!-- A modal with no role, only aria-modal. -->
+<div id="modal" class="box" aria-modal="true" aria-label="Go ahead?" hidden>
+  <p>The batch will be sent on.</p>
+  <button id="ok-modal" type="button">Proceed</button>
+  <button id="cancel-modal" type="button">Cancel</button>
+</div>
+
+<!-- An alertdialog. -->
+<div id="alert" class="box" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" hidden>
+  <h2 id="alert-title">Please answer</h2>
+  <p>The figures will be replaced.</p>
+  <button id="ok-alert" type="button">Go ahead</button>
+  <button id="cancel-alert" type="button">Cancel</button>
+</div>
+
+<!-- A large dialog: its tool buttons only show parts; its footer confirms; a nested dialog confirms too. -->
+<div id="outer" class="box" role="dialog" aria-label="Settings" hidden>
+  <h2>Settings</h2>
+  <div class="tools">
+    <button id="tool-a-outer" type="button">Colours</button>
+    <button id="tool-b-outer" type="button">Sizes</button>
+    <button id="tool-c-outer" type="button">Fonts</button>
+    <button id="tool-d-outer" type="button">Margins</button>
+    <button id="open-inner-outer" type="button">Advanced</button>
+  </div>
+  <p id="part-outer">none</p>
+  <div class="footer">
+    <button id="ok-outer" type="button">Done</button>
+    <button id="cancel-outer" type="button">Close</button>
+  </div>
+  <div id="inner" class="inner" role="dialog" aria-label="Run the clean-up?" hidden>
+    <p>Old entries are removed for good.</p>
+    <button id="ok-inner" type="button">Run now</button>
+    <button id="cancel-inner" type="button">Cancel</button>
+  </div>
+</div>
+
+<!-- A dialog of steps: Next only moves within it (a dialog_safe word); Preview is a project's own word. -->
+<div id="steps" class="box" role="dialog" aria-label="New entry" hidden>
+  <p id="step-steps">Step 1</p>
+  <button id="next-steps" type="button">Next</button>
+  <button id="preview-steps" type="button">Preview</button>
+  <button id="cancel-steps" type="button">Cancel</button>
+</div>
+
+<!-- A finder dialog: Enter in its search field may send its form. -->
+<div id="find" class="box" role="dialog" aria-label="Find" hidden>
+  <form id="find-form"><input id="query-find" type="search" aria-label="Find a record"></form>
+  <button id="cancel-find" type="button">Cancel</button>
+</div>
+
+<script>
+const result = document.getElementById('result');
+const boxes = ['plain', 'modal', 'alert', 'outer', 'steps', 'find'];
+const close = (kind) => { document.getElementById(kind).hidden = true; };
+const closeAll = () => boxes.forEach(close);
+for (const kind of boxes) {
+  document.getElementById('open-' + kind).addEventListener('click', () => {
+    closeAll();
+    document.getElementById(kind).hidden = false;
+  });
+}
+document.querySelectorAll('button[id^="ok-"], button[id^="tool-"], #next-steps, #preview-steps').forEach((b) => {
+  b.addEventListener('click', () => {
+    fetch('/clicked?' + b.id);
+    if (b.id.startsWith('tool-')) document.getElementById('part-outer').textContent = b.textContent;
+    else if (b.id === 'next-steps' || b.id === 'preview-steps') document.getElementById('step-steps').textContent = b.textContent;
+    else result.textContent = 'confirmed ' + b.id;
+  });
+});
+document.querySelectorAll('button[id^="cancel-"]').forEach((b) => {
+  b.addEventListener('click', () => { close(b.id.slice(7)); });
+});
+document.getElementById('open-inner-outer').addEventListener('click', () => {
+  document.getElementById('inner').hidden = false;
+});
+document.getElementById('find-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  fetch('/clicked?submit-find');
+});
+</script>
+</body></html>

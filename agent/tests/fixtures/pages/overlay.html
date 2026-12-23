@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overlay page</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  .veil { position: fixed; inset: 0; background: rgba(255, 255, 255, .8); z-index: 20; }
+  .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 10; }
+  .backdrop .box { background: #fff; width: 360px; margin: 120px auto; padding: 20px; }
+</style>
+</head>
+<body>
+<!-- On load: a loading veil (nothing to click, gone after 1 s) over an
+     overlay without a close control that closes on a click on its
+     backdrop. Its only link must not be clicked to close it. -->
+<main>
+  <h1>Overlay page</h1>
+  <label><input type="checkbox" id="pick"> Pick me</label>
+</main>
+<div class="veil" id="veil"><p>Loading</p></div>
+<div class="backdrop" id="backdrop">
+  <div class="box"><h2>Welcome back</h2><a href="/terms.html" onclick="fetch('/clicked?terms')">Read the terms</a></div>
+</div>
+<script>
+  setTimeout(function () { document.getElementById("veil").remove(); }, 1000);
+  document.getElementById("backdrop").addEventListener("click", function (event) {
+    if (event.target === this) { fetch("/clicked?backdrop"); this.remove(); }
+  });
+  // Tests call this to open a popup over the page later (a timer popup).
+  window.openLatePopup = function () {
+    var late = document.createElement("div");
+    late.className = "backdrop";
+    late.id = "late";
+    late.innerHTML = '<div class="box" role="dialog" aria-label="Late offer"><h2>Late offer</h2>' +
+      '<button onclick="fetch(\'/clicked?late-closed\'); document.getElementById(\'late\').remove()">No thanks</button></div>';
+    document.body.appendChild(late);
+  };
+</script>
+</body>
+</html>

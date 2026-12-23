@@ -1,0 +1,13 @@
+This API test case has errors the checks found. Return the corrected case only, as JSON of the schema.
+Fix each error: use only operations from the API list, only known {{values}} (environment names, data columns, values saved by an EARLIER step) or values written out in the shared context, valid response paths and matchers. Keep every step that is right. A request the API list cannot make: replace it with one it can, else remove that step and say so in expected_results. Never return a case without steps.
+
+<<rules>>
+API OPERATIONS:
+<<operations>>
+
+ENVIRONMENT: <<environment>>
+
+<<shared>>ERRORS:<<errors>>
+
+CASE:
+<<case>>

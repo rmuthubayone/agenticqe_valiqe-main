@@ -1,0 +1,730 @@
+{
+    "//": "Test-step action vocabulary for the Agentic QE pipeline, aligned with Robot Framework Browser library keywords. Write the step's 'action' with one of the 'words' (any case). Multi-word phrases are matched before single words. Read by agent/src/locator_agent.py.",
+    "verify_phrases": {
+        "//": "A step whose action is 'Check' but whose description starts with one of these is a verification, not a checkbox.",
+        "phrases": [
+            "check that",
+            "check whether",
+            "check if"
+        ]
+    },
+    "step_words": {
+        "//": "Words that tell how a step is read, whole words in any case. A project's settings add their own to any list here (or anywhere in this file), in any language: the platform settings' \"action_catalog.json\" entry, shaped like this file, e.g. {\"step_words\": {\"shown_words\": [\"angezeigt\"]}}. Read by agent/src/locator_agent.py.",
+        "//visibility": "A Verify step is a visibility check of what it names (no value) when one of shown_links is followed by one of shown_words (\"is shown\"), or it has one of appear_words (\"the banner appears\"). visibility_noise: words of such a step that do not name the element.",
+        "shown_links": ["is", "are", "be", "get", "gets", "become", "becomes"],
+        "shown_words": ["shown", "visible", "displayed", "present", "open", "opened", "loaded"],
+        "appear_words": ["appear", "appears"],
+        "//go_back": "A step that may take the flow back to an earlier page state (the page-state timeline does not bound the steps before it by the steps after it): its action opens, goes back or reloads; or it has one of go_back_phrases (quoted text left out); or the last word naming its element, or a word of its place, is one of go_back_kinds (\"the main menu\", \"in the nav bar\"); or its element is named only by go_back_names (\"Click Back\"). A word inside a label (\"the Return policy link\") is no navigation.",
+        "//paging": "Steps that move through a list the crawl recorded the paging of (a next-page link, page numbers, a Load more control): next_page_words and previous_page_words name the page after / before, page_number_words the word before a page number (\"go to page 3\"), load_more_words the control that reveals more items. The step is built from what the crawl recorded.",
+        "next_page_words": ["next page", "following page"],
+        "previous_page_words": ["previous page", "prior page", "page before"],
+        "page_number_words": ["page"],
+        "load_more_words": ["load more", "show more", "view more", "see more", "more results"],
+        "//paging_target": "A paging step is a move through a list only when it names nothing else ('Click See more on the Blue Shirt card', 'Click Page 12 of the report' name another target and are searched as any step): paging_noise are its words that name nothing (articles, the step's verbs, places of a pager, control kinds); list_words name the list itself ('the next page of results'). Other words count when they are words of the recorded control ('Click the Show more reviews button') and then choose among several recorded lists.",
+        "paging_noise": ["the", "a", "an", "to", "of", "on", "in", "at", "for", "from", "with", "and", "then", "click", "tap", "press", "hit", "go", "open", "select", "choose", "navigate", "move", "button", "link", "control", "pagination", "pager", "paging", "bar", "bottom", "top"],
+        "list_words": ["results", "list", "items", "rows", "entries", "records", "table", "grid"],
+        "go_back_phrases": ["navigate", "navigate to", "go to", "go back", "back to", "return to", "returns to", "browse to", "visit", "reload", "refresh"],
+        "go_back_kinds": ["menu", "navigation", "nav", "breadcrumb", "breadcrumbs"],
+        "go_back_names": ["back", "previous"],
+        "visibility_noise": ["appear", "appears", "displayed", "present", "shown", "visible", "verify", "that", "whether", "if", "assert", "confirm", "ensure", "validate"],
+        "//points_back": "Words of a supervisor's finding or choice saying a step's element sits on another page state than the step's (the page after its click, an earlier or later state): such a finding ends the step's proof from a passing run (stages_plan.corrected_after). Read by agent/src/stages_plan.py.",
+        "points_back_phrases": ["after the click", "opens after", "state after", "earlier page state", "later page state", "earlier state", "later state"]
+    },
+    "verify_states": {
+        "//": "The state a Verify step checks (\"Verify the error is not shown\": hidden; \"Verify the Save button is disabled\": disabled). A state's word counts after one of links and / or one of negations (\"is not shown\", \"should not be visible\", \"isn't checked\"); its verbs count alone (\"the banner disappears\"). After a negation a state is its opposite. The first state the step says is the check; with none, a Verify compares a value (or is a visibility check). A project's settings add words to any list (see step_words). The visible state's words also take every one of step_words shown_words, so the two never disagree. Read by agent/src/locator_agent.py.",
+        "//subject_negations": "A negation before what the step checks (\"Verify that no error is shown\", \"Verify there is no error message\"): written in small letters (\"Verify No results message is shown\" names a message), after only lead_words. The state the step says is then its opposite; with none, the check is that the thing named is hidden.",
+        "subject_negations": ["no", "none of the", "neither"],
+        "lead_words": ["verify", "check", "assert", "confirm", "ensure", "validate", "that", "whether", "if", "there", "is", "are", "should", "be"],
+        "//generated": "The checks the generator builds (model_builder; GAP-02): the states, \"negated\" (the value is not shown / not contained) and the kinds of verify_checks (count, number, attribute). A check of any other kind is reported as not automated, with the element found for it, never generated as a check that passes whatever the state. A negated value the step may not negate (given as data, with a negation elsewhere in the step) stays not automated.",
+        "generated": ["hidden", "enabled", "disabled", "checked", "unchecked", "negated", "count", "number", "attribute"],
+        "//clause_negations": "Words that negate a value inside its clause (\"Verify the list contains no \"Pending\" items\", \"Verify the message is without \"Error\"\"): read as negations are, but only before another word (\"the order no. ...\" is no negation).",
+        "clause_negations": ["no", "none", "nothing", "without", "neither", "nor"],
+        "//clause_breaks": "Words and marks that start another clause of a step. A negation makes a value check negated only in the value's own clause: \"Verify the error \"X\" is shown when the password does not match\" and \"Verify the total shows \"$5\" and not \"$6\"\" check their value as shown. A value not written in the step (given as data) takes a negation anywhere in it.",
+        "clause_breaks": ["when", "whenever", "if", "unless", "after", "before", "while", "once", "until", "because", "since", "where", "and", "but", "or", ",", ";"],
+        "//negated": "A Verify step comparing a value (quoted, given as data or by the plan) that says one of negations or clause_negations outside its quoted text, in the value's clause, in small or capital letters (a capitalised word after one in small letters starts a name: \"the Never expires label\"), and no state (\"Verify the status is not \"Pending\"\", \"Verify the message does not contain \"failed\"\") checks that the value is NOT shown: its check is \"negated\". A check of the value itself would pass exactly when the application is wrong, so the step is reported as not automated until \"negated\" is listed in generated. A value said to be hidden (\"Verify the text \"Error\" is absent\") is a state check of that value.",
+        "links": ["is", "are", "be", "get", "gets", "become", "becomes", "remain", "remains", "stay", "stays"],
+        "negations": ["not", "no longer", "never", "isn't", "aren't", "doesn't", "don't", "does not", "do not", "did not", "didn't", "won't", "shouldn't", "cannot", "can't"],
+        "states": {
+            "visible": {"words": ["shown", "visible", "displayed", "present", "appear", "open", "opened", "loaded"], "verbs": ["appears"], "opposite": "hidden"},
+            "hidden": {"words": ["hidden", "invisible", "gone", "absent"], "verbs": ["disappears", "disappear", "disappeared"], "opposite": "visible"},
+            "disabled": {"words": ["disabled", "greyed out", "grayed out"], "verbs": [], "opposite": "enabled"},
+            "enabled": {"words": ["enabled"], "verbs": [], "opposite": "disabled"},
+            "checked": {"words": ["checked", "ticked"], "verbs": [], "opposite": "unchecked"},
+            "unchecked": {"words": ["unchecked", "unticked"], "verbs": [], "opposite": "checked"}
+        }
+    },
+    "verify_checks": {
+        "//": "Checks of a Verify step beyond shown / text / state (GAP-02), read by agent/src/verify_checks.py and built by model_builder as framework-neutral ops (count_should_be, number_should_be, attribute_should_be / attribute_should_contain) that every framework map writes. Only words outside quoted text count. A project's settings add words to any list (see step_words).",
+        "//comparisons": "How a number is compared: the words before it (\"is greater than 100\", \"at least 3 rows\"). The key is the comparison the check makes.",
+        "comparisons": {
+            ">": ["greater than", "more than", "higher than", "larger than", "bigger than", "above", "over", "exceeds"],
+            ">=": ["at least", "no less than", "not less than", "no fewer than", "greater than or equal to", "more than or equal to", "a minimum of", "minimum of"],
+            "<": ["less than", "fewer than", "lower than", "smaller than", "below", "under"],
+            "<=": ["at most", "no more than", "not more than", "less than or equal to", "up to", "a maximum of", "maximum of"],
+            "==": ["exactly"]
+        },
+        "//between": "A range: \"between 10 and 20\" checks the number is at least the first and at most the second.",
+        "between_words": ["between"],
+        "range_joins": ["and", "to"],
+        "//counted_words": "What a count counts: a number before one of these, with up to two words between (\"the table shows 3 rows\", \"at least 2 open orders are listed\"), is a count of the elements; a compared number before none is the element's number (\"the total is greater than 100\"). With no comparison word the count is exact.",
+        "counted_words": ["rows", "row", "items", "item", "results", "result", "entries", "entry", "records", "record", "options", "option", "cards", "card", "lines", "line", "links", "link", "tabs", "tab", "messages", "message", "errors", "error", "elements", "element", "files", "file", "tiles", "tile", "products", "product", "orders", "order", "notifications", "notification", "columns", "column", "pages", "page"],
+        "//not_count_after": "A number after one of these words names which elements, not how many (\"the first 2 rows show ...\").",
+        "not_count_after": ["first", "last", "top", "bottom", "next", "previous", "step", "every", "each"],
+        "//container_items": "A count whose element is a container counts the items in it: by its tag or role, the items' selector inside it. Any other element is one of the items counted: its selector without its position.",
+        "container_items": {
+            "table": "xpath=.//tr[td]",
+            "tbody": "xpath=./tr",
+            "ul": "xpath=./li",
+            "ol": "xpath=./li",
+            "select": "xpath=.//option",
+            "datalist": "xpath=./option",
+            "role=table": "xpath=.//*[@role='row'][*[@role='cell' or @role='gridcell']]",
+            "role=grid": "xpath=.//*[@role='row'][*[@role='cell' or @role='gridcell']]",
+            "role=list": "xpath=./*[@role='listitem']",
+            "role=listbox": "xpath=.//*[@role='option']",
+            "role=tablist": "xpath=./*[@role='tab']",
+            "role=menu": "xpath=./*[@role='menuitem']"
+        },
+        "//attributes": "An attribute's value: the attribute named after or before one of attribute_words (\"the data-state attribute of the panel is \"open\"\"), or one of attribute_names (\"the Email field has placeholder \"you@example.com\"\"), and the quoted value after it (else the step's data). With one of contains_words between the name and the value the attribute contains the value; else it is the value.",
+        "attribute_words": ["attribute", "property"],
+        "attribute_names": ["placeholder", "href", "src", "alt", "aria-label", "aria-expanded", "aria-selected", "aria-pressed", "aria-checked", "aria-current", "maxlength"],
+        "contains_words": ["contains", "contain", "containing", "includes", "include", "including"]
+    },
+    "abstract_steps": {
+        "//": "Read by agent/src/concrete_steps.py abstract_steps: which steps a build converts (Claude) before Enrich test cases. A clause after and / then / a comma that starts with an action word or one of flow_verbs is a second action in one step; an acting step whose target has one of vague_words, with nothing quoted and no ||test data||, names no control.",
+        "flow_verbs": ["add", "apply", "buy", "change", "check out", "checkout", "choose", "complete", "continue", "fill", "go", "log in", "login", "log out", "logout", "navigate", "pay", "pick", "place", "proceed", "purchase", "register", "remove", "return", "save", "search", "sign in", "sign out", "sign up", "submit", "update"],
+        "vague_words": ["any", "some", "details", "information", "info", "valid"]
+    },
+    "close_controls": {
+        "//": "A step whose action word is one of 'words' (Close the popup overlay, Dismiss the banner) is a Click on the close control of what it names: an element whose text, name, title, key or id has one of 'controls', or whose text is one of 'glyphs'. What the step names (the popup, dialog, banner) ranks the close controls by where they sit. Read by agent/src/locator_agent.py.",
+        "words": [
+            "close",
+            "dismiss"
+        ],
+        "controls": [
+            "close",
+            "dismiss"
+        ],
+        "glyphs": [
+            "×",
+            "✕",
+            "✖",
+            "✗",
+            "x",
+            "X"
+        ]
+    },
+    "typed_values": {
+        "//": "Which part of a typing step (an action whose value is 'entered') is the value and which names the field. A quoted phrase is the field's label when one of field_words follows it (\"Pin\" field) or one of label_before_words comes right before it, with an optional 'the' (in the \"Pin\"); any other quoted phrase is the value. With the field quoted and no quoted value, the value is the step's words between the action word and the label's in / into / to / on: Type 7219 in the \"Pin\" field. Those words describe a value instead of giving one when they start with one of description_words (Type the email in the \"Email\" field): the step has no value and the build stops there as needing data. Read by agent/src/locator_agent.py.",
+        "field_words": ["field", "box", "input", "textbox", "text box", "area", "text area", "textarea"],
+        "label_before_words": ["in", "into", "to", "on"],
+        "description_words": ["a", "an", "the", "your", "my", "our", "their", "his", "her", "its", "some", "any", "valid", "invalid", "correct", "incorrect", "wrong", "new", "existing", "same", "another", "required"]
+    },
+    "not_automatable": {
+        "//": "A step whose words contain one of these phrases is done outside the browser the test drives: the build cannot automate it and stops there with the reason, asking for all such steps of the test together (with the steps needing data). Whole words, any case. Read by agent/src/step_reading.py.",
+        "phrases": [
+            {"words": "email inbox", "why": "it reads an email inbox"},
+            {"words": "check your email", "why": "it reads an email inbox"},
+            {"words": "text message", "why": "it reads a text message on a phone"},
+            {"words": "sms", "why": "it reads a text message on a phone"},
+            {"words": "one-time password", "why": "it needs a one-time code sent outside the browser"},
+            {"words": "one time password", "why": "it needs a one-time code sent outside the browser"},
+            {"words": "captcha", "why": "a captcha is made to stop automation"},
+            {"words": "recaptcha", "why": "a captcha is made to stop automation"},
+            {"words": "phone call", "why": "it needs a phone call"},
+            {"words": "scan the qr code", "why": "it needs a camera"},
+            {"words": "in the database", "why": "it reads or changes a database, not the page"},
+            {"words": "printed copy", "why": "it needs a printer"}
+        ]
+    },
+    "wait_times": {
+        "//": "A step naming a time to wait (\"Wait for 5 seconds\", \"wait 2 minutes\") waits that long instead of for an element: a number followed by one of a unit's 'words' (any case), worth that unit's 'seconds' each. The time must be the whole thing waited for: before it only 'lead_words' (\"wait for\"), after it nothing, or a clause starting with one of 'clause_words' (\"Wait 5 seconds for the page to load\"); a time naming an element (\"Wait for the 5 seconds banner\") is a wait for that element. A project's settings add units and words (see step_words), e.g. {\"wait_times\": {\"units\": [{\"words\": [\"sekunden\"], \"seconds\": 1}]}}. Read by agent/src/locator_agent.py.",
+        "lead_words": ["wait", "for", "pause", "sleep", "hold", "then", "and", "about", "around", "approximately", "roughly", "another", "at", "least", "up", "to", "please", "just"],
+        "clause_words": ["for", "until", "till", "before", "after", "then", "and", "so", "while", "to", "or"],
+        "units": [
+            {"words": ["millisecond", "milliseconds", "ms"], "seconds": 0.001},
+            {"words": ["second", "seconds", "sec", "secs", "s"], "seconds": 1},
+            {"words": ["minute", "minutes", "min", "mins"], "seconds": 60},
+            {"words": ["hour", "hours"], "seconds": 3600}
+        ]
+    },
+    "browser_dialogs": {
+        "//": "Words naming a browser's own alert, confirm or prompt box (not a dialog of the page): a step with one of them accepts, dismisses or checks that box (actions ACCEPT_ALERT, DISMISS_ALERT, ALERT_TEXT). A project's settings add words (see step_words).",
+        "words": [
+            "alert",
+            "browser alert",
+            "javascript alert",
+            "alert box",
+            "confirm box",
+            "confirmation box",
+            "confirm popup",
+            "confirm dialog",
+            "confirm prompt",
+            "confirm window",
+            "confirmation popup",
+            "confirmation dialog",
+            "confirmation prompt",
+            "confirmation window",
+            "prompt box",
+            "prompt dialog",
+            "prompt popup",
+            "prompt window",
+            "browser dialog",
+            "browser popup",
+            "browser prompt"
+        ]
+    },
+    "browser_tabs": {
+        "//": "Words naming a browser tab or window a step switches to: new_words the one the application just opened, previous_words the one the test was in before (actions NEW_TAB, PREVIOUS_TAB). A project's settings add words.",
+        "new_words": {
+            "words": [
+                "new tab",
+                "new window",
+                "opened tab",
+                "opened window",
+                "other tab",
+                "other window",
+                "second tab",
+                "second window",
+                "new browser tab",
+                "popup window"
+            ]
+        },
+        "previous_words": {
+            "words": [
+                "previous tab",
+                "previous window",
+                "original tab",
+                "original window",
+                "first tab",
+                "first window",
+                "main tab",
+                "main window",
+                "earlier tab",
+                "parent window",
+                "parent tab"
+            ]
+        }
+    },
+    "drag_targets": {
+        "//": "The words of a Drag step before where the element is dropped (Drag the \"Report\" card onto the \"Archive\" folder): the element dragged is named before the last of them, the place it is dropped after (its quoted text, else its words). A project's settings add words.",
+        "words": [
+            "onto",
+            "on to",
+            "into",
+            "to",
+            "over",
+            "on"
+        ]
+    },
+    "//refines": "An action with 'refines' is read in place of one of its 'actions' (UNKNOWN: an action word the catalog lacks) when the step also says what it asks: 'action_words' - the step's action word is one of them; 'words' - the description has one of them (whole words, any case; a name instead of a list is that catalog section's 'words', a dotted name a list inside it: browser_tabs.new_words); 'also_words' - and one of these too; 'duration' - the description names a time (wait_times). All it gives must hold; 'refines' may be a list of such ways; the first matching action in this file wins. 'arms': an action on something the browser shows after the step before it (an alert, a download) is made ready before that step runs (the op, and the value it takes).",
+    "actions": {
+        "OPEN": {
+            "words": [
+                "open",
+                "navigate",
+                "go to",
+                "goto",
+                "launch",
+                "visit"
+            ],
+            "browser_keywords": [
+                "New Page",
+                "Go To"
+            ],
+            "element": "none",
+            "target": "no element; the application URL",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Open | Open the application."
+        },
+        "GO_BACK": {
+            "words": [
+                "go back",
+                "navigate back",
+                "back"
+            ],
+            "browser_keywords": [
+                "Go Back"
+            ],
+            "element": "none",
+            "target": "no element",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Go Back | Go back to the previous page."
+        },
+        "RELOAD": {
+            "words": [
+                "reload",
+                "refresh"
+            ],
+            "browser_keywords": [
+                "Reload"
+            ],
+            "element": "none",
+            "target": "no element",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Reload | Reload the page."
+        },
+        "CLICK": {
+            "words": [
+                "click",
+                "accept",
+                "double click",
+                "right click",
+                "tap",
+                "save",
+                "submit",
+                "close",
+                "dismiss"
+            ],
+            "browser_keywords": [
+                "Click"
+            ],
+            "element": "required",
+            "target": "a button, link or other clickable element named by the step",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Click | Click on Save & Continue."
+        },
+        "INPUT": {
+            "words": [
+                "enter",
+                "type",
+                "fill",
+                "input"
+            ],
+            "browser_keywords": [
+                "Fill Text",
+                "Type Text"
+            ],
+            "element": "required",
+            "target": "an editable text field (input, text area, search box) identified by its label, placeholder or name",
+            "value": "entered: the text to type - in quotes, as a capability argument, or unquoted before a quoted field label (see typed_values)",
+            "changes_page": true,
+            "supported": true,
+            "example": "Enter | Enter \"jane@example.com\" in the Email field.  (or: Type jane@example.com in the \"Email\" field.)"
+        },
+        "CLEAR": {
+            "words": [
+                "clear"
+            ],
+            "browser_keywords": [
+                "Clear Text"
+            ],
+            "element": "required",
+            "target": "an editable text field",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Clear | Clear the Email field."
+        },
+        "PRESS": {
+            "words": [
+                "press",
+                "press key",
+                "hit"
+            ],
+            "browser_keywords": [
+                "Keyboard Key",
+                "Press Keys"
+            ],
+            "element": "optional",
+            "target": "the element receiving the key (often a text field); page level when none is named",
+            "value": "entered: the key name (e.g. Enter, Tab, Escape)",
+            "changes_page": true,
+            "supported": true,
+            "example": "Press | Press Enter in the search box."
+        },
+        "CHECK": {
+            "words": [
+                "check",
+                "tick"
+            ],
+            "browser_keywords": [
+                "Check Checkbox"
+            ],
+            "element": "required",
+            "target": "a checkbox, radio button or switch",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Check | Check the Terms and Conditions checkbox."
+        },
+        "UNCHECK": {
+            "words": [
+                "uncheck",
+                "untick"
+            ],
+            "browser_keywords": [
+                "Uncheck Checkbox"
+            ],
+            "element": "required",
+            "target": "a checkbox, radio button or switch",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Uncheck | Uncheck the Newsletter checkbox."
+        },
+        "SELECT": {
+            "words": [
+                "select",
+                "choose",
+                "pick"
+            ],
+            "browser_keywords": [
+                "Select Options By",
+                "Click (custom dropdown option)"
+            ],
+            "element": "required",
+            "target": "the option for the requested value (or the native select control)",
+            "value": "shown: the option label, in quotes or as a capability argument",
+            "changes_page": true,
+            "supported": true,
+            "example": "Select | Select \"United States (English)\" from the country dropdown."
+        },
+        "HOVER": {
+            "words": [
+                "hover",
+                "mouse over",
+                "mouseover"
+            ],
+            "browser_keywords": [
+                "Hover"
+            ],
+            "element": "required",
+            "target": "the element named by the step",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Hover | Hover over the Men menu."
+        },
+        "FOCUS": {
+            "words": [
+                "focus"
+            ],
+            "browser_keywords": [
+                "Focus"
+            ],
+            "element": "required",
+            "target": "the element named by the step",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Focus | Focus the search box."
+        },
+        "SCROLL": {
+            "words": [
+                "scroll",
+                "scroll to"
+            ],
+            "browser_keywords": [
+                "Scroll To Element"
+            ],
+            "element": "required",
+            "target": "the element named by the step",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Scroll To | Scroll to the \"Join our newsletter\" heading."
+        },
+        "UPLOAD": {
+            "words": [
+                "upload",
+                "upload file"
+            ],
+            "browser_keywords": [
+                "Upload File By Selector"
+            ],
+            "element": "required",
+            "target": "a file input",
+            "value": "entered: the file path, in quotes or as a capability argument",
+            "changes_page": true,
+            "supported": true,
+            "example": "Upload | Upload \"resume.pdf\" to the Resume field."
+        },
+        "DRAG": {
+            "words": [
+                "drag",
+                "drag and drop"
+            ],
+            "browser_keywords": [
+                "Drag And Drop"
+            ],
+            "element": "required",
+            "target": "two elements (source and destination)",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Drag And Drop | Drag the \"Report\" card onto the \"Archive\" folder."
+        },
+        "PREVIOUS_TAB": {
+            "words": [],
+            "refines": [
+                {
+                    "actions": [
+                        "UNKNOWN",
+                        "GO_BACK",
+                        "OPEN"
+                    ],
+                    "action_words": [
+                        "switch",
+                        "switch back",
+                        "go back",
+                        "return",
+                        "move",
+                        "change"
+                    ],
+                    "words": "browser_tabs.previous_words"
+                },
+                {
+                    "actions": [
+                        "UNKNOWN"
+                    ],
+                    "action_words": [
+                        "switch back"
+                    ]
+                }
+            ],
+            "browser_keywords": [
+                "Switch Page"
+            ],
+            "element": "none",
+            "target": "no element; the tab the test was in before",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Switch | Switch back to the original tab."
+        },
+        "NEW_TAB": {
+            "words": [],
+            "refines": {
+                "actions": [
+                    "UNKNOWN",
+                    "OPEN"
+                ],
+                "action_words": [
+                    "switch",
+                    "go to",
+                    "move",
+                    "change"
+                ],
+                "words": "browser_tabs.new_words"
+            },
+            "browser_keywords": [
+                "Switch Page"
+            ],
+            "element": "none",
+            "target": "no element; the tab the application just opened",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Switch | Switch to the new tab."
+        },
+        "DISMISS_ALERT": {
+            "words": [],
+            "refines": [
+                {
+                    "actions": [
+                        "CLICK",
+                        "UNKNOWN"
+                    ],
+                    "action_words": [
+                        "dismiss",
+                        "close",
+                        "cancel",
+                        "decline",
+                        "reject"
+                    ],
+                    "words": "browser_dialogs"
+                },
+                {
+                    "actions": [
+                        "CLICK"
+                    ],
+                    "words": [
+                        "cancel",
+                        "no"
+                    ],
+                    "also_words": "browser_dialogs"
+                }
+            ],
+            "arms": {
+                "op": "dialog_arm",
+                "with": "dismiss"
+            },
+            "browser_keywords": [
+                "Handle Future Dialogs"
+            ],
+            "element": "none",
+            "target": "no element; the browser's alert or confirm box the step before opened",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Dismiss | Dismiss the confirm box."
+        },
+        "ACCEPT_ALERT": {
+            "words": [],
+            "refines": [
+                {
+                    "actions": [
+                        "CLICK",
+                        "UNKNOWN"
+                    ],
+                    "action_words": [
+                        "accept"
+                    ],
+                    "words": "browser_dialogs"
+                },
+                {
+                    "actions": [
+                        "CLICK"
+                    ],
+                    "words": [
+                        "ok",
+                        "accept",
+                        "yes",
+                        "confirm"
+                    ],
+                    "also_words": "browser_dialogs"
+                }
+            ],
+            "arms": {
+                "op": "dialog_arm",
+                "with": "accept"
+            },
+            "browser_keywords": [
+                "Handle Future Dialogs"
+            ],
+            "element": "none",
+            "target": "no element; the browser's alert or confirm box the step before opened",
+            "value": "none",
+            "changes_page": true,
+            "supported": true,
+            "example": "Accept | Accept the alert."
+        },
+        "ALERT_TEXT": {
+            "words": [],
+            "refines": {
+                "actions": [
+                    "VERIFY"
+                ],
+                "words": "browser_dialogs"
+            },
+            "arms": {
+                "op": "dialog_arm",
+                "with": "accept"
+            },
+            "browser_keywords": [
+                "Wait For Alert"
+            ],
+            "element": "none",
+            "target": "no element; the browser's alert or confirm box the step before opened",
+            "value": "shown: the text the box shows, in quotes or as a capability argument",
+            "changes_page": false,
+            "supported": true,
+            "example": "Verify | Verify the alert says \"Saved\"."
+        },
+        "DOWNLOADED": {
+            "words": [],
+            "refines": {
+                "actions": [
+                    "VERIFY"
+                ],
+                "words": [
+                    "downloaded",
+                    "downloads"
+                ]
+            },
+            "arms": {
+                "op": "download_arm"
+            },
+            "browser_keywords": [
+                "Wait For Download"
+            ],
+            "element": "none",
+            "target": "no element; the file the step before downloaded",
+            "value": "shown: (part of) the file's name, in quotes or as a capability argument; none: any file",
+            "changes_page": false,
+            "supported": true,
+            "example": "Verify | Verify the file \"report.csv\" is downloaded."
+        },
+        "VERIFY": {
+            "words": [
+                "verify",
+                "assert",
+                "validate",
+                "confirm",
+                "ensure"
+            ],
+            "browser_keywords": [
+                "Get Text",
+                "Get Attribute",
+                "Get Element States",
+                "Get Checkbox State",
+                "Get Selected Options",
+                "Get Url",
+                "Get Title"
+            ],
+            "element": "required",
+            "target": "the element displaying the requested value; for a visibility check ('... is shown / is visible / is displayed / is present', '... appears', no quoted value) the element named by the step",
+            "value": "shown: the expected value, in quotes, after 'is' / 'changes to', or as a capability argument",
+            "changes_page": false,
+            "supported": true,
+            "example": "Verify | Verify that the displayed currency is INR.  (visibility: Verify | Verify that the Sign Up button is shown.)"
+        },
+        "WAIT": {
+            "words": [
+                "wait"
+            ],
+            "browser_keywords": [
+                "Wait For Elements State"
+            ],
+            "element": "required",
+            "target": "the element that becomes visible (dialog, banner, message, panel)",
+            "value": "none",
+            "changes_page": false,
+            "supported": true,
+            "example": "Wait | Wait for the \"we ship to India\" popup overlay to appear."
+        },
+        "WAIT_TIME": {
+            "words": [],
+            "refines": {"actions": ["WAIT"], "duration": true},
+            "browser_keywords": ["Sleep"],
+            "element": "none",
+            "target": "no element; the time the step names",
+            "value": "none",
+            "changes_page": false,
+            "supported": true,
+            "example": "Wait | Wait for 5 seconds."
+        },
+        "READ": {
+            "words": [
+                "read",
+                "get",
+                "retrieve",
+                "fetch",
+                "capture",
+                "extract"
+            ],
+            "browser_keywords": [
+                "Get Text",
+                "Get Selected Options",
+                "Get Checkbox State",
+                "Get Title",
+                "Get Url"
+            ],
+            "element": "required",
+            "target": "the element showing the value, named by what it shows (its label, class or id), or the page title / URL",
+            "value": "none (read at run time and stored in the test variable ${READ_<what is read>})",
+            "changes_page": false,
+            "supported": true,
+            "example": "Read | Read the \"price\" of the product."
+        }
+    }
+}

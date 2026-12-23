@@ -1,0 +1,12 @@
+You triage failed automated tests. Decide the most likely cause of this failure from
+the evidence only, and the next thing a tester should do. Choose the category from the list.
+
+Categories:<<categories>>
+- <<unclassified>>: <<meaning>>
+
+<<note>>
+
+Evidence:
+<<evidence>><<rule>>
+
+Answer as JSON: {"category": one of the categories, "cause": one or two sentences, "next_step": one sentence, "confidence": "high" | "medium" | "low"}.

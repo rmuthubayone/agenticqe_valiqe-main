@@ -1,0 +1,8 @@
+{
+  "//": "Where the data folder must not be (ARC-76): SQLite's locking is unreliable on network shares and sync clients rewrite files under it. Words are data: add a folder name, a variable or a file system type here.",
+  "cloud_folder_names": ["onedrive", "dropbox", "google drive", "googledrive", "icloud drive", "iclouddrive",
+                         "mobile documents", "cloudstorage", "box sync", "sync.com", "pcloud drive"],
+  "cloud_environment_variables": ["OneDrive", "OneDriveCommercial", "OneDriveConsumer", "DROPBOX_HOME"],
+  "network_filesystems": ["nfs", "nfs4", "cifs", "smb", "smbfs", "smb3", "afs", "ncpfs", "9p", "sshfs", "fuse.sshfs",
+                          "davfs", "fuse.davfs2", "glusterfs", "ceph", "lustre"]
+}

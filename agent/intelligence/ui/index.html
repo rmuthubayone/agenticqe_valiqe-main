@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BayOne VALIQE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23844190'/><stop offset='1' stop-color='%23CC297A'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>V</text></svg>">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/e2e.css">
+<link rel="stylesheet" href="/css/linkmap.css">
+<script>
+  try { const t = localStorage.getItem("qeip.theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  if (new URLSearchParams(location.search).get("print") === "1") document.documentElement.classList.add("print-mode");
+</script>
+</head>
+<body>
+<a class="skip" href="#page" id="skipLink">Skip to the screen</a>
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <div class="brand">
+      <img class="mark on-light" src="/img/bayone-logo-color.svg" alt="BayOne">
+      <img class="mark on-dark" src="/img/bayone-logo-white-text.png" alt="BayOne">
+      <button class="btn menu-btn" id="menuBtn" aria-controls="sidenav" aria-expanded="false"><span data-icon="menu"></span><span>Menu</span></button>
+    </div>
+    <div class="sidenav" id="sidenav">
+      <div class="appcard" id="appcard"><span class="spin"></span></div>
+      <nav id="nav" aria-label="Screens"></nav>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb" id="crumb"></div>
+      <div class="gsearch noprint" id="gsearch" role="search">
+        <span data-icon="search" class="gs-ico"></span>
+        <input type="search" id="gsInput" role="combobox" aria-label="Search screens, applications, pages, test cases, scenarios, jobs and settings" aria-autocomplete="list" aria-expanded="false" aria-controls="gsList" placeholder="Search  /" autocomplete="off">
+        <ul class="card gs-list" id="gsList" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <select id="envSelect" title="Environment" aria-label="Environment"></select>
+      <button data-perm="disc.crawl" class="btn" data-quick="crawl" title="Start a crawl"><span data-icon="crawl"></span><span class="tl">Crawl</span></button>
+      <button data-perm="build.run" class="btn" data-quick="build" title="Build automated tests"><span data-icon="orchestrate"></span><span class="tl">Build</span></button>
+      <button data-perm="exec.run" class="btn" data-quick="run" title="Run tests"><span data-icon="run"></span><span class="tl">Run tests</span></button>
+      <div class="exportwrap" style="position:relative">
+        <button class="btn" id="exportBtn" title="Export this view" aria-haspopup="true" aria-expanded="false"><span data-icon="export"></span><span class="tl">Export</span></button>
+        <div class="card" id="exportMenu" hidden style="position:absolute;right:0;top:36px;z-index:20;padding:6px;min-width:180px">
+          <button class="btn ghost" data-export="html" style="width:100%">This view as HTML</button>
+          <button class="btn ghost" data-export="pdf" style="width:100%">This view as PDF</button>
+        </div>
+      </div>
+      <button class="btn" id="trayBtn" title="Jobs" aria-controls="tray" aria-expanded="false"><span data-icon="jobs"></span><span class="tl">Jobs</span> <b id="jobCount">0</b></button>
+      <div style="position:relative">
+        <button class="btn" id="msgBtn" title="Recent messages" aria-haspopup="true" aria-expanded="false" aria-controls="msgMenu"><span data-icon="notifications"></span><span class="tl">Messages</span> <b id="msgCount" class="msgcount" hidden></b></button>
+        <div class="card msgmenu" id="msgMenu" hidden role="region" aria-label="Recent messages"></div>
+      </div>
+      <button class="btn" id="themeBtn" title="Light / dark" aria-label="Switch between light and dark"><span data-icon="theme"></span></button>
+      <a class="btn" href="#/help" title="Help" aria-label="Help"><span data-icon="help"></span></a>
+      <span id="userSlot" class="toolbar" style="gap:6px"></span>
+    </header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<aside class="tray" id="tray" aria-label="Jobs">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Jobs</h2><button class="btn" id="trayClose" aria-label="Close the jobs list"><span data-icon="close"></span></button></div>
+  <p class="sub small" style="margin-top:4px">Crawl, Build and Run are separate jobs. Build and run share one queue; a crawl runs beside them.</p>
+  <div id="trayJobs"></div>
+</aside>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

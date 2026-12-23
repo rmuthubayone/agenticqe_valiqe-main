@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipping rates</title>
+<script>
+  // Opened directly (not through the home page's popup): back home.
+  if (sessionStorage.getItem('via') !== 'popup') location.replace('index.html');
+</script>
+</head>
+<body>
+<main>
+  <h1>Shipping rates</h1>
+  <button type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', 'true')">Show rates</button>
+</main>
+</body>
+</html>

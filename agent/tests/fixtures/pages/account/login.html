@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sign in</title></head>
+<body>
+<!-- Identity fixture: the form signs in (cookie auth=<email>) when the password is "s3cret-Pass". -->
+<main>
+  <h1>Sign in</h1>
+  <form id="login" onsubmit="event.preventDefault(); if (document.getElementById('password').value === 's3cret-Pass') { document.cookie = 'auth=' + encodeURIComponent(document.getElementById('email').value) + '; path=/'; location.href = '/account/index.html'; } else { document.getElementById('error').hidden = false; }">
+    <label>Email <input type="email" id="email" name="email"></label>
+    <label>Password <input type="password" id="password" name="password"></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <p id="error" hidden>Wrong email or password</p>
+</main>
+</body></html>

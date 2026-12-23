@@ -1,0 +1,5 @@
+{
+  "folders": ["logs", "log", "traces", "trace", "test-results"],
+  "names": ["*.log", "*.log.*", "*.zip", "*.trace", "*.har", "*.jsonl", "stdout*", "stderr*", "console*",
+            "output.xml", "log.html", "log.htm", "trace.zip", "trace-*.zip", "*.out", "*.err"]
+}

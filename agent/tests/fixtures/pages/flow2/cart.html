@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cart</title></head>
+<body>
+<main id="cart"><h1>Cart</h1></main>
+<script>
+  const main = document.getElementById('cart');
+  if (document.cookie.includes('cart2=1')) {
+    main.insertAdjacentHTML('beforeend', '<ul><li>Sample thing <select aria-label="Quantity"><option>1</option><option>2</option></select></li></ul>' +
+      '<label><input type="checkbox" id="gift"> Gift wrap</label><button id="checkout">Checkout</button>');
+  } else {
+    main.insertAdjacentHTML('beforeend', '<p>Your cart is empty</p><a href="/flow2/index.html">Continue shopping</a>');
+  }
+</script>
+</body></html>

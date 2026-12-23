@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuses a commit that adds a secret value from a git-ignored secrets file (SEC-110).
+# Install once per clone:  git config core.hooksPath tools/hooks
+# A false positive:        SKIP_SECRET_SCAN=1 git commit ...
+root=$(git rev-parse --show-toplevel) || exit 1
+for py in "$PYTHON" "$root/.venv/Scripts/python.exe" "$root/.venv/bin/python" python3 python; do
+    [ -n "$py" ] && command -v "$py" >/dev/null 2>&1 && exec "$py" "$root/agent/src/secret_scan.py"
+done
+echo "pre-commit: no python found, secret scan skipped" >&2
+exit 0

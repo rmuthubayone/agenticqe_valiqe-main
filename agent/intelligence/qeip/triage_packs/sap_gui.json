@@ -1,0 +1,77 @@
+{
+  "pack": "sap-gui",
+  "about": "Failures of SAP GUI for Windows tests: SapGuiLibrary (SAP GUI scripting) and the test data keywords of the frameworks (Data.resource: Initialize, Get Data, Set Data, Get Secret). Put before the generic rules, so an SAP message is not read as a web one.",
+  "categories": {},
+  "rules": [
+    {
+      "category": "Setup / configuration",
+      "why": "a password or setting the run needs is not set",
+      "when": {
+        "message": "(?i)is not set: add the line|TEST_DATA_FORMAT is '|unknown time format|doesn't begin with an numeric value"
+      }
+    },
+    {
+      "category": "Setup / configuration",
+      "why": "a keyword, library, resource or variable the test uses is missing",
+      "when": {
+        "message": "(?i)No keyword with name|Resource file .* does not exist|Importing (test )?library .* failed|Variable '[$@&%]\\{[^}]+\\}' not found|expected \\d+( to \\d+)? arguments?, got \\d+"
+      }
+    },
+    {
+      "category": "Setup / configuration",
+      "why": "SAP did not accept the logon",
+      "when": {
+        "message": "(?i)name or password is incorrect|password logon no longer possible|user is locked|logon (failed|not possible)|client \\d+ is not available"
+      }
+    },
+    {
+      "category": "Environment",
+      "why": "SAP GUI is not running, not reachable or not scriptable",
+      "when": {
+        "message": "(?i)is Sap Logon Pad open|Cannot find an open Sap Login Pad|Could not connect to Session|No existing connection for|Cannot open connection|scripting (is )?(disabled|not enabled)|GetObject.*SAPGUI|enumerator of the collection cannot find an element|RPC server is unavailable|disconnected from the object|session .*(terminated|closed|lost)|Another Session is Active"
+      }
+    },
+    {
+      "category": "Environment",
+      "why": "a background job did not finish in time or was aborted",
+      "when": {
+        "message": "(?i)did not finish within|job .* (cancell?ed|aborted)"
+      }
+    },
+    {
+      "category": "Test data",
+      "why": "the test's data file, row or column is missing",
+      "when": {
+        "message": "(?i)Test data file not found|is in neither .* nor|No row with Environment|has no Environment or Identifier|DATA_ROW .* was asked for|No test data loaded|has no column '|has no row \\d|value\\(s\\) '.*' for \\d+ item\\(s\\)"
+      }
+    },
+    {
+      "category": "Test data",
+      "why": "SAP does not know the document or value the data gives",
+      "when": {
+        "message": "(?i)not in the database|does not exist|is not among the items|No row of .* has '|The order has (more than )?\\d+ item\\(s\\)|Unknown transaction"
+      }
+    },
+    {
+      "category": "Locator broken",
+      "why": "the SAP screen element was not found",
+      "when": {
+        "message": "(?i)Cannot find (Element|element with id|Button_id|Column_id|window with locator|tab '|\\w+ instance \\d+|\\w+ containing text)|The control could not be found by id|Unable to (select menu item|find or set value)|No (label|grid|tabstrip|purchase order history|SM37 job list)\\b|No \\w+ number \\d+ on the screen|is not shown|has no accounting document|'NoneType' object has no attribute"
+      }
+    },
+    {
+      "category": "Locator broken",
+      "why": "the element found is of another type than the keyword works on",
+      "when": {
+        "message": "(?i)Cannot use (keyword )?'[^']+' (for|on) element type|Cannot get value for element type|Incorrect value for element type|Cannot get selected cell info for element type"
+      }
+    },
+    {
+      "category": "Application changed / possible defect",
+      "why": "an SAP check did not see the expected value",
+      "when": {
+        "message": "(?i)Value should be '|should be '.*', but was '|does not contain '|didn't match the expected value|Value is '.*', but it should not be|Value contains '|Value is Empty|SAP status bar:"
+      }
+    }
+  ]
+}
